@@ -1,0 +1,167 @@
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import {
+      FlatList,
+      StyleSheet,
+      Text,
+      TouchableOpacity,
+      View,
+      Dimensions,
+      Image,
+      SafeAreaView,
+      RefreshControl
+} from 'react-native';
+import { firebase } from '../Firebase';
+import MovieItem from '../Component/MovieItem';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import homeStyle from '../Style/HomeStyle';
+export default function HomeScreen({ navigation }) {
+      const columns = Math.floor(Dimensions.get("window").width / 125);
+      const [data, setData] = useState([])
+      const [isRefresh, setIsRefresh] = useState(true);
+      const [firstData, setFirstData] = useState([]);
+      useEffect(() => {
+            firebase.database().ref('movies').once('value').then((snapshot) => {
+                  const item = snapshot.val();
+                  const datas = Object.keys(item).map(key => ({
+                        id: key,
+                        ...item[key]
+                  }));
+                  setData(datas);
+                  setFirstData(datas[0]);
+
+            }).finally((e) => {
+                  setIsRefresh(false);
+            });
+      }, [isRefresh]);
+      //Refreshing 
+      function onRefresh() {
+            setIsRefresh(true);
+      }
+      //Navigation Route
+      function onNavigate() {
+            navigation.navigate('Movie', {
+                  title: firstData.FilmName,
+                  url: firstData.VideoUrl,
+                  imgUrl: firstData.Img,
+                  type: firstData.type,
+                  img2: firstData.FilmImg,
+                  year: firstData.Year,
+                  lable: firstData.Lable,
+                  desc: firstData.desc,
+                  isSeries: firstData.IsSeries,
+                  series: firstData.series,
+                  Txt:firstData.txt,
+            });
+      }
+      const formatData = (data, numColumns) => {
+            const numberOfFullRows = Math.floor(data.length / numColumns);
+            let numberOfElementsLastRow = data.length - numberOfFullRows * numColumns;
+            while (
+                  numberOfElementsLastRow !== numColumns &&
+                  numberOfElementsLastRow !== 0
+            ) {
+                  data.push({ key: `blank-${numberOfElementsLastRow}`, empty: true });
+                  numberOfElementsLastRow++;
+            }
+            return data;
+      };
+      function changeType(item) {
+            switch (item.type) {
+                  case 'TS-sorani':
+                        item.type = 'ژێرنڤیس سۆرانی'
+                        break;
+                  case 'Badini':
+                        item.type = 'بادینی';
+                        break;
+                  case 'Sorani':
+                        item.type = 'سۆرانی';
+                        break;
+                  case 'TS-badini':
+                        item.type = 'ژێرنڤیس بادینی';
+                        break;
+                  case 'Normal':
+                        item.type = 'ئوریجنال';
+                        break;
+
+            }
+
+            return item.type;
+      }
+      function onNavigation(item) {
+            navigation.navigate("Movie", {
+                  title: item.FilmName,
+                  url: item.VideoUrl,
+                  imgUrl: item.Img,
+                  type: item.type,
+                  img2: item.FilmImg,
+                  year: item.Year,
+                  lable: item.Lable,
+                  desc: item.desc,
+                  isSeries: item.IsSeries,
+                  series: item.series,
+                  Txt:item.txt,
+            })
+      }
+      const renderItem = ({ item }) => {
+            if (item.empty === true) {
+                  return null;
+            } else {
+                  return (
+                        <MovieItem
+                              onPress={() => onNavigation(item)}
+                              imgUrl={item.FilmImg}
+                              title={item.FilmName}
+                              year={item.Year}
+                              type={changeType(item)}
+                        />
+                  )
+            }
+      }
+      return (
+            <SafeAreaView style={homeStyle.Container}>
+                  <FlatList
+                        contentContainerStyle={homeStyle.FlatList}
+                        ListHeaderComponent={() => (
+                              <SafeAreaView
+                                    style={{ marginBottom: 10 }}>
+                                    <Image style={homeStyle.Fimage}
+                                          resizeMode='cover'
+                                          source={{ uri: firstData.FilmImg }} />
+                                    <View style={homeStyle.Fview}>
+                                          <Text
+                                                numberOfLines={1}
+                                                style={homeStyle.FVtext}
+                                          >{firstData.FilmName}</Text>
+                                    </View>
+                                    <TouchableOpacity
+                                          onPress={onNavigate}
+                                          style={homeStyle.FtouchOpacity}
+                                    >
+                                          <View
+                                                style={homeStyle.FtouchOpacity_text}>
+                                                <MaterialCommunityIcons name='play-outline' size={20} color='white' />
+                                                <Text
+                                                      style={homeStyle.FtouchOpacity_text2}
+                                                >تەماشەکرن</Text>
+
+                                          </View>
+                                    </TouchableOpacity>
+                              </SafeAreaView>
+
+                        )}
+                        refreshControl={
+                              <RefreshControl
+                                    refreshing={isRefresh}
+                                    onRefresh={onRefresh}
+                              />
+                        }
+                        data={formatData(data, columns)}
+                        numColumns={columns}
+                        keyExtractor={(item, index) => index.toString()}
+                        renderItem={renderItem} />
+                  <StatusBar style="inverted" animated hideTransitionAnimation="" />
+            </SafeAreaView>
+      );
+}
+
