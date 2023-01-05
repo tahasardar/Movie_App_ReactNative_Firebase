@@ -1,24 +1,35 @@
 import { StyleSheet } from "react-native";
-import { Dimensions,PixelRatio } from "react-native";
+import { Dimensions, PixelRatio } from "react-native";
 const window = PixelRatio.get();
 const screenWidth = Dimensions.get('window').width;
 const screenHeight = Dimensions.get('window').height;
+const widthImg = Math.round(screenWidth / window) - (Math.round(window * 15));
+const heightImg = Math.round(screenWidth / window) - (Math.round(window * window))
+// console.warn((screenWidth * 0.02));
+const row = Math.round(window);
+
+// console.warn(Math.round(window*screenWidth)/2);
 const styles = StyleSheet.create({
       MovieImg: {
-            width: (screenWidth/window)/1.3,
-            height: (screenWidth/window)/0.85,
+            width: row < 3 ? screenWidth * 0.44 : screenWidth * 0.28,
+            height: row < 3 ? screenWidth * 0.65 : screenWidth * 0.44,
+            borderRadius: 8,
+      },
+      singleImag: {
+            width: row < 3 ? screenWidth * 0.33 : screenWidth * 0.28,
+            height: row < 3 ? screenWidth * 0.5 : screenWidth * 0.43,
             borderRadius: 8,
       },
       MovieImg2: {
-            minWidth: (screenWidth/window)/0.7,
-            height: (screenHeight/window)/1.9,
+            width: screenWidth *0.6,
+            height: screenWidth *0.4,
             borderRadius: 10,
       },
       MovieContainer: {
             margin: 5,
       },
       steady: {
-            width: screenWidth/window-48,
+            width: screenWidth * 0.27,
             marginVertical: 3,
             marginStart: 5,
             // marginHorizontal: 5,
@@ -30,7 +41,7 @@ const styles = StyleSheet.create({
             alignItems: 'center',
       },
       title: {
-            fontSize: (screenWidth/window)/14,
+            fontSize: screenWidth * 0.03,
             marginTop: 3,
             color: 'white',
             overflow: 'hidden',
@@ -40,13 +51,13 @@ const styles = StyleSheet.create({
             textTransform: "capitalize",
       },
       title2: {
-            fontSize: (screenWidth/window)/11,
+            fontSize: screenWidth * 0.035,
             marginTop: 8,
             marginBottom: 0,
             fontFamily: 'rabar',
             marginHorizontal: 10,
             color: 'white',
-            textAlign:'right',
+            textAlign: 'right',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
@@ -57,15 +68,15 @@ const styles = StyleSheet.create({
             fontSize: 10,
       },
       year: {
-            fontSize:(screenWidth/window)/17,
+            fontSize: screenWidth * 0.026,
             fontFamily: 'rabar',
             color: 'white',
 
       },
-    
+
       type: {
             fontFamily: 'rabar',
-            fontSize:(screenWidth/window)/18,
+            fontSize: screenWidth * 0.02,
             color: 'red',
       }
 });

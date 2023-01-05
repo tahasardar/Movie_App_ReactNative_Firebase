@@ -9,14 +9,19 @@ import {
       Dimensions,
       Image,
       SafeAreaView,
-      RefreshControl
+      RefreshControl,
+      PixelRatio
 } from 'react-native';
 import { firebase } from '../Firebase';
 import MovieItem from '../Component/MovieItem';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import homeStyle from '../Style/HomeStyle';
 export default function HomeScreen({ navigation }) {
-      const columns = Math.floor(Dimensions.get("window").width / 125);
+      const window = PixelRatio.get();
+      const screenWidth = Dimensions.get('window').width;
+      const screenHeight = Dimensions.get('window').height;
+      // console.warn(Math.round(window));
+      const columns =Math.round(window);
       const [data, setData] = useState([])
       const [isRefresh, setIsRefresh] = useState(true);
       const [firstData, setFirstData] = useState([]);
@@ -119,11 +124,11 @@ export default function HomeScreen({ navigation }) {
             }
       }
       return (
-            <SafeAreaView style={homeStyle.Container}>
+            <View style={homeStyle.Container}>
                   <FlatList
                         contentContainerStyle={homeStyle.FlatList}
                         ListHeaderComponent={() => (
-                              <SafeAreaView
+                              <View
                                     style={{ marginBottom: 10 }}>
                                     <Image style={homeStyle.Fimage}
                                           resizeMode='cover'
@@ -149,13 +154,15 @@ export default function HomeScreen({ navigation }) {
 
                                           </View>
                                     </TouchableOpacity>
-                              </SafeAreaView>
+                              </View>
 
                         )}
                         refreshControl={
                               <RefreshControl
+                              
                                     refreshing={isRefresh}
                                     onRefresh={onRefresh}
+                                    tintColor={'white'}
                               />
                         }
                         data={formatData(data, columns)}
@@ -163,7 +170,7 @@ export default function HomeScreen({ navigation }) {
                         keyExtractor={(item, index) => index.toString()}
                         renderItem={renderItem} />
                   <StatusBar style="inverted" animated hideTransitionAnimation="" />
-            </SafeAreaView>
+            </View>
       );
 }
 

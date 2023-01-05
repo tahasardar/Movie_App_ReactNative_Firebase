@@ -2,12 +2,13 @@ import { StyleSheet, Dimensions, PixelRatio } from "react-native";
 const window = PixelRatio.get();
 const screenWidth = Dimensions.get('window').width;
 const screenHeight = Dimensions.get('window').height;
-console.warn(PixelRatio.get());
+// console.warn(PixelRatio.get());
 const homeStyle = StyleSheet.create({
       Container: {
             flex: 1,
             alignItems: 'center',
             backgroundColor: '#212121',
+            overflowX: 'hidden',
       },
       FlatList: {
             alignItems: 'center',
@@ -15,18 +16,19 @@ const homeStyle = StyleSheet.create({
       Fimage: {
             marginBottom: 0,
             minWidth: '100%',
-            height: Math.log(Dimensions.get("window").width) + 550,
+            height: screenWidth * 1.4,
       },
       Fview: {
-            top: Math.log(Dimensions.get("window").width) + 500,
-            left: Math.log(Dimensions.get("window").width) + 10,
+            top: screenWidth * 1.26,
+            left: screenWidth * 0.034,
             position: 'absolute',
             flexDirection: 'column',
             justifyContent: 'space-between',
       },
+      
       FVtext: {
             color: "white",
-            fontSize: (screenWidth / window) / 10,
+            fontSize: screenWidth * 0.045,
             marginHorizontal: 10,
             textTransform: "capitalize",
             shadowColor: 'lightgrey',
@@ -48,7 +50,7 @@ const homeStyle = StyleSheet.create({
             justifyContent: 'space-evenly'
       },
       FtouchOpacity_text2: {
-            fontSize: (screenWidth / window) / 10,
+            fontSize: screenWidth * 0.04,
             fontFamily: 'rabar',
             color: 'white',
             marginHorizontal: 10,

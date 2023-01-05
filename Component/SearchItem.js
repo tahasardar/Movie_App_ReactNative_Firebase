@@ -16,7 +16,7 @@ export default function SearchItem(props) {
                   padding: 10,
             }}>
                   <View style={{ flexDirection: 'row' }}>
-                        <Image resizeMode='cover' style={styles.MovieImg} source={{ uri: props.imgUrl }} />
+                        <Image resizeMode='cover' style={styles.singleImag} source={{ uri: props.imgUrl }} />
                         <View style={{
                               width: Math.log(Dimensions.get("window").width) + 230,
                               marginVertical: 8,
@@ -26,7 +26,7 @@ export default function SearchItem(props) {
                               <Text allowFontScaling={false} numberOfLines={1} style={{
                                     color: 'white',
                                     fontFamily: 'rabar',
-                                    fontSize: (screenWidth / window) / 11,
+                                    fontSize: screenWidth * 0.036,
                                     overflow: 'hidden',
                                     fontFamily: 'rabar',
                                     textOverflow: 'ellipsis',
@@ -38,20 +38,19 @@ export default function SearchItem(props) {
                               <Text allowFontScaling={false} style={{
                                     marginVertical: 10,
                                     color: 'red',
-                                    fontSize:(screenWidth/window)/12,
+                                    fontSize:screenWidth * 0.03,
                                     fontFamily: 'rabar'
 
 
                               }}>{props.year}</Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
-                                    <MaterialCommunityIcons name='label' size={(screenWidth/window)/8} color={'red'} />
+                                    <MaterialCommunityIcons name='label' size={screenWidth * 0.05} color={'red'} />
                                     <Text allowFontScaling={false} style={{
                                           color: 'white',
                                           marginVertical: 10,
-                                          fontSize:(screenWidth/window)/13,
+                                          fontSize:screenWidth * 0.03,
                                           marginHorizontal: 10,
                                           fontFamily: 'rabar'
-
                                     }}>{props.label}</Text>
 
 

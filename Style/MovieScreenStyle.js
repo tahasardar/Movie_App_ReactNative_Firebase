@@ -12,13 +12,14 @@ const styles = StyleSheet.create({
       },
       mainImg: {
             minWidth: "100%",
-            height: (screenHeight/window),
-            borderRadius: 10,
+            height: (screenHeight / window),
+            borderBottomRightRadius:10,
+            borderBottomLeftRadius:10,
       },
       type: {
             position: 'absolute',
-            top: (screenHeight/window)/1.25,
-            right: (screenWidth/window)/10,
+            top: (screenHeight / window) / 1.25,
+            right: (screenWidth / window) / 10,
             backgroundColor: "#121212",
             paddingHorizontal: 20,
             paddingVertical: 10,
@@ -29,9 +30,9 @@ const styles = StyleSheet.create({
       },
       textType: {
             color: 'red',
-            fontSize: (screenWidth/window)/11,
+            fontSize: screenWidth * 0.033,
             fontFamily: 'rabar',
-            
+
       },
       row: {
             marginTop: 10,
@@ -64,11 +65,11 @@ const styles = StyleSheet.create({
             color: 'white',
             textTransform: 'capitalize',
             textOverflow: 'ellipsis',
-            fontSize:(screenHeight/window)/23,
+            fontSize: screenWidth * 0.034,
             fontFamily: 'rabar',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
-           
+
 
       },
       centerItem: {
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
       descText: {
             color: 'white',
             textAlign: 'center',
-            fontSize: (screenWidth/window)/10.5,
+            fontSize:screenWidth * 0.035,
             fontFamily: 'rabar',
             textAlign: 'center',
             lineHeight: 33,
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
       ov: {
             color: 'white',
             fontFamily: 'rabar',
-            fontSize: (screenWidth/window)/11,
+            fontSize: screenWidth * 0.034,
             marginVertical: 10,
             marginHorizontal: 10,
 
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
       },
       qualityText: {
             color: 'white',
-            fontSize: (screenWidth / window) / 12,
+            fontSize: screenWidth * 0.034,
             fontFamily: 'rabar',
       }
 

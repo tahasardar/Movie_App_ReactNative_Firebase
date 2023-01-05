@@ -12,6 +12,7 @@ export default function SearchMovie({ navigation }) {
       const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
       const screenHeight = Dimensions.get('window').height;
+      const row = Math.round(window);
       const [filteredDataSource, setFilteredDataSource] = useState([]);
       const [masterDataSource, setMasterDataSource] = useState([]);
       const [isRefresh, setIsRefresh] = useState(true)
@@ -230,7 +231,7 @@ export default function SearchMovie({ navigation }) {
       }
 
       return (
-            <SafeAreaView style={{
+            <View style={{
                   flex: 1,
                   backgroundColor: '#212121',
             }}>
@@ -238,33 +239,38 @@ export default function SearchMovie({ navigation }) {
 
 
                   <SafeAreaView style={{
+                        maxWidth: '100%',
                         flexDirection: 'row-reverse',
                         alignItems: 'center',
                         justifyContent: "center",
                         marginTop: 50,
-                        // width:'80%',
                   }}>
+                        <View style={{
+                              flexDirection: 'row'
+                        }}>
 
-                        <TouchableOpacity
-                              onPress={() => setIsVisible(!isVisible)}
-                              style={{
-                                    padding: 10,
-                              }}>
-                              <MaterialCommunityIcons name="filter-menu-outline" size={(screenWidth/window)/6} color={'red'} />
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                              onPress={() => setLan(!lan)}
-                              style={{
-                                    padding: 10,
-                              }}>
-                              <MaterialCommunityIcons name="translate" size={(screenWidth/window)/6} color={'red'} />
-                        </TouchableOpacity>
+                              <TouchableOpacity
+                                    onPress={() => setIsVisible(!isVisible)}
+                                    style={{
+                                          padding: 10,
+                                    }}>
+                                    <MaterialCommunityIcons name="filter-menu-outline" size={screenWidth * 0.065} color={'red'} />
+                              </TouchableOpacity>
+                              <TouchableOpacity
+                                    onPress={() => setLan(!lan)}
+                                    style={{
+                                          padding: 10,
+                                    }}>
+                                    <MaterialCommunityIcons name="translate" size={screenWidth * 0.065} color={'red'} />
+                              </TouchableOpacity>
+                        </View>
                         <Searchbar
                               style={{
-                                    flex:1,
+                                    width: row < 3 ? screenWidth * 0.66 : screenWidth * 0.72,
                                     backgroundColor: "#121212",
                                     borderRadius: 10,
                                     marginHorizontal: 10,
+
                               }}
                               value={search}
                               allowFontScaling={false}
@@ -285,21 +291,42 @@ export default function SearchMovie({ navigation }) {
                   <Modal visible={isVisible}
                         transparent
                         animationType="slide"
+                        onTouchCancel={true}
+                        onPointerCancel={true}
+                        onPointerCancelCapture={true}
                         onRequestClose={() => setIsVisible(false)}
                   >
                         <View style={styles.modal}>
                               <View style={modalStyle.view1}>
-                                    <View
-                                          style={{
-                                                backgroundColor: 'red',
-                                                borderRadius: 10,
-                                                justifyContent: 'center',
-                                                alignItems: 'center'
-                                          }}>
-                                          <Text allowFontScaling={false} style={modalStyle.titleText
-                                          }>کیش جور؟</Text>
-                                    </View>
+
                                     <FlatList
+                                          ListHeaderComponent={() => (
+                                                <View>
+                                                      <TouchableOpacity
+                                                            style={{ padding: 5 }}
+                                                            onPress={() => setIsVisible(false)}
+                                                      >
+
+                                                            <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
+
+
+
+                                                      </TouchableOpacity>
+                                                      <View
+                                                            style={{
+                                                                  marginTop: 5,
+                                                                  backgroundColor: 'red',
+                                                                  borderRadius: 10,
+                                                                  justifyContent: 'center',
+                                                                  alignItems: 'center'
+                                                            }}>
+                                                            <Text allowFontScaling={false} style={modalStyle.titleText
+                                                            }>کیش جور؟</Text>
+                                                      </View>
+                                                </View>
+
+
+                                          )}
                                           data={labels}
                                           keyExtractor={(item, index) => index.toString()}
                                           renderItem={(itemdata) => (
@@ -315,18 +342,32 @@ export default function SearchMovie({ navigation }) {
                   >
                         <View style={styles.modal}>
                               <View style={modalStyle.view1}>
-                                    <View
-                                          style={{
-                                                backgroundColor: 'red',
-                                                borderRadius: 10,
-                                                justifyContent: 'center',
-                                                alignItems: 'center'
-                                          }}>
 
-                                          <Text allowFontScaling={false} style={modalStyle.titleText
-                                          }>کیش زمان؟</Text>
-                                    </View>
                                     <FlatList
+                                          ListHeaderComponent={() => (
+                                                <View>
+                                                      <TouchableOpacity
+                                                            style={{ padding: 5 }}
+                                                            onPress={() => setLan(false)}
+                                                      >
+                                                            <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
+
+
+
+                                                      </TouchableOpacity>
+                                                      <View
+                                                            style={{
+                                                                  backgroundColor: 'red',
+                                                                  borderRadius: 10,
+                                                                  justifyContent: 'center',
+                                                                  alignItems: 'center'
+                                                            }}>
+
+                                                            <Text allowFontScaling={false} style={modalStyle.titleText
+                                                            }>کیش زمان؟</Text>
+                                                      </View>
+                                                </View>
+                                          )}
                                           data={langauge}
                                           keyExtractor={(item, index) => index.toString()}
                                           renderItem={(itemdata) => (
@@ -340,11 +381,13 @@ export default function SearchMovie({ navigation }) {
                         keyExtractor={(item, index) => item.id}
                         data={filteredDataSource}
                         refreshControl={<RefreshControl refreshing={isRefresh}
+                              tintColor={'white'}
+
                               onRefresh={onRefresh}
                         />}
                         renderItem={(itemData) => (
                               <SearchItem onPress={() => onNavigation(itemData)} label={changeLable(itemData.item.Lable)} year={itemData.item.Year} title={itemData.item.FilmName} type={changeType(itemData.item.type)} imgUrl={itemData.item.FilmImg} />
                         )} />
-            </SafeAreaView>
+            </View>
       )
 }

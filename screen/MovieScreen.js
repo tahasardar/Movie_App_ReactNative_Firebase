@@ -7,6 +7,8 @@ import {
       View,
       ScrollView,
       SafeAreaView,
+      Dimensions,
+      PixelRatio
 } from "react-native";
 import { useState, useEffect } from "react";
 import styles from '../Style/MovieScreenStyle';
@@ -18,6 +20,9 @@ import Title from "../Component/Title";
 import Spinner from "react-native-loading-spinner-overlay";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function MovieScreen({ route, navigation }) {
+      const window = PixelRatio.get();
+      const screenWidth = Dimensions.get('window').width;
+      const screenHeight = Dimensions.get('window').height;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
       const [mainUrl, setMainUrl] = useState(route.params.url);
       const [isVisible, setIsVisible] = useState(false);
@@ -176,9 +181,9 @@ export default function MovieScreen({ route, navigation }) {
                         <View style={styles.row}>
                               <Image style={styles.secondImg} source={{ uri: route.params.img2 }} />
                               <View style={styles.colum2}>
-                                    <Text allowFontScaling={false}  numberOfLines={1} style={styles.title}>{route.params.title}</Text>
-                                    <Text allowFontScaling={false}  style={styles.title}>{route.params.lable}</Text>
-                                    <Text allowFontScaling={false}  style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
+                                    <Text allowFontScaling={false} numberOfLines={1} style={styles.title}>{route.params.title}</Text>
+                                    <Text allowFontScaling={false} style={styles.title}>{route.params.lable}</Text>
+                                    <Text allowFontScaling={false} style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
                               </View>
                         </View>
                         <View style={styles.centerItem}>
@@ -200,8 +205,20 @@ export default function MovieScreen({ route, navigation }) {
                         >
                               <View style={styles.modal}>
                                     <View style={modalStyle.view1}>
-                                          <Text style={modalStyle.titleText}>کوالێتیێ بهەلبژێرە</Text>
+
                                           <FlatList
+                                                ListHeaderComponent={() => (
+                                                      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                                                            <TouchableOpacity
+                                                                  style={{ padding: 5 }}
+                                                                  onPress={() => setIsVisible(false)}
+                                                            >
+                                                                  <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
+
+                                                            </TouchableOpacity>
+                                                            <Text style={modalStyle.titleText}>کوالێتیێ بهەلبژێرە</Text>
+                                                      </View>
+                                                )}
                                                 data={data}
                                                 keyExtractor={data.id}
                                                 renderItem={(itemdata) => (

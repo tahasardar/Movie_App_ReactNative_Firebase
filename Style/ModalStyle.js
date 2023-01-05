@@ -15,7 +15,7 @@ const modalStyle = StyleSheet.create({
       },
       titleText: {
             color: "white",
-            fontSize: (screenWidth / window) / 12,
+            fontSize: screenWidth * 0.034,
             padding: 10,
             fontFamily: 'rabar',
             textAlign: 'center'
