@@ -19,7 +19,24 @@ import QualityItem from "../Component/QualityItem";
 import Title from "../Component/Title";
 import Spinner from "react-native-loading-spinner-overlay";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {
+      AdMobBanner,
+      AdMobInterstitial,
+      PublisherBanner,
+      AdMobRewarded,
+      setTestDeviceIDAsync,
+} from 'expo-ads-admob';
 export default function MovieScreen({ route, navigation }) {
+      const initial = async () => {
+            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/3395325697'); // Test ID, Replace with your-admob-unit-id
+            try {
+                  await AdMobInterstitial.requestAdAsync({ servePersonalizedAds: true });
+                  await AdMobInterstitial.showAdAsync();
+            } catch (e) {
+
+            }
+
+      }
       const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
       const screenHeight = Dimensions.get('window').height;
@@ -54,6 +71,9 @@ export default function MovieScreen({ route, navigation }) {
 
       }
       useEffect(() => {
+            initial();
+      })
+      useEffect(() => {
             if (route.params.isSeries === 'true') {
                   const data = Object.keys(seriesData).map(key => ({
                         id: key,
@@ -87,7 +107,7 @@ export default function MovieScreen({ route, navigation }) {
 
                         })
                         .catch((err) => {
-                              console.error(err);
+                              console.warn(err);
                         }).finally((e) => {
                               setVisible(false);
 
@@ -178,6 +198,7 @@ export default function MovieScreen({ route, navigation }) {
                         <View style={styles.type}>
                               <Text style={styles.textType}>{type}</Text>
                         </View>
+
                         <View style={styles.row}>
                               <Image style={styles.secondImg} source={{ uri: route.params.img2 }} />
                               <View style={styles.colum2}>
@@ -186,13 +207,26 @@ export default function MovieScreen({ route, navigation }) {
                                     <Text allowFontScaling={false} style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
                               </View>
                         </View>
+
                         <View style={styles.centerItem}>
                               <TouchableOpacity onPress={() => changeUrl(mainUrl)} style={styles.btnWatch}>
                                     <MaterialCommunityIcons name="play-outline" size={20} color='white' />
                                     <Text style={styles.btnText}>تەماشەکرن</Text>
                               </TouchableOpacity>
                         </View>
+                        <View style={{
+                              justifyContent: 'center',
+                              marginTop: 20,
+                              alignItems: 'center',
 
+                        }}>
+
+                              <AdMobBanner
+                                    bannerSize="banner"
+                                    adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
+                                    servePersonalizedAds // true or f
+                              />
+                        </View>
                         <Title name={'book-check'} text={"کورتیەک"} />
 
                         <View style={styles.descContainer}>

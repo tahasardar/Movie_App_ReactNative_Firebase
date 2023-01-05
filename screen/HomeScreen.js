@@ -14,12 +14,21 @@ import { firebase } from '../Firebase';
 import MovieItem from '../Component/MovieItem';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import homeStyle from '../Style/HomeStyle';
+import {
+      AdMobBanner,
+      AdMobInterstitial,
+      PublisherBanner,
+      AdMobRewarded,
+      setTestDeviceIDAsync,
+} from 'expo-ads-admob';
 export default function HomeScreen({ navigation }) {
+
       const window = PixelRatio.get();
       const columns = Math.round(window);
       const [data, setData] = useState([])
       const [isRefresh, setIsRefresh] = useState(true);
       const [firstData, setFirstData] = useState([]);
+
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
@@ -32,11 +41,14 @@ export default function HomeScreen({ navigation }) {
 
             }).finally((e) => {
                   setIsRefresh(false);
+
+
             });
       }, [isRefresh]);
-      //Refreshing 
+      // Refreshing 
       function onRefresh() {
             setIsRefresh(true);
+
       }
       //Navigation Route
       function onNavigate() {
@@ -149,17 +161,24 @@ export default function HomeScreen({ navigation }) {
 
                                           </View>
                                     </TouchableOpacity>
-                                    {/* <AdMobBanner
-                                    bannerSize='banner'
-                                    adUnitID={'	ca-app-pub-3940256099942544/6300978111'}
+                                    <View style={{
+                                          justifyContent: 'center',
+                                          marginTop: 20,
+                                          alignItems: 'center',
 
-                                    /> */}
+                                    }}>
+
+                                          <AdMobBanner
+                                                bannerSize="banner"
+                                                adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
+                                                servePersonalizedAds // true or f
+                                          />
+                                    </View>
                               </View>
 
                         )}
                         refreshControl={
                               <RefreshControl
-
                                     refreshing={isRefresh}
                                     onRefresh={onRefresh}
                                     tintColor={'white'}

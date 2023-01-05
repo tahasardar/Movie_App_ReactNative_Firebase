@@ -7,11 +7,24 @@ import modalStyle from "../Style/ModalStyle";
 import styles from "../Style/MovieScreenStyle";
 import SearchItem from "../Component/SearchItem";
 import QualityItem from "../Component/QualityItem";
+import {
+      AdMobBanner,
+      AdMobInterstitial,
+} from 'expo-ads-admob';
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function SearchMovie({ navigation }) {
+      const initial = async () => {
+            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/3395325697'); // Test ID, Replace with your-admob-unit-id
+            try {
+                  await AdMobInterstitial.requestAdAsync({ servePersonalizedAds: true });
+                  await AdMobInterstitial.showAdAsync();
+            } catch (e) {
+
+            }
+
+      }
       const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
-      const screenHeight = Dimensions.get('window').height;
       const row = Math.round(window);
       const [filteredDataSource, setFilteredDataSource] = useState([]);
       const [masterDataSource, setMasterDataSource] = useState([]);
@@ -85,6 +98,9 @@ export default function SearchMovie({ navigation }) {
                   value: "Bollywood",
             },
       ]
+      useEffect(() => {
+            initial();
+      })
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
@@ -288,6 +304,19 @@ export default function SearchMovie({ navigation }) {
                               placeholder="فلم یان زنجیرە..."
                         />
                   </SafeAreaView>
+                  <View style={{
+                        justifyContent: 'center',
+                        marginTop: 20,
+                        alignItems: 'center',
+
+                  }}>
+
+                        <AdMobBanner
+                              bannerSize="banner"
+                              adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
+                              servePersonalizedAds // true or f
+                        />
+                  </View>
                   <Modal visible={isVisible}
                         transparent
                         animationType="slide"

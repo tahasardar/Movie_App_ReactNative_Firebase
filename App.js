@@ -5,10 +5,18 @@ import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import { useFonts } from 'expo-font';
 import AppLoading from 'expo-app-loading';
-import 'expo-dev-client';
-// import * as Admob from 'expo-ads-admob';
 import BottomNavigation from './screen/BottomNavigation';
+import { AdMobRewarded } from 'expo-ads-admob'
+import { useEffect } from 'react';
 export default function App() {
+  const reward = async () => {
+    await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005'); // Test ID, Replace with your-admob-unit-id
+    await AdMobRewarded.requestAdAsync();
+    await AdMobRewarded.showAdAsync();
+  }
+  useEffect(() => {
+    reward();
+  })
   let [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
@@ -33,7 +41,7 @@ export default function App() {
             name='Movie' component={MovieScreen} />
           <Stack.Screen
             options={{
-              headerShown: true
+              headerShown: false
             }}
             name='Player' component={Player} />
         </Stack.Navigator>

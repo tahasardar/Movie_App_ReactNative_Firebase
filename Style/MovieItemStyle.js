@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
             margin: 5,
       },
       steady: {
-            width: screenWidth * 0.27,
+            width: screenWidth * 0.26,
             marginVertical: 3,
             marginStart: 5,
             // marginHorizontal: 5,
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
             color: 'white',
             overflow: 'hidden',
             fontFamily: 'rabar',
-            textOverflow: 'ellipsis',
+            // textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
             textTransform: "capitalize",
       },

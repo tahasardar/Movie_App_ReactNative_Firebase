@@ -30,6 +30,7 @@ const homeStyle = StyleSheet.create({
             color: "white",
             fontSize: screenWidth * 0.045,
             marginHorizontal: 10,
+            paddingEnd:screenWidth * 0.04,
             textTransform: "capitalize",
             shadowColor: 'lightgrey',
             shadowOffset: { width: 10, height: 10 },

@@ -28,6 +28,7 @@ export default function SearchItem(props) {
                                     fontFamily: 'rabar',
                                     fontSize: screenWidth * 0.036,
                                     overflow: 'hidden',
+                                    marginEnd: screenWidth * 0.07,
                                     fontFamily: 'rabar',
                                     textOverflow: 'ellipsis',
                                     whiteSpace: 'nowrap',
@@ -38,7 +39,7 @@ export default function SearchItem(props) {
                               <Text allowFontScaling={false} style={{
                                     marginVertical: 10,
                                     color: 'red',
-                                    fontSize:screenWidth * 0.03,
+                                    fontSize: screenWidth * 0.03,
                                     fontFamily: 'rabar'
 
 
@@ -48,7 +49,7 @@ export default function SearchItem(props) {
                                     <Text allowFontScaling={false} style={{
                                           color: 'white',
                                           marginVertical: 10,
-                                          fontSize:screenWidth * 0.03,
+                                          fontSize: screenWidth * 0.03,
                                           marginHorizontal: 10,
                                           fontFamily: 'rabar'
                                     }}>{props.label}</Text>
