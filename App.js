@@ -5,6 +5,7 @@ import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import { useFonts } from 'expo-font';
 import AppLoading from 'expo-app-loading';
+import 'expo-dev-client';
 import BottomNavigation from './screen/BottomNavigation';
 export default function App() {
   let [isFontLoaded] = useFonts({
