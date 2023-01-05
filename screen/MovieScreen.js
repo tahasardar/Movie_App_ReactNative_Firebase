@@ -101,6 +101,9 @@ export default function MovieScreen({ route, navigation }) {
                   case "Server":
                         txt = "سێرڤەر";
                         break;
+                  case "final" || "Final":
+                        txt = "دوماهیک";
+                        break;
             }
             return txt;
       }
@@ -173,9 +176,9 @@ export default function MovieScreen({ route, navigation }) {
                         <View style={styles.row}>
                               <Image style={styles.secondImg} source={{ uri: route.params.img2 }} />
                               <View style={styles.colum2}>
-                                    <Text numberOfLines={1} style={styles.title}>{route.params.title}</Text>
-                                    <Text style={styles.title}>{route.params.lable}</Text>
-                                    <Text style={[styles.title,{color:"red"}]}>{route.params.year}</Text>
+                                    <Text allowFontScaling={false}  numberOfLines={1} style={styles.title}>{route.params.title}</Text>
+                                    <Text allowFontScaling={false}  style={styles.title}>{route.params.lable}</Text>
+                                    <Text allowFontScaling={false}  style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
                               </View>
                         </View>
                         <View style={styles.centerItem}>

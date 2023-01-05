@@ -1,8 +1,11 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Image, Text, Dimensions } from 'react-native';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, PixelRatio } from 'react-native';
 import styles from '../Style/MovieItemStyle';
 export default function SearchItem(props) {
+      const window = PixelRatio.get();
+      const screenWidth = Dimensions.get('window').width;
+      const screenHeight = Dimensions.get('window').height;
       return (
             <TouchableOpacity onPress={props.onPress} style={{
                   marginHorizontal: 10,
@@ -20,10 +23,10 @@ export default function SearchItem(props) {
                               marginHorizontal: 15,
                               alignItems: 'flex-start',
                         }}>
-                              <Text numberOfLines={1} style={{
+                              <Text allowFontScaling={false} numberOfLines={1} style={{
                                     color: 'white',
                                     fontFamily: 'rabar',
-                                    fontSize: 16,
+                                    fontSize: (screenWidth / window) / 11,
                                     overflow: 'hidden',
                                     fontFamily: 'rabar',
                                     textOverflow: 'ellipsis',
@@ -32,20 +35,20 @@ export default function SearchItem(props) {
                                     marginBottom: 10,
                               }}>{props.title}</Text>
 
-                              <Text style={{
+                              <Text allowFontScaling={false} style={{
                                     marginVertical: 10,
                                     color: 'red',
-                                    fontSize: 14,
+                                    fontSize:(screenWidth/window)/12,
                                     fontFamily: 'rabar'
 
 
                               }}>{props.year}</Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
-                                    <MaterialCommunityIcons name='label' size={20} color={'red'} />
-                                    <Text style={{
+                                    <MaterialCommunityIcons name='label' size={(screenWidth/window)/8} color={'red'} />
+                                    <Text allowFontScaling={false} style={{
                                           color: 'white',
                                           marginVertical: 10,
-                                          fontSize: 14,
+                                          fontSize:(screenWidth/window)/13,
                                           marginHorizontal: 10,
                                           fontFamily: 'rabar'
 

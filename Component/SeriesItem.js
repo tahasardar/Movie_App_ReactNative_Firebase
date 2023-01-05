@@ -12,7 +12,7 @@ export default function SeriesItem(props) {
                               justifyContent:'flex-end',
                               marginStart: 5,
                         }}>
-                              <Text numberOfLines={1} style={styles.title2}>{props.title}</Text>
+                              <Text allowFontScaling={false}  numberOfLines={1} style={styles.title2}>{props.title}</Text>
 
                         </View>
                   </View>

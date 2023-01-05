@@ -1,22 +1,24 @@
 import { StyleSheet } from "react-native";
-import { Dimensions } from "react-native";
-const window = Dimensions.get('window');
+import { Dimensions,PixelRatio } from "react-native";
+const window = PixelRatio.get();
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
 const styles = StyleSheet.create({
       MovieImg: {
-            minWidth: Math.log(Dimensions.get("window").width) + 110,
-            minHeight: Math.log(Dimensions.get("window").width) + 165,
+            width: (screenWidth/window)/1.3,
+            height: (screenWidth/window)/0.85,
             borderRadius: 8,
       },
       MovieImg2: {
-            width: Math.log(Dimensions.get("window").width) + 250,
-            height: Math.log(Dimensions.get("window").width) + 150,
+            minWidth: (screenWidth/window)/0.7,
+            height: (screenHeight/window)/1.9,
             borderRadius: 10,
       },
       MovieContainer: {
             margin: 5,
       },
       steady: {
-            width: Math.log(Dimensions.get("window").width) + 95,
+            width: screenWidth/window-48,
             marginVertical: 3,
             marginStart: 5,
             // marginHorizontal: 5,
@@ -28,7 +30,7 @@ const styles = StyleSheet.create({
             alignItems: 'center',
       },
       title: {
-            fontSize: 12,
+            fontSize: (screenWidth/window)/14,
             marginTop: 3,
             color: 'white',
             overflow: 'hidden',
@@ -38,7 +40,7 @@ const styles = StyleSheet.create({
             textTransform: "capitalize",
       },
       title2: {
-            fontSize: 16,
+            fontSize: (screenWidth/window)/11,
             marginTop: 8,
             marginBottom: 0,
             fontFamily: 'rabar',
@@ -55,6 +57,7 @@ const styles = StyleSheet.create({
             fontSize: 10,
       },
       year: {
+            fontSize:(screenWidth/window)/17,
             fontFamily: 'rabar',
             color: 'white',
 
@@ -62,7 +65,7 @@ const styles = StyleSheet.create({
     
       type: {
             fontFamily: 'rabar',
-            // fontWeight: 'bold',
+            fontSize:(screenWidth/window)/18,
             color: 'red',
       }
 });

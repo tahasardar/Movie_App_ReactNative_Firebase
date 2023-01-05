@@ -1,6 +1,8 @@
-import { StyleSheet } from "react-native";
+import { PixelRatio, StyleSheet } from "react-native";
 import { Dimensions } from "react-native";
-
+const window = PixelRatio.get();
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
 const styles = StyleSheet.create({
       colum: {
             flex: 1,
@@ -10,13 +12,13 @@ const styles = StyleSheet.create({
       },
       mainImg: {
             minWidth: "100%",
-            height: Math.log(Dimensions.get("window").width) + 300,
+            height: (screenHeight/window),
             borderRadius: 10,
       },
       type: {
             position: 'absolute',
-            top: Math.log(Dimensions.get("window").width) + 230,
-            right: Math.log(Dimensions.get("window").width) + 10,
+            top: (screenHeight/window)/1.25,
+            right: (screenWidth/window)/10,
             backgroundColor: "#121212",
             paddingHorizontal: 20,
             paddingVertical: 10,
@@ -27,7 +29,9 @@ const styles = StyleSheet.create({
       },
       textType: {
             color: 'red',
+            fontSize: (screenWidth/window)/11,
             fontFamily: 'rabar',
+            
       },
       row: {
             marginTop: 10,
@@ -60,9 +64,11 @@ const styles = StyleSheet.create({
             color: 'white',
             textTransform: 'capitalize',
             textOverflow: 'ellipsis',
+            fontSize:(screenHeight/window)/23,
             fontFamily: 'rabar',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
+           
 
       },
       centerItem: {
@@ -70,7 +76,7 @@ const styles = StyleSheet.create({
       },
       btnWatch: {
             width: "90%",
-            flexDirection:'row',
+            flexDirection: 'row',
             backgroundColor: 'red',
             justifyContent: 'center',
             alignItems: 'center',
@@ -93,7 +99,7 @@ const styles = StyleSheet.create({
       descText: {
             color: 'white',
             textAlign: 'center',
-            fontSize: 15,
+            fontSize: (screenWidth/window)/10.5,
             fontFamily: 'rabar',
             textAlign: 'center',
             lineHeight: 33,
@@ -102,15 +108,15 @@ const styles = StyleSheet.create({
       btnText: {
             color: 'white',
             fontFamily: 'rabar',
-            marginHorizontal:10,
+            marginHorizontal: 10,
       },
       ov: {
             color: 'white',
             fontFamily: 'rabar',
-            fontSize: 16,
+            fontSize: (screenWidth/window)/11,
             marginVertical: 10,
-            marginHorizontal:10,
-            
+            marginHorizontal: 10,
+
       },
       modal: {
             flex: 1,
@@ -128,7 +134,7 @@ const styles = StyleSheet.create({
       },
       qualityText: {
             color: 'white',
-            fontSize: 16,
+            fontSize: (screenWidth / window) / 12,
             fontFamily: 'rabar',
       }
 

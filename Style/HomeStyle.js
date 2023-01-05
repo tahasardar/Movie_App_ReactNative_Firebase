@@ -1,4 +1,8 @@
-import { StyleSheet, Dimensions } from "react-native";
+import { StyleSheet, Dimensions, PixelRatio } from "react-native";
+const window = PixelRatio.get();
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
+console.warn(PixelRatio.get());
 const homeStyle = StyleSheet.create({
       Container: {
             flex: 1,
@@ -22,7 +26,7 @@ const homeStyle = StyleSheet.create({
       },
       FVtext: {
             color: "white",
-            fontSize: 20,
+            fontSize: (screenWidth / window) / 10,
             marginHorizontal: 10,
             textTransform: "capitalize",
             shadowColor: 'lightgrey',
@@ -44,7 +48,7 @@ const homeStyle = StyleSheet.create({
             justifyContent: 'space-evenly'
       },
       FtouchOpacity_text2: {
-            fontSize: 18,
+            fontSize: (screenWidth / window) / 10,
             fontFamily: 'rabar',
             color: 'white',
             marginHorizontal: 10,

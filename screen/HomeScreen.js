@@ -51,7 +51,7 @@ export default function HomeScreen({ navigation }) {
                   desc: firstData.desc,
                   isSeries: firstData.IsSeries,
                   series: firstData.series,
-                  Txt:firstData.txt,
+                  Txt: firstData.txt,
             });
       }
       const formatData = (data, numColumns) => {
@@ -100,7 +100,7 @@ export default function HomeScreen({ navigation }) {
                   desc: item.desc,
                   isSeries: item.IsSeries,
                   series: item.series,
-                  Txt:item.txt,
+                  Txt: item.txt,
             })
       }
       const renderItem = ({ item }) => {
@@ -130,6 +130,7 @@ export default function HomeScreen({ navigation }) {
                                           source={{ uri: firstData.FilmImg }} />
                                     <View style={homeStyle.Fview}>
                                           <Text
+                                                allowFontScaling={false}
                                                 numberOfLines={1}
                                                 style={homeStyle.FVtext}
                                           >{firstData.FilmName}</Text>
@@ -142,6 +143,7 @@ export default function HomeScreen({ navigation }) {
                                                 style={homeStyle.FtouchOpacity_text}>
                                                 <MaterialCommunityIcons name='play-outline' size={20} color='white' />
                                                 <Text
+                                                      allowFontScaling={false}
                                                       style={homeStyle.FtouchOpacity_text2}
                                                 >تەماشەکرن</Text>
 

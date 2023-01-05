@@ -1,4 +1,4 @@
-import { Keyboard, SafeAreaView, TouchableOpacity, RefreshControl, Modal, View, Text } from "react-native"
+import { Keyboard, SafeAreaView, TouchableOpacity, Dimensions, PixelRatio, RefreshControl, Modal, View, Text } from "react-native"
 import { Searchbar } from "react-native-paper";
 import { useEffect, useState } from "react";
 import { FlatList } from "react-native-gesture-handler";
@@ -9,6 +9,9 @@ import SearchItem from "../Component/SearchItem";
 import QualityItem from "../Component/QualityItem";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function SearchMovie({ navigation }) {
+      const window = PixelRatio.get();
+      const screenWidth = Dimensions.get('window').width;
+      const screenHeight = Dimensions.get('window').height;
       const [filteredDataSource, setFilteredDataSource] = useState([]);
       const [masterDataSource, setMasterDataSource] = useState([]);
       const [isRefresh, setIsRefresh] = useState(true)
@@ -222,7 +225,7 @@ export default function SearchMovie({ navigation }) {
                   desc: itemData.item.desc,
                   isSeries: itemData.item.IsSeries,
                   series: itemData.item.series,
-                  Txt:itemData.item.txt,
+                  Txt: itemData.item.txt,
             })
       }
 
@@ -239,6 +242,7 @@ export default function SearchMovie({ navigation }) {
                         alignItems: 'center',
                         justifyContent: "center",
                         marginTop: 50,
+                        // width:'80%',
                   }}>
 
                         <TouchableOpacity
@@ -246,21 +250,20 @@ export default function SearchMovie({ navigation }) {
                               style={{
                                     padding: 10,
                               }}>
-                              <MaterialCommunityIcons name="filter-menu-outline" size={30} color={'red'} />
+                              <MaterialCommunityIcons name="filter-menu-outline" size={(screenWidth/window)/6} color={'red'} />
                         </TouchableOpacity>
                         <TouchableOpacity
                               onPress={() => setLan(!lan)}
                               style={{
                                     padding: 10,
                               }}>
-                              <MaterialCommunityIcons name="translate" size={30} color={'red'} />
+                              <MaterialCommunityIcons name="translate" size={(screenWidth/window)/6} color={'red'} />
                         </TouchableOpacity>
                         <Searchbar
                               style={{
-                                    width: '68%',
+                                    flex:1,
                                     backgroundColor: "#121212",
                                     borderRadius: 10,
-
                                     marginHorizontal: 10,
                               }}
                               value={search}
@@ -286,8 +289,16 @@ export default function SearchMovie({ navigation }) {
                   >
                         <View style={styles.modal}>
                               <View style={modalStyle.view1}>
-                                    <Text style={[modalStyle.titleText,
-                                    { backgroundColor: 'red' }]}>کیش جور؟</Text>
+                                    <View
+                                          style={{
+                                                backgroundColor: 'red',
+                                                borderRadius: 10,
+                                                justifyContent: 'center',
+                                                alignItems: 'center'
+                                          }}>
+                                          <Text allowFontScaling={false} style={modalStyle.titleText
+                                          }>کیش جور؟</Text>
+                                    </View>
                                     <FlatList
                                           data={labels}
                                           keyExtractor={(item, index) => index.toString()}
@@ -304,8 +315,17 @@ export default function SearchMovie({ navigation }) {
                   >
                         <View style={styles.modal}>
                               <View style={modalStyle.view1}>
-                                    <Text style={[modalStyle.titleText,
-                                    { backgroundColor: 'red' }]}>کیش زمان؟</Text>
+                                    <View
+                                          style={{
+                                                backgroundColor: 'red',
+                                                borderRadius: 10,
+                                                justifyContent: 'center',
+                                                alignItems: 'center'
+                                          }}>
+
+                                          <Text allowFontScaling={false} style={modalStyle.titleText
+                                          }>کیش زمان؟</Text>
+                                    </View>
                                     <FlatList
                                           data={langauge}
                                           keyExtractor={(item, index) => index.toString()}
