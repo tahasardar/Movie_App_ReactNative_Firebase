@@ -98,9 +98,7 @@ export default function SearchMovie({ navigation }) {
                   value: "Bollywood",
             },
       ]
-      useEffect(() => {
-            initial();
-      })
+     
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
@@ -117,6 +115,9 @@ export default function SearchMovie({ navigation }) {
             })
 
       }, [load]);
+      useEffect(() => {
+            initial();
+      },[]);
       function onRefresh() {
             setIsRefresh(true);
             setLoad(!load);

@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
             color: 'white',
             textAlign: 'right',
             overflow: 'hidden',
-            textOverflow: 'ellipsis',
+            // textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
             textTransform: "capitalize",
       },

@@ -7,16 +7,22 @@ import { useFonts } from 'expo-font';
 import AppLoading from 'expo-app-loading';
 import BottomNavigation from './screen/BottomNavigation';
 import { AdMobRewarded } from 'expo-ads-admob'
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 export default function App() {
   const reward = async () => {
     await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005'); // Test ID, Replace with your-admob-unit-id
-    await AdMobRewarded.requestAdAsync();
-    await AdMobRewarded.showAdAsync();
+    try {
+      await AdMobRewarded.requestAdAsync();
+      setTimeout(() => {
+        AdMobRewarded.showAdAsync();
+      }, 5000);
+    } catch (e) {
+    }
   }
   useEffect(() => {
     reward();
-  })
+
+  }, [])
   let [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
