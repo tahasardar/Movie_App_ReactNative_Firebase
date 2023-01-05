@@ -6,9 +6,7 @@ import {
       Text,
       TouchableOpacity,
       View,
-      Dimensions,
       Image,
-      SafeAreaView,
       RefreshControl,
       PixelRatio
 } from 'react-native';
@@ -18,10 +16,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import homeStyle from '../Style/HomeStyle';
 export default function HomeScreen({ navigation }) {
       const window = PixelRatio.get();
-      const screenWidth = Dimensions.get('window').width;
-      const screenHeight = Dimensions.get('window').height;
-      // console.warn(Math.round(window));
-      const columns =Math.round(window);
+      const columns = Math.round(window);
       const [data, setData] = useState([])
       const [isRefresh, setIsRefresh] = useState(true);
       const [firstData, setFirstData] = useState([]);
@@ -154,12 +149,17 @@ export default function HomeScreen({ navigation }) {
 
                                           </View>
                                     </TouchableOpacity>
+                                    {/* <AdMobBanner
+                                    bannerSize='banner'
+                                    adUnitID={'	ca-app-pub-3940256099942544/6300978111'}
+
+                                    /> */}
                               </View>
 
                         )}
                         refreshControl={
                               <RefreshControl
-                              
+
                                     refreshing={isRefresh}
                                     onRefresh={onRefresh}
                                     tintColor={'white'}

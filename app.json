@@ -29,7 +29,11 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ayaz.moviegram"
+      "bundleIdentifier": "com.ayaz.moviegram",
+      "config": {
+
+        "googleMobileAdsAppId": "ca-app-pub-5436501513297629~2271313263"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -45,9 +49,9 @@
       "eas": {
         "projectId": "09b15b59-5ae2-4e51-9907-25cb8a3a9c64"
       }
+    },
+    "react-native-google-mobile-ads": {
+      "ios_app_id": "ca-app-pub-5436501513297629~2271313263"
     }
-  },
-  "react-native-google-mobile-ads": {
-    "ios_app_id": "ca-app-pub-5436501513297629~2271313263"
   }
 }

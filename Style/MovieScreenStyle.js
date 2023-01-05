@@ -35,7 +35,9 @@ const styles = StyleSheet.create({
 
       },
       row: {
+            // flex:0.5,
             marginTop: 10,
+            width:screenWidth*0.55,
             flexDirection: 'row',
             marginStart: 20,
       },
@@ -65,10 +67,10 @@ const styles = StyleSheet.create({
             color: 'white',
             textTransform: 'capitalize',
             textOverflow: 'ellipsis',
-            fontSize: screenWidth * 0.034,
             fontFamily: 'rabar',
             whiteSpace: 'nowrap',
             overflow: 'hidden',
+            fontSize: screenWidth * 0.034,
 
 
       },

@@ -6,6 +6,7 @@ import Player from './screen/Player';
 import { useFonts } from 'expo-font';
 import AppLoading from 'expo-app-loading';
 import 'expo-dev-client';
+// import * as Admob from 'expo-ads-admob';
 import BottomNavigation from './screen/BottomNavigation';
 export default function App() {
   let [isFontLoaded] = useFonts({
@@ -32,7 +33,7 @@ export default function App() {
             name='Movie' component={MovieScreen} />
           <Stack.Screen
             options={{
-              headerShown: false
+              headerShown: true
             }}
             name='Player' component={Player} />
         </Stack.Navigator>
