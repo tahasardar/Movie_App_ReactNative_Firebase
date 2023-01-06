@@ -1,15 +1,32 @@
-# Specify the name of the Xcode project and workspace
-project: MyProject.xcodeproj
-workspace: MyWorkspace.xcworkspace
+# Specify the Xcode version to use for the build
+xcode_version: 11.7
 
-# Specify the name of the target and the configuration to use
-target: MyApp
-configuration: Release
+# Specify the build configuration
+build_config:
+  release: true
 
-# Specify the path to the provisioning profile and signing certificate
-provisioning_profile: "/path/to/MyProvisioningProfile.mobileprovision"
-certificate: "iPhone Distribution: My Company (ABCDEFGHIJ)"
+# Specify the location of the provisioning profile and signing certificate
+provisioning_profile: /path/to/MyProvisioningProfile.mobileprovision
+certificate: iPhone Distribution: My Company (ABCDEFGHIJ)
 
 # Specify the name of the IPA file and the location to save it
 ipa: MyApp.ipa
-output_directory: "/path/to/output/directory"
+output_directory: /path/to/output/directory
+
+# Enable Expo support and specify the Expo platform to build for
+expo:
+  enabled: true
+  platform: ios
+
+# Specify the Expo username and password
+env:
+  expo_username: tahasardar
+  expo_password: Taha2003@$
+
+# Specify the workflow to use for the build
+workflows:
+  build_and_export_ipa:
+    name: Build and Export IPA
+    script:
+      - expo build:ios --clear-provisioning-profile --no-publish --release-channel staging
+      - expo export --format ipa --output-dir $OUTPUT_DIR
