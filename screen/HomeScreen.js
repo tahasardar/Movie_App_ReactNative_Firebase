@@ -8,7 +8,8 @@ import {
       View,
       Image,
       RefreshControl,
-      PixelRatio
+      PixelRatio,
+      Platform
 } from 'react-native';
 import { firebase } from '../Firebase';
 import MovieItem from '../Component/MovieItem';
@@ -162,12 +163,15 @@ export default function HomeScreen({ navigation }) {
                                           alignItems: 'center',
 
                                     }}>
+                                          {Platform.OS === 'ios' ?
 
-                                          <AdMobBanner
-                                                bannerSize="banner"
-                                                adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
-                                                servePersonalizedAds // true or f
-                                          />
+                                                <AdMobBanner
+                                                      bannerSize="banner"
+                                                      adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
+                                                      servePersonalizedAds // true or f
+                                                />
+                                                : null}
+
                                     </View>
                               </View>
 

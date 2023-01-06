@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import NoWifi from './screen/NoWifi';
 import { firebase } from './Firebase';
 import DefaultScreen from './screen/DefaultScreen';
+import { Platform } from 'react-native';
 export default function App() {
   const [isnet, setIsnet] = useState()
   const [isCheck, setIsCheck] = useState(true);
@@ -53,7 +54,9 @@ export default function App() {
   }, [isCheck])
   useEffect(() => {
     if (isnet) {
-      reward();
+      if(Platform.OS==='ios'){
+        reward();
+      }
     }
   })
   let [isFontLoaded] = useFonts({

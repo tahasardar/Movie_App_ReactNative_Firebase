@@ -7,7 +7,8 @@ import {
       RefreshControl,
       Modal,
       View,
-      Text
+      Text,
+      Platform
 } from "react-native"
 import { Searchbar } from "react-native-paper";
 import { useEffect, useState } from "react";
@@ -124,7 +125,10 @@ export default function SearchMovie({ navigation }) {
 
       }, [isRefresh]);
       useEffect(() => {
-            initial();
+            if (Platform.OS === 'ios') {
+
+                  initial();
+            }
       }, []);
       function onRefresh() {
             setIsRefresh(true);
@@ -313,11 +317,15 @@ export default function SearchMovie({ navigation }) {
 
                   }}>
 
-                        <AdMobBanner
-                              bannerSize="banner"
-                              adUnitID="ca-app-pub-5436501513297629/6040550779"
-                              servePersonalizedAds
-                        />
+
+                        {Platform.OS === 'ios' ?
+
+                              <AdMobBanner
+                                    bannerSize="banner"
+                                    adUnitID="ca-app-pub-5436501513297629/6040550779"
+                                    servePersonalizedAds
+                              />
+                              : null}
                   </View>
                   <Modal visible={isVisible}
                         transparent

@@ -8,7 +8,8 @@ import {
       ScrollView,
       SafeAreaView,
       Dimensions,
-      PixelRatio
+      PixelRatio,
+      Platform
 } from "react-native";
 import { useState, useEffect } from "react";
 import styles from '../Style/MovieScreenStyle';
@@ -103,7 +104,10 @@ export default function MovieScreen({ route, navigation }) {
                               console.warn(err);
                         }).finally((e) => {
                               setVisible(false);
-                              initial();
+                              if (Platform.OS === 'ios') {
+
+                                    initial();
+                              }
                         });
             }
       }, [isLoad]);
@@ -178,7 +182,7 @@ export default function MovieScreen({ route, navigation }) {
                   style={styles.colum}>
                   <ScrollView
                   >
-                      <Spinner
+                        <Spinner
                               cancelable={false}
                               visible={visible}
                               size={40}
@@ -212,11 +216,17 @@ export default function MovieScreen({ route, navigation }) {
 
                         }}>
 
-                              <AdMobBanner
-                                    bannerSize="banner"
-                                    adUnitID="ca-app-pub-5436501513297629/3414387434" // Test ID, Replace with your-admob-unit-id
-                                    servePersonalizedAds // true or f
-                              />
+                              {Platform.OS === 'ios' ?
+
+
+                                    <AdMobBanner
+                                          bannerSize="banner"
+                                          adUnitID="ca-app-pub-5436501513297629/3414387434" // Test ID, Replace with your-admob-unit-id
+                                          servePersonalizedAds // true or f
+                                    />
+
+                                    : null}
+
                         </View>
                         <Title name={'book-check'} text={"کورتیەک"} />
 
