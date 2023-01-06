@@ -66,9 +66,7 @@ const styles = StyleSheet.create({
       title: {
             color: 'white',
             textTransform: 'capitalize',
-            textOverflow: 'ellipsis',
             fontFamily: 'rabar',
-            whiteSpace: 'nowrap',
             overflow: 'hidden',
             fontSize: screenWidth * 0.034,
 

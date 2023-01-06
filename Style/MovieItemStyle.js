@@ -42,8 +42,6 @@ const styles = StyleSheet.create({
             color: 'white',
             overflow: 'hidden',
             fontFamily: 'rabar',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
             textTransform: "capitalize",
       },
       title2: {
@@ -55,8 +53,6 @@ const styles = StyleSheet.create({
             color: 'white',
             textAlign: 'right',
             overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
             textTransform: "capitalize",
       },
       smFontSize: {
@@ -67,9 +63,7 @@ const styles = StyleSheet.create({
             fontSize: row < 3 ? screenWidth * 0.03: screenWidth * 0.026,
             fontFamily: 'rabar',
             color: 'white',
-
       },
-
       type: {
             fontFamily: 'rabar',
             fontSize: row < 3 ? screenWidth * 0.03:  screenWidth * 0.02,

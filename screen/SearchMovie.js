@@ -35,7 +35,6 @@ export default function SearchMovie({ navigation }) {
       const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
       const row = Math.round(window);
-      console.warn(row);
       const [filteredDataSource, setFilteredDataSource] = useState([]);
       const [masterDataSource, setMasterDataSource] = useState([]);
       const [isRefresh, setIsRefresh] = useState(true)
