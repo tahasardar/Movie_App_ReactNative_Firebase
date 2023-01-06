@@ -4,8 +4,8 @@ import { TouchableOpacity } from "react-native";
 
 export default function DefaultScreen() {
       return (
-            <View style={{ alignItems: 'center', flex: 1, backgroundColor: '#11111' }}>
-                  <Image style={{ width: '100%', height: '50%' }} source={require('../assets/appIcon.png')} />
+            <View style={{ alignItems: 'center', flex: 1, backgroundColor: '#111111' }}>
+                  <Image style={{ width: '100%', height: '40%' }} source={require('../assets/appIcon.png')} />
                   <Text style={{ lineHeight: 50, fontSize: 18, margin: 10, textAlign: 'center', color: "white" }} >Hello I am Taha and here are my personal information and Social account 😘</Text>
                   <Text style={{ fontSize: 18, margin: 10, textAlign: 'center', color: "white", lineHeight: 50 }} >I am Taha study in IT department And this is my firstApp i create and i am from USA i live in canada</Text>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-around', margin: 20, width: '80%' }}>

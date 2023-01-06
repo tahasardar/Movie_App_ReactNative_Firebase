@@ -15,7 +15,6 @@ import DefaultScreen from './screen/DefaultScreen';
 export default function App() {
   const [isnet, setIsnet] = useState()
   const [isCheck, setIsCheck] = useState(true);
-  const [isPublish, setIsPublish] = useState('no');
   const [published, setPublished] = useState(false);
   
   const reward = async () => {
@@ -40,15 +39,12 @@ export default function App() {
           id: key,
           ...item[key]
         }));
-        setIsPublish(datas[0].isPublish);
-
-      }).finally((e) => {
-        if (isPublish === 'yes') {
+        if (datas[0].isPublish === 'yes') {
           setPublished(true);
-        }else{
-          setIsPublish(false);
+        }else if(datas[0].isPublish ==='no'){
+          setPublished(false);
         }
-      })
+      });
     } else {
       setIsCheck(false);
       setIsnet(false);
@@ -56,7 +52,7 @@ export default function App() {
   }, [isCheck])
   useEffect(() => {
     if (isnet) {
-      // reward();
+      reward();
     }
 
   })
