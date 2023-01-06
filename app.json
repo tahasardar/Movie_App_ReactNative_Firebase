@@ -20,7 +20,8 @@
       "backgroundColor": "#000000"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/09b15b59-5ae2-4e51-9907-25cb8a3a9c64"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -30,6 +31,14 @@
       "bundleIdentifier": "com.ayaz.moviegram",
       "config": {
         "googleMobileAdsAppId": "ca-app-pub-5436501513297629~2271313263"
+      },
+      "infoPlist": {
+        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you.",
+        "SKAdNetworkItems": [
+          {
+            "SKAdNetworkIdentifier": "cstr6suwn9.skadnetwork"
+          }
+        ]
       }
     },
     "android": {
@@ -46,6 +55,9 @@
       "eas": {
         "projectId": "09b15b59-5ae2-4e51-9907-25cb8a3a9c64"
       }
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     }
   }
 }
