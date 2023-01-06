@@ -1,24 +1,15 @@
-workflows:
-  build-and-publish:
-    name: Build and publish
-    environment:
-      expo:
-        sdk: 45
-    scripts:
-      - expo build:ios --release-channel production
-    artifacts:
-      - build/ios/*.ipa
-      - build/ios/ExportOptions.plist
-    publishing:
-      email:
-        recipients:
-          - tahamziri69@gmail.com
-      releases:
-        draft: true
-        prerelease: true
-        assets:
-          - build/ios/*.ipa
-          - build/ios/ExportOptions.plist
-    cache:
-      - node_modules
+# Specify the name of the Xcode project and workspace
+project: MyProject.xcodeproj
+workspace: MyWorkspace.xcworkspace
 
+# Specify the name of the target and the configuration to use
+target: MyApp
+configuration: Release
+
+# Specify the path to the provisioning profile and signing certificate
+provisioning_profile: "/path/to/MyProvisioningProfile.mobileprovision"
+certificate: "iPhone Distribution: My Company (ABCDEFGHIJ)"
+
+# Specify the name of the IPA file and the location to save it
+ipa: MyApp.ipa
+output_directory: "/path/to/output/directory"
