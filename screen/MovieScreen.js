@@ -178,8 +178,7 @@ export default function MovieScreen({ route, navigation }) {
                   style={styles.colum}>
                   <ScrollView
                   >
-
-                        <Spinner
+                      <Spinner
                               cancelable={false}
                               visible={visible}
                               size={40}

@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
       },
       row: {
             // flex:0.5,
-            marginTop: 10,
+            marginTop: 20,
             width:screenWidth*0.55,
             flexDirection: 'row',
             marginStart: 20,
