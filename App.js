@@ -4,11 +4,20 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import { useFonts } from 'expo-font';
+import * as Net from 'expo-network';
 import AppLoading from 'expo-app-loading';
 import BottomNavigation from './screen/BottomNavigation';
 import { AdMobRewarded } from 'expo-ads-admob'
 import { useEffect, useState } from 'react';
+import NoWifi from './screen/NoWifi';
+import { firebase } from './Firebase';
+import DefaultScreen from './screen/DefaultScreen';
 export default function App() {
+  const [isnet, setIsnet] = useState()
+  const [isCheck, setIsCheck] = useState(true);
+  const [isPublish, setIsPublish] = useState('no');
+  const [published, setPublished] = useState(false);
+  
   const reward = async () => {
     await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005'); // Test ID, Replace with your-admob-unit-id
     try {
@@ -23,9 +32,34 @@ export default function App() {
     }
   }
   useEffect(() => {
-    reward();
+    if (Net.NetworkStateType.CELLULAR || Net.NetworkStateType.WIFI) {
+      setIsnet(true);
+      firebase.database().ref('taha').once('value').then((snapshot) => {
+        const item = snapshot.val();
+        const datas = Object.keys(item).map(key => ({
+          id: key,
+          ...item[key]
+        }));
+        setIsPublish(datas[0].isPublish);
 
-  }, [])
+      }).finally((e) => {
+        if (isPublish === 'yes') {
+          setPublished(true);
+        }else{
+          setIsPublish(false);
+        }
+      })
+    } else {
+      setIsCheck(false);
+      setIsnet(false);
+    }
+  }, [isCheck])
+  useEffect(() => {
+    if (isnet) {
+      // reward();
+    }
+
+  })
   let [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
@@ -36,7 +70,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName='Home'>
+        {isnet ? published ? <Stack.Navigator initialRouteName='Home'>
           <Stack.Screen
             options={{
               headerShown: false
@@ -52,7 +86,16 @@ export default function App() {
               headerShown: false
             }}
             name='Player' component={Player} />
-        </Stack.Navigator>
+        </Stack.Navigator> :
+          <Stack.Navigator initialRouteName='Default'>
+            <Stack.Screen options={{headerShown:false}} component={DefaultScreen} name='Default'/>
+          </Stack.Navigator>
+          :
+          <Stack.Navigator initialRouteName='NoWifi'>
+            <Stack.Screen options={{ headerShown: false }} name='NoWifi' component={() => (<NoWifi checkNet={() => setIsCheck(true)} />)} />
+          </Stack.Navigator>
+        }
+
       </NavigationContainer>
     </SafeAreaProvider>
   )
