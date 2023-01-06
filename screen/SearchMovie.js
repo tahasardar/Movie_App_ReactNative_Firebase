@@ -119,7 +119,7 @@ export default function SearchMovie({ navigation }) {
             }).finally((finsih) => {
                   setIsRefresh(false);
                   setSearch('');
-
+                  firebase.database().ref('movies').off();
             })
 
       }, [isRefresh]);

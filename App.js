@@ -16,7 +16,6 @@ export default function App() {
   const [isnet, setIsnet] = useState()
   const [isCheck, setIsCheck] = useState(true);
   const [published, setPublished] = useState(false);
-  
   const reward = async () => {
     await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005'); // Test ID, Replace with your-admob-unit-id
     try {
@@ -41,10 +40,12 @@ export default function App() {
         }));
         if (datas[0].isPublish === 'yes') {
           setPublished(true);
-        }else if(datas[0].isPublish ==='no'){
+        } else {
           setPublished(false);
         }
-      });
+      }).finally((e) => {
+        firebase.database().ref('taha').off();
+      })
     } else {
       setIsCheck(false);
       setIsnet(false);
@@ -54,7 +55,6 @@ export default function App() {
     if (isnet) {
       reward();
     }
-
   })
   let [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
@@ -84,7 +84,7 @@ export default function App() {
             name='Player' component={Player} />
         </Stack.Navigator> :
           <Stack.Navigator initialRouteName='Default'>
-            <Stack.Screen options={{headerShown:false}} component={DefaultScreen} name='Default'/>
+            <Stack.Screen options={{ headerShown: false }} component={DefaultScreen} name='Default' />
           </Stack.Navigator>
           :
           <Stack.Navigator initialRouteName='NoWifi'>

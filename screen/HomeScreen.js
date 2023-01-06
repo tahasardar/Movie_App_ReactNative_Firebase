@@ -37,8 +37,7 @@ export default function HomeScreen({ navigation }) {
 
             }).finally((e) => {
                   setIsRefresh(false);
-
-
+                  firebase.database().ref('movies').off();
             });
       }, [isRefresh]);
       // Refreshing 
