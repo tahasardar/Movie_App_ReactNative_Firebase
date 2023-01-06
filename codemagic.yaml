@@ -1,0 +1,24 @@
+workflows:
+  build-and-publish:
+    name: Build and publish
+    environment:
+      expo:
+        sdk: 45
+    scripts:
+      - expo build:ios --release-channel production
+    artifacts:
+      - build/ios/*.ipa
+      - build/ios/ExportOptions.plist
+    publishing:
+      email:
+        recipients:
+          - tahamziri69@gmail.com
+      releases:
+        draft: true
+        prerelease: true
+        assets:
+          - build/ios/*.ipa
+          - build/ios/ExportOptions.plist
+    cache:
+      - node_modules
+
