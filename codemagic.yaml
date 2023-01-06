@@ -7,7 +7,6 @@ build_config:
 
 # Specify the location of the provisioning profile and signing certificate
 provisioning_profile: /path/to/MyProvisioningProfile.mobileprovision
-certificate: iPhone Distribution: My Company (ABCDEFGHIJ)
 
 # Specify the name of the IPA file and the location to save it
 ipa: MyApp.ipa
