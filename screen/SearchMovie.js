@@ -1,4 +1,14 @@
-import { Keyboard, SafeAreaView, TouchableOpacity, Dimensions, PixelRatio, RefreshControl, Modal, View, Text } from "react-native"
+import {
+      Keyboard,
+      SafeAreaView,
+      TouchableOpacity,
+      Dimensions,
+      PixelRatio,
+      RefreshControl,
+      Modal,
+      View,
+      Text
+} from "react-native"
 import { Searchbar } from "react-native-paper";
 import { useEffect, useState } from "react";
 import { FlatList } from "react-native-gesture-handler";
@@ -21,16 +31,15 @@ export default function SearchMovie({ navigation }) {
             } catch (e) {
 
             }
-
       }
       const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
       const row = Math.round(window);
+      console.warn(row);
       const [filteredDataSource, setFilteredDataSource] = useState([]);
       const [masterDataSource, setMasterDataSource] = useState([]);
       const [isRefresh, setIsRefresh] = useState(true)
       const [search, setSearch] = useState('');
-      const [load, setLoad] = useState(true);
       const [isVisible, setIsVisible] = useState(false);
       const [lan, setLan] = useState(false);
       const langauge = [
@@ -98,7 +107,7 @@ export default function SearchMovie({ navigation }) {
                   value: "Bollywood",
             },
       ]
-     
+
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
@@ -114,16 +123,14 @@ export default function SearchMovie({ navigation }) {
 
             })
 
-      }, [load]);
+      }, [isRefresh]);
       useEffect(() => {
             initial();
-      },[]);
+      }, []);
       function onRefresh() {
             setIsRefresh(true);
-            setLoad(!load);
       }
       const searchFilterByLable = (text) => {
-            // Check i searched text is not blank
             if (text) {
                   const newData = masterDataSource.filter(function (item) {
                         const itemData = item.Lable
@@ -141,7 +148,6 @@ export default function SearchMovie({ navigation }) {
             }
       };
       const searchFilterByLanguage = (text) => {
-            // Check i searched text is not blank
             if (text) {
                   const newData = masterDataSource.filter(function (item) {
                         const itemData = item.type
@@ -159,7 +165,6 @@ export default function SearchMovie({ navigation }) {
             }
       };
       const searchFilterFunction = (text) => {
-            // Check i searched text is not blank
             if (text) {
                   const newData = masterDataSource.filter(function (item) {
                         const itemData = item.FilmName
@@ -252,9 +257,6 @@ export default function SearchMovie({ navigation }) {
                   flex: 1,
                   backgroundColor: '#212121',
             }}>
-
-
-
                   <SafeAreaView style={{
                         maxWidth: '100%',
                         flexDirection: 'row-reverse',
@@ -314,21 +316,17 @@ export default function SearchMovie({ navigation }) {
 
                         <AdMobBanner
                               bannerSize="banner"
-                              adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
-                              servePersonalizedAds // true or f
+                              adUnitID="ca-app-pub-5436501513297629/6040550779"
+                              servePersonalizedAds
                         />
                   </View>
                   <Modal visible={isVisible}
                         transparent
                         animationType="slide"
-                        onTouchCancel={true}
-                        onPointerCancel={true}
-                        onPointerCancelCapture={true}
                         onRequestClose={() => setIsVisible(false)}
                   >
                         <View style={styles.modal}>
                               <View style={modalStyle.view1}>
-
                                     <FlatList
                                           ListHeaderComponent={() => (
                                                 <View>
@@ -336,10 +334,7 @@ export default function SearchMovie({ navigation }) {
                                                             style={{ padding: 5 }}
                                                             onPress={() => setIsVisible(false)}
                                                       >
-
                                                             <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
-
-
 
                                                       </TouchableOpacity>
                                                       <View
@@ -354,8 +349,6 @@ export default function SearchMovie({ navigation }) {
                                                             }>کیش جور؟</Text>
                                                       </View>
                                                 </View>
-
-
                                           )}
                                           data={labels}
                                           keyExtractor={(item, index) => index.toString()}
@@ -372,7 +365,6 @@ export default function SearchMovie({ navigation }) {
                   >
                         <View style={styles.modal}>
                               <View style={modalStyle.view1}>
-
                                     <FlatList
                                           ListHeaderComponent={() => (
                                                 <View>
@@ -381,8 +373,6 @@ export default function SearchMovie({ navigation }) {
                                                             onPress={() => setLan(false)}
                                                       >
                                                             <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
-
-
 
                                                       </TouchableOpacity>
                                                       <View
@@ -408,7 +398,7 @@ export default function SearchMovie({ navigation }) {
                   </Modal>
                   <FlatList
                         style={{ marginTop: 10 }}
-                        keyExtractor={(item, index) => item.id}
+                        keyExtractor={filteredDataSource.id}
                         data={filteredDataSource}
                         refreshControl={<RefreshControl refreshing={isRefresh}
                               tintColor={'white'}

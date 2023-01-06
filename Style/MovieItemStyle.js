@@ -2,13 +2,9 @@ import { StyleSheet } from "react-native";
 import { Dimensions, PixelRatio } from "react-native";
 const window = PixelRatio.get();
 const screenWidth = Dimensions.get('window').width;
-const screenHeight = Dimensions.get('window').height;
-const widthImg = Math.round(screenWidth / window) - (Math.round(window * 15));
-const heightImg = Math.round(screenWidth / window) - (Math.round(window * window))
-// console.warn((screenWidth * 0.02));
 const row = Math.round(window);
 
-// console.warn(Math.round(window*screenWidth)/2);
+
 const styles = StyleSheet.create({
       MovieImg: {
             width: row < 3 ? screenWidth * 0.44 : screenWidth * 0.28,
@@ -29,7 +25,7 @@ const styles = StyleSheet.create({
             margin: 5,
       },
       steady: {
-            width: screenWidth * 0.26,
+            width: row <3? screenWidth * 0.42 : screenWidth * 0.26,
             marginVertical: 3,
             marginStart: 5,
             // marginHorizontal: 5,
@@ -41,12 +37,12 @@ const styles = StyleSheet.create({
             alignItems: 'center',
       },
       title: {
-            fontSize: screenWidth * 0.03,
+            fontSize: row < 3 ? screenWidth * 0.04: screenWidth * 0.03,
             marginTop: 3,
             color: 'white',
             overflow: 'hidden',
             fontFamily: 'rabar',
-            // textOverflow: 'ellipsis',
+            textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
             textTransform: "capitalize",
       },
@@ -59,7 +55,7 @@ const styles = StyleSheet.create({
             color: 'white',
             textAlign: 'right',
             overflow: 'hidden',
-            // textOverflow: 'ellipsis',
+            textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
             textTransform: "capitalize",
       },
@@ -68,7 +64,7 @@ const styles = StyleSheet.create({
             fontSize: 10,
       },
       year: {
-            fontSize: screenWidth * 0.026,
+            fontSize: row < 3 ? screenWidth * 0.03: screenWidth * 0.026,
             fontFamily: 'rabar',
             color: 'white',
 
@@ -76,7 +72,7 @@ const styles = StyleSheet.create({
 
       type: {
             fontFamily: 'rabar',
-            fontSize: screenWidth * 0.02,
+            fontSize: row < 3 ? screenWidth * 0.03:  screenWidth * 0.02,
             color: 'red',
       }
 });

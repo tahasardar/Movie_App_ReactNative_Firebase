@@ -22,13 +22,10 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
       AdMobBanner,
       AdMobInterstitial,
-      PublisherBanner,
-      AdMobRewarded,
-      setTestDeviceIDAsync,
 } from 'expo-ads-admob';
 export default function MovieScreen({ route, navigation }) {
       const initial = async () => {
-            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/3395325697'); // Test ID, Replace with your-admob-unit-id
+            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/1151186178'); // Test ID, Replace with your-admob-unit-id
             try {
                   await AdMobInterstitial.requestAdAsync({ servePersonalizedAds: true });
                   await AdMobInterstitial.showAdAsync();
@@ -37,9 +34,7 @@ export default function MovieScreen({ route, navigation }) {
             }
 
       }
-      const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
-      const screenHeight = Dimensions.get('window').height;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
       const [mainUrl, setMainUrl] = useState(route.params.url);
       const [isVisible, setIsVisible] = useState(false);
@@ -70,9 +65,7 @@ export default function MovieScreen({ route, navigation }) {
                   break;
 
       }
-      useEffect(() => {
-            initial();
-      })
+
       useEffect(() => {
             if (route.params.isSeries === 'true') {
                   const data = Object.keys(seriesData).map(key => ({
@@ -110,7 +103,7 @@ export default function MovieScreen({ route, navigation }) {
                               console.warn(err);
                         }).finally((e) => {
                               setVisible(false);
-
+                              initial();
                         });
             }
       }, [isLoad]);
@@ -178,11 +171,10 @@ export default function MovieScreen({ route, navigation }) {
             if (name.includes('Server')) {
                   nm = name.replace('Server ', 'سێرڤەر');
             }
-            // console.warn(name);
             return nm;
       }
       return (
-            <SafeAreaView
+            <View
                   style={styles.colum}>
                   <ScrollView
                   >
@@ -223,7 +215,7 @@ export default function MovieScreen({ route, navigation }) {
 
                               <AdMobBanner
                                     bannerSize="banner"
-                                    adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
+                                    adUnitID="ca-app-pub-5436501513297629/3414387434" // Test ID, Replace with your-admob-unit-id
                                     servePersonalizedAds // true or f
                               />
                         </View>
@@ -268,6 +260,7 @@ export default function MovieScreen({ route, navigation }) {
                               contentContainerStyle={{
                                     marginTop: 10
                               }}
+                              initialNumToRender={2}
                               keyExtractor={(item, index) => index.toString()}
                               renderItem={(itemData) => (
                                     <SeriesItem
@@ -279,6 +272,6 @@ export default function MovieScreen({ route, navigation }) {
                         /> : null}
                   </ScrollView>
                   <StatusBar style="inverted" animated hideTransitionAnimation="" />
-            </SafeAreaView>
+            </View>
       )
 }

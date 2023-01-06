@@ -4,6 +4,7 @@ import { TouchableOpacity, PixelRatio } from 'react-native';
 import styles from '../Style/MovieItemStyle';
 export default function SearchItem(props) {
       const window = PixelRatio.get();
+      const row = Math.round(window);
       const screenWidth = Dimensions.get('window').width;
       const screenHeight = Dimensions.get('window').height;
       return (
@@ -26,9 +27,9 @@ export default function SearchItem(props) {
                               <Text allowFontScaling={false} numberOfLines={1} style={{
                                     color: 'white',
                                     fontFamily: 'rabar',
-                                    fontSize: screenWidth * 0.036,
+                                    fontSize: row <3 ? screenWidth * 0.04: screenWidth * 0.036,
                                     overflow: 'hidden',
-                                    marginEnd: screenWidth * 0.07,
+                                    marginEnd: row <3 ?screenWidth * 0.15: screenWidth * 0.07,
                                     fontFamily: 'rabar',
                                     textOverflow: 'ellipsis',
                                     whiteSpace: 'nowrap',
@@ -39,17 +40,17 @@ export default function SearchItem(props) {
                               <Text allowFontScaling={false} style={{
                                     marginVertical: 10,
                                     color: 'red',
-                                    fontSize: screenWidth * 0.03,
+                                    fontSize: row <3 ? screenWidth * 0.035: screenWidth * 0.03,
                                     fontFamily: 'rabar'
 
 
                               }}>{props.year}</Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
-                                    <MaterialCommunityIcons name='label' size={screenWidth * 0.05} color={'red'} />
+                                    <MaterialCommunityIcons name='label' size={ row <3 ? screenWidth * 0.06:screenWidth * 0.05} color={'red'} />
                                     <Text allowFontScaling={false} style={{
                                           color: 'white',
                                           marginVertical: 10,
-                                          fontSize: screenWidth * 0.03,
+                                          fontSize:row <3 ? screenWidth * 0.035: screenWidth * 0.03,
                                           marginHorizontal: 10,
                                           fontFamily: 'rabar'
                                     }}>{props.label}</Text>

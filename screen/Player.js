@@ -20,7 +20,7 @@ export default function Player({ route }) {
                   }}>
                         <AdMobBanner
                               bannerSize="banner"
-                              adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
+                              adUnitID="ca-app-pub-5436501513297629/1464965228" // Test ID, Replace with your-admob-unit-id
                               servePersonalizedAds // true or f
                         />
                   </View>

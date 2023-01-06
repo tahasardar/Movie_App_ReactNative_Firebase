@@ -15,8 +15,11 @@ export default function App() {
       await AdMobRewarded.requestAdAsync();
       setTimeout(() => {
         AdMobRewarded.showAdAsync();
+        AdMobRewarded.dismissAdAsync();
       }, 5000);
+      AdMobRewarded.dismissAdAsync();
     } catch (e) {
+      AdMobRewarded.dismissAdAsync();
     }
   }
   useEffect(() => {
@@ -40,7 +43,6 @@ export default function App() {
             }}
             name='Home' component={BottomNavigation} />
           <Stack.Screen
-
             options={{
               headerShown: false
             }}

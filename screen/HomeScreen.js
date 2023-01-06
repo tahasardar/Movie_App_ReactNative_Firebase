@@ -16,10 +16,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import homeStyle from '../Style/HomeStyle';
 import {
       AdMobBanner,
-      AdMobInterstitial,
-      PublisherBanner,
-      AdMobRewarded,
-      setTestDeviceIDAsync,
 } from 'expo-ads-admob';
 export default function HomeScreen({ navigation }) {
 
@@ -184,6 +180,7 @@ export default function HomeScreen({ navigation }) {
                                     tintColor={'white'}
                               />
                         }
+                        initialNumToRender={10}
                         data={formatData(data, columns)}
                         numColumns={columns}
                         keyExtractor={(item, index) => index.toString()}
