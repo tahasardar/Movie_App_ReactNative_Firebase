@@ -24,15 +24,6 @@ import {
 } from 'expo-ads-admob';
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function SearchMovie({ navigation }) {
-      const initial = async () => {
-            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/3395325697'); // Test ID, Replace with your-admob-unit-id
-            try {
-                  await AdMobInterstitial.requestAdAsync({ servePersonalizedAds: true });
-                  await AdMobInterstitial.showAdAsync();
-            } catch (e) {
-
-            }
-      }
       const window = PixelRatio.get();
       const screenWidth = Dimensions.get('window').width;
       const row = Math.round(window);
@@ -124,12 +115,6 @@ export default function SearchMovie({ navigation }) {
             })
 
       }, [isRefresh]);
-      useEffect(() => {
-            if (Platform.OS === 'ios') {
-
-                  initial();
-            }
-      }, []);
       function onRefresh() {
             setIsRefresh(true);
       }
