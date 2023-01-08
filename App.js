@@ -24,7 +24,7 @@ export default function App() {
       setTimeout(() => {
         AdMobRewarded.showAdAsync();
         AdMobRewarded.dismissAdAsync();
-      }, 5000);
+      }, 1000);
       AdMobRewarded.dismissAdAsync();
     } catch (e) {
       AdMobRewarded.dismissAdAsync();

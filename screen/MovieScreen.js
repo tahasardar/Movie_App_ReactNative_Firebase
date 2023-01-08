@@ -26,7 +26,7 @@ import {
 } from 'expo-ads-admob';
 export default function MovieScreen({ route, navigation }) {
       const initial = async () => {
-            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/1151186178'); // Test ID, Replace with your-admob-unit-id
+            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/1151186178');
             try {
                   await AdMobInterstitial.requestAdAsync({ servePersonalizedAds: true });
                   await AdMobInterstitial.showAdAsync();
@@ -67,12 +67,6 @@ export default function MovieScreen({ route, navigation }) {
 
       }
 
-      useEffect(() => {
-            if (Platform.OS === 'ios') {
-
-                  initial();
-            }
-      })
       useEffect(() => {
 
             if (route.params.isSeries === 'true') {
@@ -180,6 +174,12 @@ export default function MovieScreen({ route, navigation }) {
             }
             return nm;
       }
+      useEffect(() => {
+            if (Platform.OS === 'ios') {
+
+                  initial();
+            }
+      }, [])
       return (
             <View
                   style={styles.colum}>
