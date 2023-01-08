@@ -68,6 +68,13 @@ export default function MovieScreen({ route, navigation }) {
       }
 
       useEffect(() => {
+            if (Platform.OS === 'ios') {
+
+                  initial();
+            }
+      })
+      useEffect(() => {
+
             if (route.params.isSeries === 'true') {
                   const data = Object.keys(seriesData).map(key => ({
                         id: key,
@@ -104,10 +111,6 @@ export default function MovieScreen({ route, navigation }) {
                               console.warn(err);
                         }).finally((e) => {
                               setVisible(false);
-                              if (Platform.OS === 'ios') {
-
-                                    initial();
-                              }
                         });
             }
       }, [isLoad]);
