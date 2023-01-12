@@ -18,7 +18,7 @@ export default function App() {
   const [isCheck, setIsCheck] = useState(true);
   const [published, setPublished] = useState(false);
   const reward = async () => {
-    await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005'); // Test ID, Replace with your-admob-unit-id
+    await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005');
     try {
       await AdMobRewarded.requestAdAsync();
       setTimeout(() => {
@@ -54,7 +54,7 @@ export default function App() {
   }, [isCheck])
   useEffect(() => {
     if (isnet) {
-      if(Platform.OS==='ios'){
+      if (Platform.OS === 'ios') {
         reward();
       }
     }

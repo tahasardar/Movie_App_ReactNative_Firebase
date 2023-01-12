@@ -25,7 +25,6 @@ export default function HomeScreen({ navigation }) {
       const [data, setData] = useState([])
       const [isRefresh, setIsRefresh] = useState(true);
       const [firstData, setFirstData] = useState([]);
-
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
@@ -34,7 +33,8 @@ export default function HomeScreen({ navigation }) {
                         ...item[key]
                   }));
                   setData(datas);
-                  setFirstData(datas[0]);
+                  const random = Math.floor(Math.random() * (datas.length - 0) + 0);
+                  setFirstData(datas[random]);
 
             }).finally((e) => {
                   setIsRefresh(false);
