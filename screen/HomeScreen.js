@@ -18,28 +18,37 @@ import homeStyle from '../Style/HomeStyle';
 import {
       AdMobBanner,
 } from 'expo-ads-admob';
+import * as Net from 'expo-network';
+import { Snackbar } from 'react-native-paper';
 export default function HomeScreen({ navigation }) {
-
       const window = PixelRatio.get();
       const columns = Math.round(window);
       const [data, setData] = useState([])
+      const [visible, setVisible] = useState(false)
       const [isRefresh, setIsRefresh] = useState(true);
       const [firstData, setFirstData] = useState([]);
       useEffect(() => {
-            firebase.database().ref('movies').once('value').then((snapshot) => {
-                  const item = snapshot.val();
-                  const datas = Object.keys(item).map(key => ({
-                        id: key,
-                        ...item[key]
-                  }));
-                  setData(datas);
-                  const random = Math.floor(Math.random() * (datas.length - 0) + 0);
-                  setFirstData(datas[random]);
+            if (Net.NetworkStateType.WIFI || Net.NetworkStateType.CELLULAR) {
+                  setVisible(false);
+                  firebase.database().ref('movies').once('value').then((snapshot) => {
+                        const item = snapshot.val();
+                        const datas = Object.keys(item).map(key => ({
+                              id: key,
+                              ...item[key]
+                        }));
+                        const random = Math.floor(Math.random() * (datas.length - 0) + 0);
+                        setData(datas);
+                        setFirstData(datas[random]);
 
-            }).finally((e) => {
-                  setIsRefresh(false);
-                  firebase.database().ref('movies').off();
-            });
+                  }).finally((e) => {
+                        setIsRefresh(false);
+                        firebase.database().ref('movies').off();
+                  });
+
+
+            } else {
+                  setVisible(true);
+            }
       }, [isRefresh]);
       // Refreshing 
       function onRefresh() {
@@ -188,6 +197,14 @@ export default function HomeScreen({ navigation }) {
                         numColumns={columns}
                         keyExtractor={(item, index) => index.toString()}
                         renderItem={renderItem} />
+                  <Snackbar visible={visible} style={{}}>
+                        <View style={{ flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' }}>
+                              <Text style={{ color: 'white', fontFamily: 'rabar' }}>
+                                    هێلا ئنترنێتێ نینە
+                              </Text>
+                              <MaterialCommunityIcons name='wifi-cancel' size={20} color={'red'} />
+                        </View>
+                  </Snackbar>
                   <StatusBar style="inverted" animated hideTransitionAnimation="" />
             </View>
       );

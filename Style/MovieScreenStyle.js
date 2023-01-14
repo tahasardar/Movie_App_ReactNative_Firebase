@@ -67,7 +67,6 @@ const styles = StyleSheet.create({
             color: 'white',
             textTransform: 'capitalize',
             fontFamily: 'rabar',
-            overflow: 'hidden',
             fontSize: screenWidth * 0.034,
 
 

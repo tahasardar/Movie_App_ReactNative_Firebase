@@ -21,11 +21,7 @@ export default function App() {
     await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005');
     try {
       await AdMobRewarded.requestAdAsync();
-      setTimeout(() => {
         AdMobRewarded.showAdAsync();
-        AdMobRewarded.dismissAdAsync();
-      }, 1000);
-      AdMobRewarded.dismissAdAsync();
     } catch (e) {
       AdMobRewarded.dismissAdAsync();
     }

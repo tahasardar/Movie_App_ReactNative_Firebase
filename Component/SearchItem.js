@@ -28,11 +28,8 @@ export default function SearchItem(props) {
                                     color: 'white',
                                     fontFamily: 'rabar',
                                     fontSize: row <3 ? screenWidth * 0.04: screenWidth * 0.036,
-                                    overflow: 'hidden',
                                     marginEnd: row <3 ?screenWidth * 0.15: screenWidth * 0.07,
                                     fontFamily: 'rabar',
-                                    textOverflow: 'ellipsis',
-                                    whiteSpace: 'nowrap',
                                     textTransform: "capitalize",
                                     marginBottom: 10,
                               }}>{props.title}</Text>

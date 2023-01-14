@@ -8,7 +8,6 @@ const homeStyle = StyleSheet.create({
             flex: 1,
             alignItems: 'center',
             backgroundColor: '#212121',
-            overflowX: 'hidden',
       },
       FlatList: {
             alignItems: 'center',

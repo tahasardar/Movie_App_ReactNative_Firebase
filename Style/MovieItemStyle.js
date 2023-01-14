@@ -40,7 +40,6 @@ const styles = StyleSheet.create({
             fontSize: row < 3 ? screenWidth * 0.04: screenWidth * 0.03,
             marginTop: 3,
             color: 'white',
-            overflow: 'hidden',
             fontFamily: 'rabar',
             textTransform: "capitalize",
       },
@@ -52,7 +51,6 @@ const styles = StyleSheet.create({
             marginHorizontal: 10,
             color: 'white',
             textAlign: 'right',
-            overflow: 'hidden',
             textTransform: "capitalize",
       },
       smFontSize: {
