@@ -30,7 +30,7 @@ export default function HomeScreen({ navigation }) {
       useEffect(() => {
             if (Net.NetworkStateType.WIFI || Net.NetworkStateType.CELLULAR) {
                   setVisible(false);
-                  firebase.database().ref('movies').once('value').then((snapshot) => {
+                  firebase.database().ref('movies').limitToFirst(30).once('value').then((snapshot) => {
                         const item = snapshot.val();
                         const datas = Object.keys(item).map(key => ({
                               id: key,
