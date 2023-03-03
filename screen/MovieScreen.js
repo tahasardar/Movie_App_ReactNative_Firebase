@@ -20,21 +20,9 @@ import QualityItem from "../Component/QualityItem";
 import Title from "../Component/Title";
 import Spinner from "react-native-loading-spinner-overlay";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import {
-      AdMobBanner,
-      AdMobInterstitial,
-} from 'expo-ads-admob';
+
 export default function MovieScreen({ route, navigation }) {
-      const initial = async () => {
-            await AdMobInterstitial.setAdUnitID('ca-app-pub-5436501513297629/1151186178');
-            try {
-                  await AdMobInterstitial.requestAdAsync({ servePersonalizedAds: true });
-                  await AdMobInterstitial.showAdAsync();
-            } catch (e) {
-
-            }
-
-      }
+     
       const screenWidth = Dimensions.get('window').width;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
       const [mainUrl, setMainUrl] = useState(route.params.url);
@@ -174,12 +162,7 @@ export default function MovieScreen({ route, navigation }) {
             }
             return nm;
       }
-      useEffect(() => {
-            if (Platform.OS === 'ios') {
-
-                  initial();
-            }
-      }, [])
+      
       return (
             <View
                   style={styles.colum}>
@@ -219,16 +202,7 @@ export default function MovieScreen({ route, navigation }) {
 
                         }}>
 
-                              {Platform.OS === 'ios' ?
-
-
-                                    <AdMobBanner
-                                          bannerSize="banner"
-                                          adUnitID="ca-app-pub-5436501513297629/3414387434" // Test ID, Replace with your-admob-unit-id
-                                          servePersonalizedAds // true or f
-                                    />
-
-                                    : null}
+                              
 
                         </View>
                         <Title name={'book-check'} text={"کورتیەک"} />

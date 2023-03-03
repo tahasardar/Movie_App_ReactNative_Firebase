@@ -1,13 +1,7 @@
 import { WebView } from 'react-native-webview';
 import { StatusBar } from "expo-status-bar";
 import { Platform, View } from 'react-native';
-import {
-      AdMobBanner,
-      AdMobInterstitial,
-      PublisherBanner,
-      AdMobRewarded,
-      setTestDeviceIDAsync,
-} from 'expo-ads-admob';
+
 export default function Player({ route }) {
       return (
             <View style={{ flex: 1, backgroundColor: 'black' }}>
@@ -18,15 +12,7 @@ export default function Player({ route }) {
                         alignItems: 'center',
 
                   }}>
-                        {Platform.OS === 'ios' ?
-
-                              <AdMobBanner
-                                    bannerSize="banner"
-                                    adUnitID="ca-app-pub-5436501513297629/1464965228" // Test ID, Replace with your-admob-unit-id
-                                    servePersonalizedAds // true or f
-                              />
-                              : null
-                        }
+                        
                   </View>
                   <WebView
                         scalesPageToFit

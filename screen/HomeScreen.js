@@ -15,9 +15,6 @@ import { firebase } from '../Firebase';
 import MovieItem from '../Component/MovieItem';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import homeStyle from '../Style/HomeStyle';
-import {
-      AdMobBanner,
-} from 'expo-ads-admob';
 import * as Net from 'expo-network';
 import { Snackbar } from 'react-native-paper';
 export default function HomeScreen({ navigation }) {
@@ -172,15 +169,7 @@ export default function HomeScreen({ navigation }) {
                                           alignItems: 'center',
 
                                     }}>
-                                          {Platform.OS === 'ios' ?
-
-                                                <AdMobBanner
-                                                      bannerSize="banner"
-                                                      adUnitID="ca-app-pub-5436501513297629/7832677429" // Test ID, Replace with your-admob-unit-id
-                                                      servePersonalizedAds // true or f
-                                                />
-                                                : null}
-
+                                          
                                     </View>
                               </View>
 

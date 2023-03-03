@@ -7,25 +7,14 @@ import { useFonts } from 'expo-font';
 import * as Net from 'expo-network';
 import AppLoading from 'expo-app-loading';
 import BottomNavigation from './screen/BottomNavigation';
-import { AdMobRewarded } from 'expo-ads-admob'
 import { useEffect, useState } from 'react';
 import NoWifi from './screen/NoWifi';
 import { firebase } from './Firebase';
-import DefaultScreen from './screen/DefaultScreen';
 import { Platform } from 'react-native';
 export default function App() {
   const [isnet, setIsnet] = useState()
   const [isCheck, setIsCheck] = useState(true);
   const [published, setPublished] = useState(false);
-  const reward = async () => {
-    await AdMobRewarded.setAdUnitID('ca-app-pub-5436501513297629/3203754005');
-    try {
-      await AdMobRewarded.requestAdAsync();
-        AdMobRewarded.showAdAsync();
-    } catch (e) {
-      AdMobRewarded.dismissAdAsync();
-    }
-  }
   useEffect(() => {
     if (Net.NetworkStateType.CELLULAR || Net.NetworkStateType.WIFI) {
       setIsnet(true);
@@ -48,13 +37,7 @@ export default function App() {
       setIsnet(false);
     }
   }, [isCheck])
-  useEffect(() => {
-    if (isnet) {
-      if (Platform.OS === 'ios') {
-        reward();
-      }
-    }
-  })
+
   let [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
@@ -65,7 +48,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <NavigationContainer>
-        {isnet ? published ? <Stack.Navigator initialRouteName='Home'>
+        {isnet ? <Stack.Navigator initialRouteName='Home'>
           <Stack.Screen
             options={{
               headerShown: false
@@ -81,10 +64,7 @@ export default function App() {
               headerShown: false
             }}
             name='Player' component={Player} />
-        </Stack.Navigator> :
-          <Stack.Navigator initialRouteName='Default'>
-            <Stack.Screen options={{ headerShown: false }} component={DefaultScreen} name='Default' />
-          </Stack.Navigator>
+        </Stack.Navigator>
           :
           <Stack.Navigator initialRouteName='NoWifi'>
             <Stack.Screen options={{ headerShown: false }} name='NoWifi' component={() => (<NoWifi checkNet={() => setIsCheck(true)} />)} />

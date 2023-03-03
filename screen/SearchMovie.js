@@ -17,11 +17,8 @@ import { firebase } from '../Firebase';
 import modalStyle from "../Style/ModalStyle";
 import styles from "../Style/MovieScreenStyle";
 import SearchItem from "../Component/SearchItem";
+import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads'
 import QualityItem from "../Component/QualityItem";
-import {
-      AdMobBanner,
-      AdMobInterstitial,
-} from 'expo-ads-admob';
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function SearchMovie({ navigation }) {
       const window = PixelRatio.get();
@@ -301,16 +298,6 @@ export default function SearchMovie({ navigation }) {
                         alignItems: 'center',
 
                   }}>
-
-
-                        {Platform.OS === 'ios' ?
-
-                              <AdMobBanner
-                                    bannerSize="banner"
-                                    adUnitID="ca-app-pub-5436501513297629/6040550779"
-                                    servePersonalizedAds
-                              />
-                              : null}
                   </View>
                   <Modal visible={isVisible}
                         transparent
