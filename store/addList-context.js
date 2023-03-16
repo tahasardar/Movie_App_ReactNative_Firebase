@@ -8,35 +8,37 @@ export const AddListConText = createContext({
     isInList: (id) => { },
 });
 function ListProvider({ children }) {
+    const [IDs, SetIDs] = useState([]);
+    const storeData = async (value) => {
+        try {
+            await AsyncStorage.setItem('a', JSON.stringify(value))
+        } catch (e) {
+            console.warn(e);
+        }
+    }
     const getData = async () => {
         try {
-            const value = await AsyncStorage.getItem('ids')
+            const value = await AsyncStorage.getItem('a')
             if (value !== null) {
-                SetIDs(value);
+                SetIDs(JSON.parse(value))
+                console.log(JSON.parse(value));
             }
         } catch (e) {
             console.warn(e);
         }
     }
-    const storeData = async (value) => {
-        try {
-            await AsyncStorage.setItem('ids', value)
-        } catch (e) {
-            console.warn(e);
-        }
-    }
-    const [IDs, SetIDs] = useState([]);
     useEffect(() => {
         getData();
     }, [])
+    useEffect(() => {
+        storeData(IDs);
+    }, [addToListHandler, removeFromListHandler])
+
     function addToListHandler(id) {
         SetIDs((currentIDS) => [...currentIDS, id]);
-        storeData(IDs+'');
-
     }
     function removeFromListHandler(id) {
         SetIDs((currentIDS) => currentIDS.filter((item) => item.id !== id));
-        storeData(IDs.filter((item) => item !== id)+'');
 
     }
     function isInListHandler(id) {

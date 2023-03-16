@@ -1,9 +1,9 @@
 import { Feather } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
-import React, { useState, useEffect, useContext} from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { FlatList, RefreshControl, SafeAreaView, Text } from 'react-native'
 import { View } from 'react-native'
-import SearchItem from '../Component/SearchItem';
+import SearchItem from '../components/SearchItem';
 import { firebase } from '../Firebase';
 import { AddListConText } from '../store/addList-context';
 export default function ListedItemScreen() {
@@ -13,45 +13,44 @@ export default function ListedItemScreen() {
     const [referesh, setreferesh] = useState(true)
     const ListCtx = useContext(AddListConText);
     useEffect(() => {
-        navigation.addListener('focus', () => {
             setreferesh(true)
-        })
-    }, [])
+    }, [ListCtx.addTolist,ListCtx.removeFromList])
     //function
     function changeLable(label) {
         switch (label) {
-              case "Action":
-                    label = "ئەکشن";
-                    break;
-              case "Comedy":
-                    label = "کومێدی";
-                    break;
-              case "Turkish":
-                    label = "تورکی";
-                    break;
-              case "Cartoon":
-                    label = "کارتوون";
-                    break;
-              case "Horror":
-                    label = "ترسناک";
-                    break;
-              case "Romance":
-                    label = "رومانسی";
-                    break;
-              case "Hollywood":
-                    label = "هولیود";
-                    break;
-              case "Bollywood":
-                    label = "بولیود";
-                    break;
-              case "TV-show":
-                    label = "زنجیرە";
-                    break;
+            case "Action":
+                label = "ئەکشن";
+                break;
+            case "Comedy":
+                label = "کومێدی";
+                break;
+            case "Turkish":
+                label = "تورکی";
+                break;
+            case "Cartoon":
+                label = "کارتوون";
+                break;
+            case "Horror":
+                label = "ترسناک";
+                break;
+            case "Romance":
+                label = "رومانسی";
+                break;
+            case "Hollywood":
+                label = "هولیود";
+                break;
+            case "Bollywood":
+                label = "بولیود";
+                break;
+            case "TV-show":
+                label = "زنجیرە";
+                break;
         }
         return label;
-  }
+    }
     function NavigateToMovie(itemData) {
         navigation.navigate('Movie', {
+            index: itemData.index,
             id: itemData.id,
             title: itemData.FilmName,
             url: itemData.VideoUrl,
@@ -69,14 +68,34 @@ export default function ListedItemScreen() {
     useEffect(() => {
         firebase.database().ref('movies').once('value').then((snapshot) => {
             const item = snapshot.val();
-            const datas = Object.keys(item).map(key => (
-                ListCtx.isInList(key) && {
-                    id: key,
-                    ...item[key]
+            const datas = []
+            let index = 0;
+            for (const i in item) {
+                const newData = {
+                    index: "-" + index,
+                    id: i,
+                    ...item[i],
                 }
-            ));
-            setData(datas);
+                // console.log(index);
+                if (ListCtx.isInList("-" + index)) {
+                    datas.push(newData);
+                }
+                index++;
+            }
+            // datas.sort((a, b) => parseInt(a.index));
+            setData(datas)
+            // console.log(Data);
+            // const datas = Object.keys(item).map((key, index) => (
+            //     {
+
+            //         id: key,
+            //         index: "-" + index.toString(),
+            //         ...item[key]
+            //     }
+            // ));
+            // console.log(Data);
         }).finally((e) => {
+
             setreferesh(false)
             firebase.database().ref('movies').off();
         })
@@ -92,9 +111,10 @@ export default function ListedItemScreen() {
                         refreshing={referesh} />}
                     data={Data}
                     renderItem={(itemData) => (
-                        ListCtx.isInList(itemData.item.id) && <SearchItem
+                        <SearchItem
                             onPress={() => NavigateToMovie(itemData.item)}
                             imgUrl={itemData.item.FilmImg} title={itemData.item.FilmName} label={changeLable(itemData.item.Lable)} key={itemData.item.id} year={itemData.item.Year} />
+
                     )}
                 /> : <View className='flex-1  justify-center space-y-10 items-center'>
                     <Feather name='heart' color={'red'} size={50} />

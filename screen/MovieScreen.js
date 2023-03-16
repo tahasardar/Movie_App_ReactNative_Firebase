@@ -12,19 +12,20 @@ import { useState, useEffect, useLayoutEffect, useContext } from "react";
 import styles from '../Style/MovieScreenStyle';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import modalStyle from "../Style/ModalStyle";
-import SeriesItem from "../Component/SeriesItem";
+import SeriesItem from '../components/SeriesItem'
 import { StatusBar } from "expo-status-bar";
-import QualityItem from "../Component/QualityItem";
-import Title from "../Component/Title";
+import QualityItem from "../components/QualityItem";
+import Title from "../components/Title";
 import Spinner from "react-native-loading-spinner-overlay";
-import { Feather, MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
+import { MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { AddListConText } from "../store/addList-context";
+import isNetConnect from "../components/isNet";
 //app
 export default function MovieScreen({ route }) {
       const navigation = useNavigation();
       const ListCTX = useContext(AddListConText)
-      const isList = ListCTX.isInList(route.params.id)
+      const isList = ListCTX.isInList(route.params.index)
       //hooks
       const screenWidth = Dimensions.get('window').width;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
@@ -73,11 +74,13 @@ export default function MovieScreen({ route }) {
       }
 
       function AddToListHandler() {
+            const ids = route.params.index;
+            // alert(ids);
             if (isList) {
-                  ListCTX.removeFromList(route.params.id)
+                  ListCTX.removeFromList(ids)
             } else {
+                  ListCTX.addTolist({ id: ids })
 
-                  ListCTX.addTolist({ id: route.params.id + '' })
             }
       }
 
@@ -91,8 +94,10 @@ export default function MovieScreen({ route }) {
       }
       //translation
       useLayoutEffect(() => {
+            
             navigation.addListener('focus', () => {
                   ScreenOrientation.unlockAsync();
+                 
 
             })
             switch (type) {
@@ -130,28 +135,39 @@ export default function MovieScreen({ route }) {
             if (videoUrl.includes("ok.ru")) {
                   sliceUrl = videoUrl.replace('video', 'videoembed');
                   setVideoUrl(sliceUrl);
+                  if(!isNetConnect()){
+                        alert('no net')
+                  }
             } else {
                   sliceUrl = videoUrl.substring(videoUrl.length, videoUrl.length - 15);
-                  fetch("https://www.fembed.com/api/source/" + sliceUrl, {
-                        method: "POST",
-                  }).then((response) => response.json()).then((results) => {
-                        const _data = results.data;
-                        const newData = Object.keys(_data).map(key => ({
-                              id: key,
-                              ..._data[key]
-                        }));
-                        setData(newData);
-                        if (start) {
-                              setIsVisible(true);
-                              setStart(false)
-                        }
+                  if (isNetConnect()) {
+                        fetch("https://www.fembed.com/api/source/" + sliceUrl, {
+                              method: "POST",
+                        }).then((response) => response.json()).then((results) => {
+                              const _data = results.data;
+                              const newData = Object.keys(_data).map(key => ({
+                                    id: key,
+                                    ..._data[key]
+                              }));
+                              setData(newData);
+                              if (start) {
+                                    setIsVisible(true);
+                                    setStart(false)
+                              }
 
 
-                  }).catch((e) => {
-                        console.warn(e);
-                  }).finally(() => {
-                        setVisible(false);
-                  });
+                        }).catch((e) => {
+                              if (isNetConnect()) {
+                                    alert('no net')
+                              } else {
+                                    alert(e);
+                              }
+                        }).finally(() => {
+                              setVisible(false);
+                        });
+                  }else{
+                        alert('No net')
+                  }
             }
       }, [isLoad]);
 
@@ -229,6 +245,7 @@ export default function MovieScreen({ route }) {
                                     <MaterialIcons name="arrow-back-ios" size={30} color='red' />
                               </TouchableOpacity>
                               <TouchableOpacity
+                                    // onLongPress={() => navigation.replace('Home')}
                                     onPress={AddToListHandler}
                               ><MaterialIcons name={isList ? 'favorite' : 'favorite-outline'} color='red' size={40} /></TouchableOpacity>
                         </View>

@@ -8,12 +8,12 @@ const row = Math.round(window);
 const styles = StyleSheet.create({
       MovieImg: {
             width: row < 3 ? screenWidth * 0.44 : screenWidth * 0.28,
-            height: row < 3 ? screenWidth * 0.65 : screenWidth * 0.44,
+            height: row < 3 ? screenWidth * 0.65 : screenWidth * 0.40,
             borderRadius: 8,
       },
       singleImag: {
-            width: row < 3 ? screenWidth * 0.33 : screenWidth * 0.28,
-            height: row < 3 ? screenWidth * 0.5 : screenWidth * 0.43,
+            width: '30%',
+            height: row < 3 ? screenWidth * 0.5 : screenWidth * 0.40,
             borderRadius: 8,
       },
       MovieImg2: {
@@ -25,9 +25,9 @@ const styles = StyleSheet.create({
             margin: 5,
       },
       steady: {
-            width: row <3? screenWidth * 0.42 : screenWidth * 0.26,
+            width: row <3? screenWidth * 0.42 : screenWidth * 0.28,
             marginVertical: 3,
-            marginStart: 5,
+            // marginStart: 10,
             // marginHorizontal: 5,
       },
       yearContainer: {

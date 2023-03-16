@@ -10,13 +10,15 @@ import {
       PixelRatio
 } from 'react-native';
 import { firebase } from '../Firebase';
-import MovieItem from '../Component/MovieItem';
+import MovieItem from '../components/MovieItem';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import homeStyle from '../Style/HomeStyle';
 import * as Net from 'expo-network';
 import { Snackbar } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-import isNetConnect from '../Component/isNet';
+import isNetConnect from '../components/isNet';
+import { Alert } from 'react-native';
+import { Linking } from 'react-native';
 // import AdMobBanner from 'react-native-admob/RNAdMobBanner';
 export default function HomeScreen() {
       //hooks
@@ -55,6 +57,7 @@ export default function HomeScreen() {
 
       function NavigateToMovie(itemData) {
             navigation.navigate('Movie', {
+                  index: itemData.index,
                   id: itemData.id,
                   title: itemData.FilmName,
                   url: itemData.VideoUrl,
@@ -86,12 +89,13 @@ export default function HomeScreen() {
                   setVisible(false);
                   firebase.database().ref('movies').limitToFirst(30).once('value').then((snapshot) => {
                         const item = snapshot.val();
-                        const datas = Object.keys(item).map(key => ({
+                        const datas = Object.keys(item).map((key, index) => ({
                               id: key,
+                              index: "-" + index.toString(),
                               ...item[key]
                         }));
-                        if (isRefresh) {
 
+                        if (isRefresh) {
                               const random = Math.floor(Math.random() * (datas.length - 0) + 0);
                               setData(datas);
                               setFirstData(datas[random]);
@@ -100,17 +104,21 @@ export default function HomeScreen() {
                   }).finally((e) => {
                         setIsRefresh(false);
                         firebase.database().ref('movies').off();
+
+                  }).catch((e) => {
+                        Alert.alert("Error", e, [{ 'text': "ok" }, { "text": "cancel" }])
                   });
             } else {
                   setIsRefresh(false);
                   setVisible(true);
+
             }
       }, [isRefresh]);
 
-
-
       function onRefresh() {
+
             setIsRefresh(true);
+
       }
 
       //Navigation Route
@@ -141,16 +149,29 @@ export default function HomeScreen() {
                         ListHeaderComponent={() => (
                               <View
                                     style={{ marginBottom: 10 }}>
-                                    <Image style={homeStyle.Fimage}
-                                          resizeMode='cover'
-                                          source={{ uri: firstData.FilmImg }} />
-                                    <View style={homeStyle.Fview}>
-                                          <Text
-                                                allowFontScaling={false}
-                                                numberOfLines={1}
-                                                style={homeStyle.FVtext}
-                                          >{firstData.FilmName}</Text>
+                                    <View>
+
+                                          <Image className="relative" style={homeStyle.Fimage}
+                                                resizeMode='cover'
+                                                source={{ uri: firstData.FilmImg }} />
+
+                                          <TouchableOpacity
+                                          onPress={()=>Linking.openURL('https://instagram.com/taha._.sardar')}
+                                                className={'absolute top-10 right-5 flex-row items-center space-x-3'}
+                                          >
+                                              <Text style={{fontFamily:'rabar'}} className="text-white drop-shadow-2xl shadow-md bg-red-500 px-2 py-1 rounded-full">طە سردار</Text>
+                                                <Image className='w-10 h-10 z-50 rounded-full' source={{ uri: "https://i.ibb.co/HnX0L6D/taha.jpg" }} />
+                                          </TouchableOpacity>
+                                          <View style={homeStyle.Fview}>
+
+                                                <Text
+                                                      allowFontScaling={false}
+                                                      numberOfLines={1}
+                                                      style={homeStyle.FVtext}
+                                                >{firstData.FilmName}</Text>
+                                          </View>
                                     </View>
+
                                     <TouchableOpacity
                                           onPress={onNavigate}
                                           style={homeStyle.FtouchOpacity}
@@ -165,7 +186,7 @@ export default function HomeScreen() {
 
                                           </View>
                                     </TouchableOpacity>
-                                   
+
                                     <View style={{
                                           justifyContent: 'center',
                                           marginTop: 20,

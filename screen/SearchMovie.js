@@ -16,8 +16,8 @@ import { FlatList } from "react-native-gesture-handler";
 import { firebase } from '../Firebase';
 import modalStyle from "../Style/ModalStyle";
 import styles from "../Style/MovieScreenStyle";
-import SearchItem from "../Component/SearchItem";
-import QualityItem from "../Component/QualityItem";
+import SearchItem from "../components/SearchItem";
+import QualityItem from "../components/QualityItem";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function SearchMovie({ navigation }) {
       const window = PixelRatio.get();
@@ -98,8 +98,9 @@ export default function SearchMovie({ navigation }) {
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
-                  const datas = Object.keys(item).map(key => ({
+                  const datas = Object.keys(item).map((key,index) => ({
                         id: key,
+                        index:"-"+index.toString(),
                         ...item[key]
                   }));
                   setFilteredDataSource(datas);
@@ -222,6 +223,7 @@ export default function SearchMovie({ navigation }) {
 
       function onNavigation(itemData) {
             navigation.navigate("Movie", {
+                  index:itemData.item.index,
                   id: itemData.item.id,
                   title: itemData.item.FilmName,
                   url: itemData.item.VideoUrl,

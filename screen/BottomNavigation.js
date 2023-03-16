@@ -1,10 +1,13 @@
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { useContext } from 'react';
+import { AddListConText } from '../store/addList-context';
 import HomeScreen from './HomeScreen';
 import ListedItemScreen from './ListedItemScreen';
 import SearchMovie from './SearchMovie';
 export default function BottomNavigation() {
       const Tab = createBottomTabNavigator();
+      const ListCtx = useContext(AddListConText);
       return (
             <Tab.Navigator>
                   <Tab.Screen
@@ -76,6 +79,16 @@ export default function BottomNavigation() {
                                     fontFamily: 'rabar',
                               },
                               tabBarLabel: "سەیڤ",
+                              tabBarBadge: ListCtx.ids.length,
+                              tabBarBadgeStyle: {
+                                    flex: 1,
+                                    backgroundColor: 'red',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    borderWidth: 1,
+                                    color: 'white',
+
+                              },
                               tabBarIcon: ({ focused }) => (
                                     <MaterialIcons
                                           name='favorite'

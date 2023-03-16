@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import BottomNavigation from './screen/BottomNavigation';
 import NoWifi from './screen/NoWifi';
 import 'expo-dev-client';
-import isNetConnect from './Component/isNet';
+import isNetConnect from './components/isNet';
 import ListProvider from './store/addList-context';
 export default function App() {
 

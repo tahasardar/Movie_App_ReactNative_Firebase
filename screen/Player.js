@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Video, } from 'expo-av';
 import * as  ScreenOrientation from 'expo-screen-orientation';
 import { useState, useEffect, useLayoutEffect } from 'react';
-import HTML from '../Component/Html';
+import HTML from '../components/Html';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView, BackHandler, ActivityIndicator } from 'react-native';
 import Spinner from 'react-native-loading-spinner-overlay';
@@ -29,7 +29,6 @@ export default function Player({ route }) {
       }
       //useState
       const [isLoaded, setIsLoaded] = useState(false);
-      // const [isSpinner, setIsSpinner] = useState(true);
       const navigation = useNavigation();
       const [status, setStatus] = useState();
       const [Duration, setDuration] = useState(0)
@@ -78,6 +77,8 @@ export default function Player({ route }) {
 
                                     <Spinner
                                           color='red'
+                                          size={50}
+                                          cancelable
                                           visible={!isLoaded}
                                     /> :
                                     <ActivityIndicator color='red' size={30} />
