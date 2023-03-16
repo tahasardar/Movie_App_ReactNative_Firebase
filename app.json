@@ -11,10 +11,6 @@
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
-    "updates": {
-      "fallbackToCacheTimeout": 0,
-      "url": "https://u.expo.dev/09b15b59-5ae2-4e51-9907-25cb8a3a9c64"
-    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -40,13 +36,16 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "extra": {
-      "eas": {
-        "projectId": "09b15b59-5ae2-4e51-9907-25cb8a3a9c64"
-      }
-    },
     "runtimeVersion": {
       "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c4a8a091-144f-4fcb-bb0d-10d01782254b"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c4a8a091-144f-4fcb-bb0d-10d01782254b"
     }
   }
 }
