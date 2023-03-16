@@ -4,51 +4,24 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import { useFonts } from 'expo-font';
-import * as Net from 'expo-network';
-import AppLoading from 'expo-app-loading';
 import BottomNavigation from './screen/BottomNavigation';
-import { useEffect, useState } from 'react';
 import NoWifi from './screen/NoWifi';
-import { firebase } from './Firebase';
-import { Platform } from 'react-native';
+import 'expo-dev-client';
+import isNetConnect from './Component/isNet';
+import ListProvider from './store/addList-context';
 export default function App() {
-  const [isnet, setIsnet] = useState()
-  const [isCheck, setIsCheck] = useState(true);
-  const [published, setPublished] = useState(false);
-  useEffect(() => {
-    if (Net.NetworkStateType.CELLULAR || Net.NetworkStateType.WIFI) {
-      setIsnet(true);
-      firebase.database().ref('taha').once('value').then((snapshot) => {
-        const item = snapshot.val();
-        const datas = Object.keys(item).map(key => ({
-          id: key,
-          ...item[key]
-        }));
-        if (datas[0].isPublish === 'yes') {
-          setPublished(true);
-        } else {
-          setPublished(false);
-        }
-      }).finally((e) => {
-        firebase.database().ref('taha').off();
-      })
-    } else {
-      setIsCheck(false);
-      setIsnet(false);
-    }
-  }, [isCheck])
 
-  let [isFontLoaded] = useFonts({
+  const [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
   if (!isFontLoaded) {
-    return <AppLoading />
+    return isFontLoaded;
   }
   const Stack = createNativeStackNavigator();
   return (
-    <SafeAreaProvider>
+    <ListProvider>
       <NavigationContainer>
-        {isnet ? <Stack.Navigator initialRouteName='Home'>
+        {isNetConnect() ? <Stack.Navigator initialRouteName='Home'>
           <Stack.Screen
             options={{
               headerShown: false
@@ -67,11 +40,11 @@ export default function App() {
         </Stack.Navigator>
           :
           <Stack.Navigator initialRouteName='NoWifi'>
-            <Stack.Screen options={{ headerShown: false }} name='NoWifi' component={() => (<NoWifi checkNet={() => setIsCheck(true)} />)} />
+            <Stack.Screen options={{ headerShown: false }} name='NoWifi' component={() => (<NoWifi />)} />
           </Stack.Navigator>
         }
 
       </NavigationContainer>
-    </SafeAreaProvider>
+    </ListProvider>
   )
 }

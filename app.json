@@ -18,16 +18,6 @@
     "assetBundlePatterns": [
       "**/*"
     ],
-    "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "ios": {
-            "useFrameworks": "static"
-          }
-        }
-      ]
-    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.ayaz.moviegram",
@@ -58,8 +48,5 @@
     "runtimeVersion": {
       "policy": "sdkVersion"
     }
-  },
-  "react-native-google-mobile-ads": {
-    "ios_app_id": "ca-app-pub-5436501513297629~2271313263"
   }
 }

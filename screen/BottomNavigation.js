@@ -1,6 +1,7 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons'
+import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import HomeScreen from './HomeScreen';
+import ListedItemScreen from './ListedItemScreen';
 import SearchMovie from './SearchMovie';
 export default function BottomNavigation() {
       const Tab = createBottomTabNavigator();
@@ -33,6 +34,7 @@ export default function BottomNavigation() {
                         }}
 
                         name='Homes' component={HomeScreen} />
+
                   <Tab.Screen
                         options={{
                               headerShown: false,
@@ -56,6 +58,33 @@ export default function BottomNavigation() {
                               ),
                         }}
                         name='Plaayer' component={SearchMovie} />
+                  <Tab.Screen
+
+
+
+                        options={{
+                              headerShown: false,
+                              freezeOnBlur: true,
+                              tabBarStyle: {
+                                    backgroundColor: '#121212',
+                                    borderTopWidth: 0,
+
+                              },
+                              tabBarLabelStyle: {
+                                    color: 'white',
+                                    fontSize: 14,
+                                    fontFamily: 'rabar',
+                              },
+                              tabBarLabel: "سەیڤ",
+                              tabBarIcon: ({ focused }) => (
+                                    <MaterialIcons
+                                          name='favorite'
+                                          color={focused ? "red" : "white"}
+                                          size={focused ? 25 : 20} />
+                              ),
+
+                        }}
+                        name='list' component={ListedItemScreen} />
             </Tab.Navigator>
       )
 }

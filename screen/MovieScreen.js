@@ -6,58 +6,119 @@ import {
       TouchableOpacity,
       View,
       ScrollView,
-      SafeAreaView,
       Dimensions,
-      PixelRatio,
-      Platform
 } from "react-native";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useContext } from "react";
 import styles from '../Style/MovieScreenStyle';
+import * as ScreenOrientation from 'expo-screen-orientation';
 import modalStyle from "../Style/ModalStyle";
 import SeriesItem from "../Component/SeriesItem";
 import { StatusBar } from "expo-status-bar";
 import QualityItem from "../Component/QualityItem";
 import Title from "../Component/Title";
 import Spinner from "react-native-loading-spinner-overlay";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-
-export default function MovieScreen({ route, navigation }) {
-     
+import { Feather, MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
+import { AddListConText } from "../store/addList-context";
+//app
+export default function MovieScreen({ route }) {
+      const navigation = useNavigation();
+      const ListCTX = useContext(AddListConText)
+      const isList = ListCTX.isInList(route.params.id)
+      //hooks
       const screenWidth = Dimensions.get('window').width;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
-      const [mainUrl, setMainUrl] = useState(route.params.url);
       const [isVisible, setIsVisible] = useState(false);
       const [seriesData, setSeriesData] = useState(route.params.series);
-      const [isOkru, setIsOkru] = useState(false);
+      const [fembedID, setFembedID] = useState('');
       const [isSeries, setIsSeries] = useState(false);
       const [data, setData] = useState([]);
       const [isLoad, setIsLoad] = useState(false);
       const [type, setType] = useState(route.params.type);
       const [start, setStart] = useState(false)
       const [visible, setVisible] = useState(false);
-      //fetching
-      switch (type) {
-            case 'TS-sorani':
-                  setType('ژێرنڤیس سۆرانی');
-                  break;
-            case 'Badini':
-                  setType('بادینی');
-                  break;
-            case 'Sorani':
-                  setType('سۆرانی');
-                  break;
-            case 'TS-badini':
-                  setType('ژێرنڤیس بادینی');
-                  break;
-            case 'Normal':
-                  setType('ئوریجنال');
-                  break;
+      //functions
 
+      function changeLable(label) {
+            switch (label) {
+                  case "Action":
+                        label = "ئەکشن";
+                        break;
+                  case "Comedy":
+                        label = "کومێدی";
+                        break;
+                  case "Turkish":
+                        label = "تورکی";
+                        break;
+                  case "Cartoon":
+                        label = "کارتوون";
+                        break;
+                  case "Horror":
+                        label = "ترسناک";
+                        break;
+                  case "Romance":
+                        label = "رومانسی";
+                        break;
+                  case "Hollywood":
+                        label = "هولیود";
+                        break;
+                  case "Bollywood":
+                        label = "بولیود";
+                        break;
+                  case "TV-show":
+                        label = "زنجیرە";
+                        break;
+            }
+            return label;
       }
 
-      useEffect(() => {
+      function AddToListHandler() {
+            if (isList) {
+                  ListCTX.removeFromList(route.params.id)
+            } else {
 
+                  ListCTX.addTolist({ id: route.params.id + '' })
+            }
+      }
+
+
+      function NavigateToPlayer(_url, _id, _poster) {
+            navigation.navigate('Player', {
+                  url: _url,
+                  id: _id,
+                  poster: _poster
+            });
+      }
+      //translation
+      useLayoutEffect(() => {
+            navigation.addListener('focus', () => {
+                  ScreenOrientation.unlockAsync();
+
+            })
+            switch (type) {
+                  case 'TS-sorani':
+                        setType('ژێرنڤیس سۆرانی');
+                        break;
+                  case 'Badini':
+                        setType('بادینی');
+                        break;
+                  case 'Sorani':
+                        setType('سۆرانی');
+                        break;
+                  case 'TS-badini':
+                        setType('ژێرنڤیس بادینی');
+                        break;
+                  case 'Normal':
+                        setType('ئوریجنال');
+                        break;
+
+            }
+      })
+
+      //fetching
+      useEffect(() => {
             if (route.params.isSeries === 'true') {
+                  //push id to each data
                   const data = Object.keys(seriesData).map(key => ({
                         id: key,
                         ...seriesData[key],
@@ -65,35 +126,32 @@ export default function MovieScreen({ route, navigation }) {
                   setSeriesData(data);
                   setIsSeries(true);
             }
-            let slicedStr = "";
+            let sliceUrl = "";
             if (videoUrl.includes("ok.ru")) {
-                  slicedStr = videoUrl.replace('video', 'videoembed');
-                  // setIsOkru(true);
-                  setVideoUrl(slicedStr);
+                  sliceUrl = videoUrl.replace('video', 'videoembed');
+                  setVideoUrl(sliceUrl);
             } else {
-                  slicedStr = videoUrl.substring(videoUrl.length, videoUrl.length - 15);
-                  fetch("https://www.fembed.com/api/source/" + slicedStr, {
+                  sliceUrl = videoUrl.substring(videoUrl.length, videoUrl.length - 15);
+                  fetch("https://www.fembed.com/api/source/" + sliceUrl, {
                         method: "POST",
-                  })
-                        .then((response) => response.json())
-                        .then((results) => {
-                              const dt = results.data;
-                              const datas = Object.keys(dt).map(key => ({
-                                    id: key,
-                                    ...dt[key]
-                              }));
-                              setData(datas);
-                              if (start) {
-                                    show();
-                              }
+                  }).then((response) => response.json()).then((results) => {
+                        const _data = results.data;
+                        const newData = Object.keys(_data).map(key => ({
+                              id: key,
+                              ..._data[key]
+                        }));
+                        setData(newData);
+                        if (start) {
+                              setIsVisible(true);
+                              setStart(false)
+                        }
 
 
-                        })
-                        .catch((err) => {
-                              console.warn(err);
-                        }).finally((e) => {
-                              setVisible(false);
-                        });
+                  }).catch((e) => {
+                        console.warn(e);
+                  }).finally(() => {
+                        setVisible(false);
+                  });
             }
       }, [isLoad]);
 
@@ -115,14 +173,12 @@ export default function MovieScreen({ route, navigation }) {
             return txt;
       }
 
-      function changeUrl(url) {
-            const URL = url.toString();
-            if (URL.includes("ok.ru")) {
-                  let okru = url.replace('video', 'videoembed');
-                  navigation.navigate('Player', {
-                        url: okru,
-                  });
+      function changeUrl(url, ids) {
+            if (url.includes("ok.ru")) {
+                  const embedUrl = url.replace('video', 'videoembed');
+                  NavigateToPlayer(embedUrl, ids, route.params.imgUrl)
             } else {
+                  setFembedID(ids);
                   setVisible(true);
                   setVideoUrl(url);
                   setData([]);
@@ -130,67 +186,65 @@ export default function MovieScreen({ route, navigation }) {
                   setStart(true);
             }
       }
-      function show() {
-            if (!isOkru) {
-                  setIsVisible(true);
-            } else {
-                  navigation.navigate('Player', {
-                        url: videoUrl,
-                  });
-                  setIsVisible(false);
-            }
-      }
-      function onNavigate(itemdata) {
-            if (!isOkru) {
-                  navigation.navigate('Player', {
-                        url: itemdata.item.file,
-                  });
-                  setIsVisible(false);
-            }
+
+      function FembedNavigate(itemdata) {
+            setIsVisible(false);
+            NavigateToPlayer(itemdata.item.file, fembedID, route.params.imgUrl);
+
       }
       function changeName(name) {
-            let nm = '';
+            let _name = '';
             if (name.includes('episode')) {
-                  nm = name.replace('episode', 'خەلەکا');
-                  // console.warn(nm);
+                  _name = name.replace('episode', 'خەلەکا');
             }
             else if (name.includes('Part')) {
-                  nm = name.replace('Part', 'پارت');
+                  _name = name.replace('Part', 'پارت');
             }
             if (name.includes('Server')) {
-                  nm = name.replace('Server ', 'سێرڤەر');
+                  _name = name.replace('Server ', 'سێرڤەر');
             }
-            return nm;
+            return _name;
       }
-      
+
       return (
             <View
                   style={styles.colum}>
                   <ScrollView
                   >
                         <Spinner
+                              key={route.params.id}
                               cancelable={false}
                               visible={visible}
                               size={40}
                         />
+
                         <Image resizeMode="cover" style={styles.mainImg} source={{
                               uri: route.params.imgUrl
                         }} />
                         <View style={styles.type}>
                               <Text style={styles.textType}>{type}</Text>
                         </View>
+                        <View className='absolute top-10 left-6  flex-row space-x-5'>
+                              <TouchableOpacity onPress={() => navigation.goBack()} className='border-gray-200 border bg-white pl-2.5 py-1 rounded-full items-center justify-center flex'>
+                                    <MaterialIcons name="arrow-back-ios" size={30} color='red' />
+                              </TouchableOpacity>
+                              <TouchableOpacity
+                                    onPress={AddToListHandler}
+                              ><MaterialIcons name={isList ? 'favorite' : 'favorite-outline'} color='red' size={40} /></TouchableOpacity>
+                        </View>
 
                         <View style={styles.row}>
                               <Image style={styles.secondImg} source={{ uri: route.params.img2 }} />
                               <View style={styles.colum2}>
                                     <Text allowFontScaling={false} numberOfLines={1} style={styles.title}>{route.params.title}</Text>
-                                    <Text allowFontScaling={false} style={styles.title}>{route.params.lable}</Text>
+                                    <Text allowFontScaling={false} className='text-left' style={styles.title}>{changeLable(route.params.lable)}</Text>
                                     <Text allowFontScaling={false} style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
+
                               </View>
                         </View>
 
                         <View style={styles.centerItem}>
-                              <TouchableOpacity onPress={() => changeUrl(mainUrl)} style={styles.btnWatch}>
+                              <TouchableOpacity onPress={() => changeUrl(route.params.url, route.params.id)} style={styles.btnWatch}>
                                     <MaterialCommunityIcons name="play-outline" size={20} color='white' />
                                     <Text style={styles.btnText}>تەماشەکرن</Text>
                               </TouchableOpacity>
@@ -202,7 +256,7 @@ export default function MovieScreen({ route, navigation }) {
 
                         }}>
 
-                              
+
 
                         </View>
                         <Title name={'book-check'} text={"کورتیەک"} />
@@ -232,15 +286,15 @@ export default function MovieScreen({ route, navigation }) {
                                                       </View>
                                                 )}
                                                 data={data}
-                                                keyExtractor={data.id}
+                                                keyExtractor={(item, index) => index.toString()}
                                                 renderItem={(itemdata) => (
-                                                      <QualityItem onPress={() => onNavigate(itemdata)} text={itemdata.item.label} />
+                                                      <QualityItem onPress={() => FembedNavigate(itemdata)} text={itemdata.item.label} />
                                                 )} />
                                     </View>
                               </View>
                         </Modal>
                         {isSeries ? <Title name={'movie'} text={changeTxt(route.params.Txt)} /> : null}
-                        {isSeries ? <FlatList
+                        {isSeries && <FlatList
                               data={seriesData}
                               horizontal={true}
                               contentContainerStyle={{
@@ -250,12 +304,12 @@ export default function MovieScreen({ route, navigation }) {
                               keyExtractor={(item, index) => index.toString()}
                               renderItem={(itemData) => (
                                     <SeriesItem
-                                          onPress={() => changeUrl(itemData.item.URl)}
+                                          onPress={() => changeUrl(itemData.item.URl, itemData.item.id)}
                                           imgUrl={route.params.imgUrl}
                                           title={changeName(itemData.item.Name)}
                                     />
                               )}
-                        /> : null}
+                        />}
                   </ScrollView>
                   <StatusBar style="inverted" animated hideTransitionAnimation="" />
             </View>

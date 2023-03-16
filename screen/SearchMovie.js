@@ -17,7 +17,6 @@ import { firebase } from '../Firebase';
 import modalStyle from "../Style/ModalStyle";
 import styles from "../Style/MovieScreenStyle";
 import SearchItem from "../Component/SearchItem";
-import { BannerAd, BannerAdSize, TestIds } from 'react-native-google-mobile-ads'
 import QualityItem from "../Component/QualityItem";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function SearchMovie({ navigation }) {
@@ -223,6 +222,7 @@ export default function SearchMovie({ navigation }) {
 
       function onNavigation(itemData) {
             navigation.navigate("Movie", {
+                  id: itemData.item.id,
                   title: itemData.item.FilmName,
                   url: itemData.item.VideoUrl,
                   imgUrl: itemData.item.Img,
@@ -377,7 +377,7 @@ export default function SearchMovie({ navigation }) {
                   </Modal>
                   <FlatList
                         style={{ marginTop: 10 }}
-                        keyExtractor={filteredDataSource.id}
+                        keyExtractor={(item,index)=>index.toString()}
                         data={filteredDataSource}
                         refreshControl={<RefreshControl refreshing={isRefresh}
                               tintColor={'white'}
@@ -385,7 +385,7 @@ export default function SearchMovie({ navigation }) {
                               onRefresh={onRefresh}
                         />}
                         renderItem={(itemData) => (
-                              <SearchItem onPress={() => onNavigation(itemData)} label={changeLable(itemData.item.Lable)} year={itemData.item.Year} title={itemData.item.FilmName} type={changeType(itemData.item.type)} imgUrl={itemData.item.FilmImg} />
+                              <SearchItem onPress={() => onNavigation(itemData,itemData.item.id)} label={changeLable(itemData.item.Lable)} year={itemData.item.Year} title={itemData.item.FilmName} type={changeType(itemData.item.type)} imgUrl={itemData.item.FilmImg} />
                         )} />
             </View>
       )

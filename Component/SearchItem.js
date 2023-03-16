@@ -2,13 +2,13 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Image, Text, Dimensions } from 'react-native';
 import { TouchableOpacity, PixelRatio } from 'react-native';
 import styles from '../Style/MovieItemStyle';
-export default function SearchItem(props) {
+export default function SearchItem({onPress,imgUrl,title,year,label}) {
       const window = PixelRatio.get();
       const row = Math.round(window);
       const screenWidth = Dimensions.get('window').width;
       const screenHeight = Dimensions.get('window').height;
       return (
-            <TouchableOpacity onPress={props.onPress} style={{
+            <TouchableOpacity onPress={onPress} style={{
                   marginHorizontal: 10,
                   backgroundColor: '#121212',
                   marginVertical: 5,
@@ -17,7 +17,7 @@ export default function SearchItem(props) {
                   padding: 10,
             }}>
                   <View style={{ flexDirection: 'row' }}>
-                        <Image resizeMode='cover' style={styles.singleImag} source={{ uri: props.imgUrl }} />
+                        <Image resizeMode='cover' style={styles.singleImag} source={{ uri: imgUrl }} />
                         <View style={{
                               width: Math.log(Dimensions.get("window").width) + 230,
                               marginVertical: 8,
@@ -32,7 +32,7 @@ export default function SearchItem(props) {
                                     fontFamily: 'rabar',
                                     textTransform: "capitalize",
                                     marginBottom: 10,
-                              }}>{props.title}</Text>
+                              }}>{title}</Text>
 
                               <Text allowFontScaling={false} style={{
                                     marginVertical: 10,
@@ -41,7 +41,7 @@ export default function SearchItem(props) {
                                     fontFamily: 'rabar'
 
 
-                              }}>{props.year}</Text>
+                              }}>{year}</Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
                                     <MaterialCommunityIcons name='label' size={ row <3 ? screenWidth * 0.06:screenWidth * 0.05} color={'red'} />
                                     <Text allowFontScaling={false} style={{
@@ -50,24 +50,11 @@ export default function SearchItem(props) {
                                           fontSize:row <3 ? screenWidth * 0.035: screenWidth * 0.03,
                                           marginHorizontal: 10,
                                           fontFamily: 'rabar'
-                                    }}>{props.label}</Text>
+                                    }}>{label}</Text>
 
 
                               </View>
-                              {/* <Text
-                                    style={{
-                                          position: 'absolute',
-                                          top: Math.log(Dimensions.get("window").width) + 105,
-                                          left: Math.log(Dimensions.get("window").width) + 106,
-                                          fontFamily: 'rabar',
-                                          color: 'red',
-                                          backgroundColor: '#212121',
-                                          paddingHorizontal: 15,
-                                          paddingVertical: 10,
-                                          borderRadius: 10,
-                                        
-                                    }}
-                              >{props.type}</Text> */}
+                             
                         </View>
                   </View>
             </TouchableOpacity>
