@@ -69,18 +69,15 @@ export default function ListedItemScreen() {
         firebase.database().ref('movies').once('value').then((snapshot) => {
             const item = snapshot.val();
             const datas = []
-            let index = 0;
             for (const i in item) {
                 const newData = {
-                    index: "-" + index,
                     id: i,
                     ...item[i],
                 }
                 // console.log(index);
-                if (ListCtx.isInList("-" + index)) {
+                if (ListCtx.isInList(newData.id)) {
                     datas.push(newData);
                 }
-                index++;
             }
             // datas.sort((a, b) => parseInt(a.index));
             setData(datas)

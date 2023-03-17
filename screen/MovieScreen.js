@@ -25,7 +25,7 @@ import isNetConnect from "../components/isNet";
 export default function MovieScreen({ route }) {
       const navigation = useNavigation();
       const ListCTX = useContext(AddListConText)
-      const isList = ListCTX.isInList(route.params.index)
+      const isList = ListCTX.isInList(route.params.id)
       //hooks
       const screenWidth = Dimensions.get('window').width;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
@@ -74,7 +74,7 @@ export default function MovieScreen({ route }) {
       }
 
       function AddToListHandler() {
-            const ids = route.params.index;
+            const ids = route.params.id;
             // alert(ids);
             if (isList) {
                   ListCTX.removeFromList(ids)
@@ -94,10 +94,10 @@ export default function MovieScreen({ route }) {
       }
       //translation
       useLayoutEffect(() => {
-            
+
             navigation.addListener('focus', () => {
                   ScreenOrientation.unlockAsync();
-                 
+
 
             })
             switch (type) {
@@ -135,11 +135,14 @@ export default function MovieScreen({ route }) {
             if (videoUrl.includes("ok.ru")) {
                   sliceUrl = videoUrl.replace('video', 'videoembed');
                   setVideoUrl(sliceUrl);
-                  if(!isNetConnect()){
+                  if (!isNetConnect()) {
                         alert('no net')
                   }
             } else {
-                  sliceUrl = videoUrl.substring(videoUrl.length, videoUrl.length - 15);
+                  let str = videoUrl + '';
+                  let _array = [];
+                  _array = str.split("/")
+                  sliceUrl = _array[_array.length - 1]
                   if (isNetConnect()) {
                         fetch("https://www.fembed.com/api/source/" + sliceUrl, {
                               method: "POST",
@@ -157,16 +160,12 @@ export default function MovieScreen({ route }) {
 
 
                         }).catch((e) => {
-                              if (isNetConnect()) {
-                                    alert('no net')
-                              } else {
-                                    alert(e);
-                              }
+                              console.log(e);
                         }).finally(() => {
                               setVisible(false);
                         });
-                  }else{
-                        alert('No net')
+                  } else {
+                        alert('No Internet Connection')
                   }
             }
       }, [isLoad]);
@@ -212,12 +211,15 @@ export default function MovieScreen({ route }) {
             let _name = '';
             if (name.includes('episode')) {
                   _name = name.replace('episode', 'خەلەکا');
+            } else if (name.includes('final')) {
+                  _name = name.replace('final', 'دوماهیک');
+
             }
-            else if (name.includes('Part')) {
-                  _name = name.replace('Part', 'پارت');
+            else if (name.includes('part')) {
+                  _name = name.replace('part', 'پارت');
             }
-            if (name.includes('Server')) {
-                  _name = name.replace('Server ', 'سێرڤەر');
+            if (name.includes('perver')) {
+                  _name = name.replace('perver ', 'سێرڤەر');
             }
             return _name;
       }
@@ -323,7 +325,7 @@ export default function MovieScreen({ route }) {
                                     <SeriesItem
                                           onPress={() => changeUrl(itemData.item.URl, itemData.item.id)}
                                           imgUrl={route.params.imgUrl}
-                                          title={changeName(itemData.item.Name)}
+                                          title={changeName(itemData.item.Name.toLowerCase())}
                                     />
                               )}
                         />}
