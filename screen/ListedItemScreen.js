@@ -74,6 +74,7 @@ export default function ListedItemScreen() {
                     id: i,
                     ...item[i],
                 }
+                
                 // console.log(index);
                 if (ListCtx.isInList(newData.id)) {
                     datas.push(newData);
