@@ -27,19 +27,78 @@ export default function MovieScreen({ route }) {
       const ListCTX = useContext(AddListConText)
       const isList = ListCTX.isInList(route.params.id)
       //hooks
-      const screenWidth = Dimensions.get('window').width;
       const [videoUrl, setVideoUrl] = useState(route.params.url);
-      const [isVisible, setIsVisible] = useState(false);
       const [seriesData, setSeriesData] = useState(route.params.series);
-      const [fembedID, setFembedID] = useState('');
       const [isSeries, setIsSeries] = useState(false);
-      const [data, setData] = useState([]);
-      const [isLoad, setIsLoad] = useState(false);
       const [type, setType] = useState(route.params.type);
-      const [start, setStart] = useState(false)
       const [visible, setVisible] = useState(false);
+      const userAgent = `Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19`;
       //functions
+      useLayoutEffect(() => {
+            if (route.params.isSeries === 'true') {
+                  const data = Object.keys(seriesData).map(key => ({
+                        id: key,
+                        ...seriesData[key],
+                  }));
+                  setSeriesData(data);
+                  setIsSeries(true);
+            }
 
+      }, []);
+      function PLayVideo(url, id, poster) {
+            setVisible(true);
+            let sliceUrl = "";
+            if (url.includes("ok.ru")) {
+                  let _okruArray = []
+                  _okruArray = url.split("/");
+                  const videoID = _okruArray[_okruArray.length - 1]
+                  const apiUrl = `https://ok.ru/dk?cmd=videoPlayerMetadata&mid=${videoID}`;
+
+                  fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                              'User-Agent': userAgent,
+                        }
+                  })
+                        .then((response) => response.json())
+                        .then(data => {
+                              setVisible(false);
+                              NavigateToPlayer(data.videos[data.videos.length - 1].url, id, poster)
+                              // alert(data.videos[data.videos.length - 1].url)
+                        })
+                        .catch(error => {
+                              alert(error);
+                        }).finally(()=>{
+                              setVisible(false);
+                        })
+            } else {
+                  let str = videoUrl + '';
+                  let _array = [];
+                  _array = str.split("/")
+                  sliceUrl = _array[_array.length - 1]
+                  if (isNetConnect()) {
+                        fetch("https://www.fembed.com/api/source/" + sliceUrl, {
+                              method: "POST",
+                              headers: {
+                                    'User-Agent': userAgent
+                              }
+                        }).then((response) => response.json()).then((results) => {
+                              setVisible(false);
+                              NavigateToPlayer(results.data[results.data.length - 1].file, id, poster)
+                              // alert(results.data[results.data.length - 1].file)
+
+
+
+                        }).catch((e) => {
+                              alert(e);
+                        }).finally(() => {
+                              setVisible(false);
+                        });
+                  } else {
+                        alert('No Internet Connection')
+                  }
+            }
+      }
       function changeLable(label) {
             switch (label) {
                   case "Action":
@@ -98,7 +157,6 @@ export default function MovieScreen({ route }) {
             navigation.addListener('focus', () => {
                   ScreenOrientation.unlockAsync();
 
-
             })
             switch (type) {
                   case 'TS-sorani':
@@ -121,54 +179,6 @@ export default function MovieScreen({ route }) {
       })
 
       //fetching
-      useEffect(() => {
-            if (route.params.isSeries === 'true') {
-                  //push id to each data
-                  const data = Object.keys(seriesData).map(key => ({
-                        id: key,
-                        ...seriesData[key],
-                  }));
-                  setSeriesData(data);
-                  setIsSeries(true);
-            }
-            let sliceUrl = "";
-            if (videoUrl.includes("ok.ru")) {
-                  sliceUrl = videoUrl.replace('video', 'videoembed');
-                  setVideoUrl(sliceUrl);
-                  if (!isNetConnect()) {
-                        alert('no net')
-                  }
-            } else {
-                  let str = videoUrl + '';
-                  let _array = [];
-                  _array = str.split("/")
-                  sliceUrl = _array[_array.length - 1]
-                  if (isNetConnect()) {
-                        fetch("https://www.fembed.com/api/source/" + sliceUrl, {
-                              method: "POST",
-                        }).then((response) => response.json()).then((results) => {
-                              const _data = results.data;
-                              const newData = Object.keys(_data).map(key => ({
-                                    id: key,
-                                    ..._data[key]
-                              }));
-                              setData(newData);
-                              if (start) {
-                                    setIsVisible(true);
-                                    setStart(false)
-                              }
-
-
-                        }).catch((e) => {
-                              console.log(e);
-                        }).finally(() => {
-                              setVisible(false);
-                        });
-                  } else {
-                        alert('No Internet Connection')
-                  }
-            }
-      }, [isLoad]);
 
       function changeTxt(txt) {
             switch (txt) {
@@ -188,25 +198,8 @@ export default function MovieScreen({ route }) {
             return txt;
       }
 
-      function changeUrl(url, ids) {
-            if (url.includes("ok.ru")) {
-                  const embedUrl = url.replace('video', 'videoembed');
-                  NavigateToPlayer(embedUrl, ids, route.params.imgUrl)
-            } else {
-                  setFembedID(ids);
-                  setVisible(true);
-                  setVideoUrl(url);
-                  setData([]);
-                  setIsLoad(!isLoad);
-                  setStart(true);
-            }
-      }
 
-      function FembedNavigate(itemdata) {
-            setIsVisible(false);
-            NavigateToPlayer(itemdata.item.file, fembedID, route.params.imgUrl);
 
-      }
       function changeName(name) {
             let _name = '';
             if (name.includes('episode')) {
@@ -231,7 +224,8 @@ export default function MovieScreen({ route }) {
                   >
                         <Spinner
                               key={route.params.id}
-                              cancelable={false}
+                              cancelable={true}
+                              animation="fade"
                               visible={visible}
                               size={40}
                         />
@@ -263,7 +257,7 @@ export default function MovieScreen({ route }) {
                         </View>
 
                         <View style={styles.centerItem}>
-                              <TouchableOpacity onPress={() => changeUrl(route.params.url, route.params.id)} style={styles.btnWatch}>
+                              <TouchableOpacity onPress={() => PLayVideo(route.params.url, route.params.id, route.params.imgUrl)} style={styles.btnWatch}>
                                     <MaterialCommunityIcons name="play-outline" size={20} color='white' />
                                     <Text style={styles.btnText}>تەماشەکرن</Text>
                               </TouchableOpacity>
@@ -283,36 +277,7 @@ export default function MovieScreen({ route }) {
                         <View style={styles.descContainer}>
                               <Text style={styles.descText}>{route.params.desc}</Text>
                         </View>
-                        <Modal visible={isVisible}
-                              transparent
-                              animationType="slide"
-                              onRequestClose={() => setIsVisible(false)}
-                        >
-                              <View style={styles.modal}>
-                                    <View style={modalStyle.view1}>
-
-                                          <FlatList
-                                                ListHeaderComponent={() => (
-                                                      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                                                            <TouchableOpacity
-                                                                  style={{ padding: 5 }}
-                                                                  onPress={() => setIsVisible(false)}
-                                                            >
-                                                                  <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
-
-                                                            </TouchableOpacity>
-                                                            <Text style={modalStyle.titleText}>کوالێتیێ بهەلبژێرە</Text>
-                                                      </View>
-                                                )}
-                                                data={data}
-                                                keyExtractor={(item, index) => index.toString()}
-                                                renderItem={(itemdata) => (
-                                                      <QualityItem onPress={() => FembedNavigate(itemdata)} text={itemdata.item.label} />
-                                                )} />
-                                    </View>
-                              </View>
-                        </Modal>
-                        {isSeries ? <Title name={'movie'} text={changeTxt(route.params.Txt)} /> : null}
+                        {isSeries && <Title name={'movie'} text={changeTxt(route.params.Txt)} />}
                         {isSeries && <FlatList
                               data={seriesData}
                               horizontal={true}
@@ -323,7 +288,7 @@ export default function MovieScreen({ route }) {
                               keyExtractor={(item, index) => index.toString()}
                               renderItem={(itemData) => (
                                     <SeriesItem
-                                          onPress={() => changeUrl(itemData.item.URl, itemData.item.id)}
+                                          onPress={() => PLayVideo(itemData.item.URl, itemData.item.id, route.params.imgUrl)}
                                           imgUrl={route.params.imgUrl}
                                           title={changeName(itemData.item.Name.toLowerCase())}
                                     />

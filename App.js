@@ -1,21 +1,30 @@
 import { NavigationContainer } from '@react-navigation/native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import { useFonts } from 'expo-font';
 import BottomNavigation from './screen/BottomNavigation';
 import NoWifi from './screen/NoWifi';
+import { I18nManager } from 'react-native'
 import 'expo-dev-client';
 import isNetConnect from './components/isNet';
 import ListProvider from './store/addList-context';
+import { useEffect } from 'react';
+import * as SpalshScreen from 'expo-splash-screen'
+import AppLoading from 'expo-app-loading';
 export default function App() {
-
   const [isFontLoaded] = useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
+
+  useEffect(() => {
+    I18nManager.allowRTL(false);
+    I18nManager.forceRTL(false);
+  }, [isFontLoaded]);
+  
   if (!isFontLoaded) {
-    return isFontLoaded;
+    SpalshScreen.hideAsync();
+    return <AppLoading autoHideSplash />;
   }
   const Stack = createNativeStackNavigator();
   return (

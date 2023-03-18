@@ -53,7 +53,11 @@ export default function HomeScreen() {
             return item.type;
       }
 
+      function fetchss() {
+            Linking.openURL('https://instagram.com/taha._.sardar')
+            
 
+      }
 
       function NavigateToMovie(itemData) {
             navigation.navigate('Movie', {
@@ -156,10 +160,10 @@ export default function HomeScreen() {
                                                 source={{ uri: firstData.FilmImg }} />
 
                                           <TouchableOpacity
-                                          onPress={()=>Linking.openURL('https://instagram.com/taha._.sardar')}
+                                                onPress={fetchss}
                                                 className={'absolute top-10 right-5 flex-row items-center space-x-3'}
                                           >
-                                              <Text style={{fontFamily:'rabar'}} className="text-white drop-shadow-2xl shadow-md bg-red-500 px-2 py-1 rounded-full">طە سردار</Text>
+                                                <Text style={{ fontFamily: 'rabar' }} className="text-white drop-shadow-2xl shadow-md bg-red-500 px-2 py-1 rounded-full">طە سردار</Text>
                                                 <Image className='w-10 h-10 z-50 rounded-full' source={{ uri: "https://i.ibb.co/HnX0L6D/taha.jpg" }} />
                                           </TouchableOpacity>
                                           <View style={homeStyle.Fview}>
