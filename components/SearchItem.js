@@ -24,7 +24,7 @@ export default function SearchItem({onPress,imgUrl,title,year,label}) {
                               marginHorizontal: 15,
                               alignItems: 'flex-start',
                         }}>
-                              <Text allowFontScaling={false} numberOfLines={1} style={{
+                              <Text  numberOfLines={1} style={{
                                     color: 'white',
                                     fontFamily: 'rabar',
                                     fontSize: row <3 ? screenWidth * 0.04: screenWidth * 0.036,
@@ -37,7 +37,7 @@ export default function SearchItem({onPress,imgUrl,title,year,label}) {
                            
                               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
                                     <MaterialCommunityIcons name='label' size={ row <3 ? screenWidth * 0.06:screenWidth * 0.05} color={'red'} />
-                                    <Text allowFontScaling={false} style={{
+                                    <Text  style={{
                                           color: 'white',
                                           marginVertical: 10,
                                           fontSize:row <3 ? screenWidth * 0.035: screenWidth * 0.03,
@@ -47,7 +47,7 @@ export default function SearchItem({onPress,imgUrl,title,year,label}) {
 
 
                               </View>
-                              <Text allowFontScaling={false} style={{
+                              <Text  style={{
                                     marginVertical: 10,
                                     color: 'red',
                                     fontSize: row <3 ? screenWidth * 0.035: screenWidth * 0.03,
