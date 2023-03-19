@@ -55,12 +55,13 @@ export default function HomeScreen() {
 
       function fetchss() {
             Linking.openURL('https://instagram.com/taha._.sardar')
-            
+
 
       }
 
       function NavigateToMovie(itemData) {
             navigation.navigate('Movie', {
+                  username:itemData.BY,
                   index: itemData.index,
                   id: itemData.id,
                   title: itemData.FilmName,
@@ -88,6 +89,7 @@ export default function HomeScreen() {
             }
             return data;
       };
+   
       useEffect(() => {
             if (isNetConnect()) {
                   setVisible(false);
@@ -169,7 +171,7 @@ export default function HomeScreen() {
                                           <View style={homeStyle.Fview}>
 
                                                 <Text
-                                                      allowFontScaling={false}
+                                                      
                                                       numberOfLines={1}
                                                       style={homeStyle.FVtext}
                                                 >{firstData.FilmName}</Text>
@@ -184,7 +186,7 @@ export default function HomeScreen() {
                                                 style={homeStyle.FtouchOpacity_text}>
                                                 <MaterialCommunityIcons name='play-outline' size={20} color='white' />
                                                 <Text
-                                                      allowFontScaling={false}
+                                                      
                                                       style={homeStyle.FtouchOpacity_text2}
                                                 >تەماشەکرن</Text>
 

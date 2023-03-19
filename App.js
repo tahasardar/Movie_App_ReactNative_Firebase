@@ -2,7 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
-import { useFonts } from 'expo-font';
+import * as Font from 'expo-font';
 import BottomNavigation from './screen/BottomNavigation';
 import NoWifi from './screen/NoWifi';
 import { I18nManager } from 'react-native'
@@ -13,18 +13,19 @@ import { useEffect } from 'react';
 import * as SpalshScreen from 'expo-splash-screen'
 import AppLoading from 'expo-app-loading';
 export default function App() {
-  const [isFontLoaded] = useFonts({
+
+  const [isFontLoaded] = Font.useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
 
   useEffect(() => {
     I18nManager.allowRTL(false);
     I18nManager.forceRTL(false);
-  }, [isFontLoaded]);
-  
+  }, []);
+
+
   if (!isFontLoaded) {
-    SpalshScreen.hideAsync();
-    return <AppLoading autoHideSplash />;
+    return <AppLoading />;
   }
   const Stack = createNativeStackNavigator();
   return (

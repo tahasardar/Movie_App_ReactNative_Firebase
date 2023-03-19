@@ -34,14 +34,7 @@ export default function SearchItem({onPress,imgUrl,title,year,label}) {
                                     marginBottom: 10,
                               }}>{title}</Text>
 
-                              <Text allowFontScaling={false} style={{
-                                    marginVertical: 10,
-                                    color: 'red',
-                                    fontSize: row <3 ? screenWidth * 0.035: screenWidth * 0.03,
-                                    fontFamily: 'rabar'
-
-
-                              }}>{year}</Text>
+                           
                               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
                                     <MaterialCommunityIcons name='label' size={ row <3 ? screenWidth * 0.06:screenWidth * 0.05} color={'red'} />
                                     <Text allowFontScaling={false} style={{
@@ -54,7 +47,14 @@ export default function SearchItem({onPress,imgUrl,title,year,label}) {
 
 
                               </View>
-                             
+                              <Text allowFontScaling={false} style={{
+                                    marginVertical: 10,
+                                    color: 'red',
+                                    fontSize: row <3 ? screenWidth * 0.035: screenWidth * 0.03,
+                                    fontFamily: 'rabar'
+
+
+                              }}>{year}</Text>
                         </View>
                   </View>
             </TouchableOpacity>

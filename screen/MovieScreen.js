@@ -7,7 +7,10 @@ import {
       View,
       ScrollView,
       Dimensions,
+      Cop,
+      Linking
 } from "react-native";
+import * as Clipboard from 'expo-clipboard'
 import { useState, useEffect, useLayoutEffect, useContext } from "react";
 import styles from '../Style/MovieScreenStyle';
 import * as ScreenOrientation from 'expo-screen-orientation';
@@ -17,7 +20,7 @@ import { StatusBar } from "expo-status-bar";
 import QualityItem from "../components/QualityItem";
 import Title from "../components/Title";
 import Spinner from "react-native-loading-spinner-overlay";
-import { MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
+import { AntDesign, MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { AddListConText } from "../store/addList-context";
 import isNetConnect from "../components/isNet";
@@ -32,7 +35,8 @@ export default function MovieScreen({ route }) {
       const [isSeries, setIsSeries] = useState(false);
       const [type, setType] = useState(route.params.type);
       const [visible, setVisible] = useState(false);
-      const userAgent = `Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19`;
+      const userAgent = `Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.5563.57 Mobile Safari/537.36`;
+      const userAgentFembed = `Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.4044.113 Safari/5370.36 Brave/5035`;
       //functions
       useLayoutEffect(() => {
             if (route.params.isSeries === 'true') {
@@ -63,12 +67,15 @@ export default function MovieScreen({ route }) {
                         .then((response) => response.json())
                         .then(data => {
                               setVisible(false);
+                              const urls = data.videos[data.videos.length - 1].url;
                               NavigateToPlayer(data.videos[data.videos.length - 1].url, id, poster)
-                              // alert(data.videos[data.videos.length - 1].url)
+                              // Clipboard.setStringAsync(urls).then((e) => {
+                              //       alert(urls)
+                              // })
                         })
                         .catch(error => {
                               alert(error);
-                        }).finally(()=>{
+                        }).finally(() => {
                               setVisible(false);
                         })
             } else {
@@ -80,14 +87,16 @@ export default function MovieScreen({ route }) {
                         fetch("https://www.fembed.com/api/source/" + sliceUrl, {
                               method: "POST",
                               headers: {
-                                    'User-Agent': userAgent
+                                    'User-Agent': userAgentFembed
                               }
                         }).then((response) => response.json()).then((results) => {
                               setVisible(false);
+                              const url = results.data[results.data.length - 1].file;
                               NavigateToPlayer(results.data[results.data.length - 1].file, id, poster)
-                              // alert(results.data[results.data.length - 1].file)
-
-
+                              // alert(url)
+                              // Clipboard.setStringAsync(url).then((e) => {
+                              //       alert(url)
+                              // })
 
                         }).catch((e) => {
                               alert(e);
@@ -134,7 +143,6 @@ export default function MovieScreen({ route }) {
 
       function AddToListHandler() {
             const ids = route.params.id;
-            // alert(ids);
             if (isList) {
                   ListCTX.removeFromList(ids)
             } else {
@@ -237,8 +245,11 @@ export default function MovieScreen({ route }) {
                               <Text style={styles.textType}>{type}</Text>
                         </View>
                         <View className='absolute top-10 left-6  flex-row space-x-5'>
-                              <TouchableOpacity onPress={() => navigation.goBack()} className='border-gray-200 border bg-white pl-2.5 py-1 rounded-full items-center justify-center flex'>
-                                    <MaterialIcons name="arrow-back-ios" size={30} color='red' />
+                              <TouchableOpacity onPress={() => navigation.goBack()} className='bg-white relative w-10 rounded-full border border-red-300'>
+                                    <View className='absolute inset-0 ml-2.5 flex justify-center items-center'>
+
+                                          <MaterialIcons name="arrow-back-ios" size={30} color='red' />
+                                    </View>
                               </TouchableOpacity>
                               <TouchableOpacity
                                     // onLongPress={() => navigation.replace('Home')}
@@ -248,11 +259,14 @@ export default function MovieScreen({ route }) {
 
                         <View style={styles.row}>
                               <Image style={styles.secondImg} source={{ uri: route.params.img2 }} />
-                              <View style={styles.colum2}>
-                                    <Text allowFontScaling={false} numberOfLines={1} style={styles.title}>{route.params.title}</Text>
-                                    <Text allowFontScaling={false} className='text-left' style={styles.title}>{changeLable(route.params.lable)}</Text>
-                                    <Text allowFontScaling={false} style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
 
+                              <View style={styles.colum2}>
+                                    <Text  numberOfLines={1} style={styles.title}>{route.params.title}</Text>
+                                    <Text  className='text-left' style={styles.title}>{changeLable(route.params.lable)}</Text>
+                                    <Text  style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
+                                    <TouchableOpacity onPress={() => Linking.openURL('https://instagram.com/' + route.params.username)} className='w-[20px] '>
+                                          <AntDesign name="instagram" size={20} color='red' />
+                                    </TouchableOpacity>
                               </View>
                         </View>
 

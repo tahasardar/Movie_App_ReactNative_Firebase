@@ -223,6 +223,7 @@ export default function SearchMovie({ navigation }) {
 
       function onNavigation(itemData) {
             navigation.navigate("Movie", {
+                  username:itemData.item.BY,
                   index:itemData.item.index,
                   id: itemData.item.id,
                   title: itemData.item.FilmName,
@@ -279,7 +280,6 @@ export default function SearchMovie({ navigation }) {
 
                               }}
                               value={search}
-                              allowFontScaling={false}
                               onSubmitEditing={() => Keyboard.dismiss()}
                               inputStyle={{ color: "white", fontSize: 13, fontFamily: "rabar" }}
                               textContentType={"name"}
@@ -326,7 +326,7 @@ export default function SearchMovie({ navigation }) {
                                                                   justifyContent: 'center',
                                                                   alignItems: 'center'
                                                             }}>
-                                                            <Text allowFontScaling={false} style={modalStyle.titleText
+                                                            <Text  style={modalStyle.titleText
                                                             }>کیش جور؟</Text>
                                                       </View>
                                                 </View>
@@ -364,7 +364,7 @@ export default function SearchMovie({ navigation }) {
                                                                   alignItems: 'center'
                                                             }}>
 
-                                                            <Text allowFontScaling={false} style={modalStyle.titleText
+                                                            <Text  style={modalStyle.titleText
                                                             }>کیش زمان؟</Text>
                                                       </View>
                                                 </View>

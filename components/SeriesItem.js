@@ -1,20 +1,23 @@
+import { AntDesign, MaterialIcons } from '@expo/vector-icons';
 import { View, Image, Text, Dimensions } from 'react-native';
 import { TouchableOpacity } from 'react-native';
-import styles from '../Style/MovieItemStyle';
-export default function SeriesItem({onPress,imgUrl,title}) {
+import Fonts from '../Style/KurdishFont';
+export default function SeriesItem({ onPress, imgUrl, title }) {
+      const height = (Dimensions.get('window').width);
+      // alert(height)
       return (
-            <TouchableOpacity onPress={onPress} style={styles.MovieContainer}>
-                  <View style={styles.MovieContainer}>
-                        <Image resizeMode='cover' style={styles.MovieImg2} source={{ uri: imgUrl }} />
-                        <View style={{
-                              width: Dimensions.get('window').width * 0.6,
-                              marginVertical: 3,
-                              justifyContent: 'flex-end',
-                              marginStart: 5,
-                        }}>
-                              <Text allowFontScaling={false} numberOfLines={1} style={styles.title2}>{title}</Text>
+            <TouchableOpacity onPress={onPress} className='  mx-3 '>
+                  <View className={`mb-5 space-y-2`}>
+                        <View className="relative">
+                              <Image className={` w-48 rounded-lg h-32`} resizeMode='cover' source={{ uri: imgUrl }} />
+                              <View className={`absolute inset-0 flex items-center justify-center`} >
+                                    <AntDesign  name='playcircleo' size={30} color={'white'} />
+                              </View>
 
                         </View>
+
+
+                        <Text className={`text-white`} style={Fonts.font} numberOfLines={1}>{title}</Text>
                   </View>
             </TouchableOpacity>
       );
