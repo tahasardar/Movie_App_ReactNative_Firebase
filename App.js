@@ -4,16 +4,17 @@ import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import * as Font from 'expo-font';
 import BottomNavigation from './screen/BottomNavigation';
-import NoWifi from './screen/NoWifi';
 import { I18nManager } from 'react-native'
 import 'expo-dev-client';
-import isNetConnect from './components/isNet';
+import { isNetConnect } from './components/Functions';
 import ListProvider from './store/addList-context';
-import { useEffect } from 'react';
-import * as SpalshScreen from 'expo-splash-screen'
+import { useEffect, useState } from 'react';
 import AppLoading from 'expo-app-loading';
+import NoWifiModal from './components/NoWifiModal';
+import * as SplashScreen from 'expo-splash-screen';
+SplashScreen.preventAutoHideAsync();
 export default function App() {
-
+  const [isnet, setIsnet] = useState(true);
   const [isFontLoaded] = Font.useFonts({
     "rabar": require('./font/rabar.ttf'),
   })
@@ -21,6 +22,13 @@ export default function App() {
   useEffect(() => {
     I18nManager.allowRTL(false);
     I18nManager.forceRTL(false);
+    if (!isNetConnect()) {
+      setIsnet(false);
+    }
+    SplashScreen.preventAutoHideAsync();
+    setTimeout(async () => {
+      await SplashScreen.hideAsync();
+    }, 2000);
   }, []);
 
 
@@ -31,7 +39,7 @@ export default function App() {
   return (
     <ListProvider>
       <NavigationContainer>
-        {isNetConnect() ? <Stack.Navigator initialRouteName='Home'>
+        <Stack.Navigator initialRouteName='Home'>
           <Stack.Screen
             options={{
               headerShown: false
@@ -48,13 +56,8 @@ export default function App() {
             }}
             name='Player' component={Player} />
         </Stack.Navigator>
-          :
-          <Stack.Navigator initialRouteName='NoWifi'>
-            <Stack.Screen options={{ headerShown: false }} name='NoWifi' component={() => (<NoWifi />)} />
-          </Stack.Navigator>
-        }
-
       </NavigationContainer>
+      <NoWifiModal onPress={() => setVisible(false)} isvisible={!isnet} />
     </ListProvider>
   )
 }

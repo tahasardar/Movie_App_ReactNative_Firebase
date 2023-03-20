@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import React, { useState, useEffect, useContext } from 'react'
 import { FlatList, RefreshControl, SafeAreaView, Text } from 'react-native'
 import { View } from 'react-native'
+import { changeLable, NavigateToMovie } from '../components/Functions';
 import SearchItem from '../components/SearchItem';
 import { firebase } from '../Firebase';
 import { AddListConText } from '../store/addList-context';
@@ -13,58 +14,9 @@ export default function ListedItemScreen() {
     const [referesh, setreferesh] = useState(true)
     const ListCtx = useContext(AddListConText);
     useEffect(() => {
-            setreferesh(true)
-    }, [ListCtx.addTolist,ListCtx.removeFromList])
+        setreferesh(true)
+    }, [ListCtx.addTolist, ListCtx.removeFromList])
     //function
-    function changeLable(label) {
-        switch (label) {
-            case "Action":
-                label = "ئەکشن";
-                break;
-            case "Comedy":
-                label = "کومێدی";
-                break;
-            case "Turkish":
-                label = "تورکی";
-                break;
-            case "Cartoon":
-                label = "کارتوون";
-                break;
-            case "Horror":
-                label = "ترسناک";
-                break;
-            case "Romance":
-                label = "رومانسی";
-                break;
-            case "Hollywood":
-                label = "هولیود";
-                break;
-            case "Bollywood":
-                label = "بولیود";
-                break;
-            case "TV-show":
-                label = "زنجیرە";
-                break;
-        }
-        return label;
-    }
-    function NavigateToMovie(itemData) {
-        navigation.navigate('Movie', {
-            index: itemData.index,
-            id: itemData.id,
-            title: itemData.FilmName,
-            url: itemData.VideoUrl,
-            imgUrl: itemData.Img,
-            type: itemData.type,
-            img2: itemData.FilmImg,
-            year: itemData.Year,
-            lable: itemData.Lable,
-            desc: itemData.desc,
-            isSeries: itemData.IsSeries,
-            series: itemData.series,
-            Txt: itemData.txt,
-        });
-    }
     useEffect(() => {
         firebase.database().ref('movies').once('value').then((snapshot) => {
             const item = snapshot.val();
@@ -74,24 +26,14 @@ export default function ListedItemScreen() {
                     id: i,
                     ...item[i],
                 }
-                
-                // console.log(index);
+
+
                 if (ListCtx.isInList(newData.id)) {
                     datas.push(newData);
                 }
             }
-            // datas.sort((a, b) => parseInt(a.index));
             setData(datas)
-            // console.log(Data);
-            // const datas = Object.keys(item).map((key, index) => (
-            //     {
 
-            //         id: key,
-            //         index: "-" + index.toString(),
-            //         ...item[key]
-            //     }
-            // ));
-            // console.log(Data);
         }).finally((e) => {
 
             setreferesh(false)
@@ -110,7 +52,8 @@ export default function ListedItemScreen() {
                     data={Data}
                     renderItem={(itemData) => (
                         <SearchItem
-                            onPress={() => NavigateToMovie(itemData.item)}
+                            id={itemData.item.id}
+                            onPress={() => NavigateToMovie(itemData.item, navigation)}
                             imgUrl={itemData.item.FilmImg} title={itemData.item.FilmName} label={changeLable(itemData.item.Lable)} key={itemData.item.id} year={itemData.item.Year} />
 
                     )}

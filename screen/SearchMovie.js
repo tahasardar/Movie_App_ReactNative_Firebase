@@ -2,283 +2,68 @@ import {
       Keyboard,
       SafeAreaView,
       TouchableOpacity,
-      Dimensions,
-      PixelRatio,
       RefreshControl,
       Modal,
       View,
       Text,
-      Platform
 } from "react-native"
 import { Searchbar } from "react-native-paper";
 import { useEffect, useState } from "react";
 import { FlatList } from "react-native-gesture-handler";
 import { firebase } from '../Firebase';
-import modalStyle from "../Style/ModalStyle";
-import styles from "../Style/MovieScreenStyle";
+import Fonts from "../Style/KurdishFont";
 import SearchItem from "../components/SearchItem";
 import QualityItem from "../components/QualityItem";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { langauge, labels, searchFilterByLable, searchFilterByLanguage, NavigateToMovie, changeLable, searchFilterFunction } from "../components/Functions";
 export default function SearchMovie({ navigation }) {
-      const window = PixelRatio.get();
-      const screenWidth = Dimensions.get('window').width;
-      const row = Math.round(window);
+
+
       const [filteredDataSource, setFilteredDataSource] = useState([]);
       const [masterDataSource, setMasterDataSource] = useState([]);
       const [isRefresh, setIsRefresh] = useState(true)
       const [search, setSearch] = useState('');
-      const [isVisible, setIsVisible] = useState(false);
       const [lan, setLan] = useState(false);
-      const langauge = [
-            {
-                  name: "هەمی",
-                  value: "",
-            },
-            {
-                  name: "بادینی",
-                  value: "Badini",
-            },
-            {
-                  name: "ژێرنڤیس بادینی",
-                  value: "TS-badini",
-            },
-            {
-                  name: "سۆرانی",
-                  value: "Sorani",
-            },
-            {
-                  name: "ژێرنڤیس سۆرانی",
-                  value: "TS-sorani",
-            },
-      ]
-      const labels = [
-            {
-                  name: "هەمی",
-                  value: "",
+      const [isVisible, setIsVisible] = useState(false);
 
-            },
-            {
-                  name: "زنجیرە",
-                  value: "TV-show",
-            },
-            {
-                  name: "ئەکشن",
-                  value: "Action",
-            },
-            {
-                  name: "رومانسی",
-                  value: "Romance",
-            },
-            {
-                  name: "کومێدی",
-                  value: "Comedy",
-            },
-            {
-                  name: "كارتوون",
-                  value: "Cartoon",
-            },
-            {
-                  name: "ترسناک",
-                  value: "Horror",
-            },
-            {
-                  name: "تورکی",
-                  value: "Turkish",
-            },
-            {
-                  name: "هولیود",
-                  value: "Hollywood",
-            },
-            {
-                  name: "بولیود",
-                  value: "Bollywood",
-            },
-      ]
 
       useEffect(() => {
             firebase.database().ref('movies').once('value').then((snapshot) => {
                   const item = snapshot.val();
-                  const datas = Object.keys(item).map((key,index) => ({
+                  const datas = Object.keys(item).map((key) => ({
                         id: key,
-                        index:"-"+index.toString(),
                         ...item[key]
                   }));
                   setFilteredDataSource(datas);
                   setMasterDataSource(datas);
-            }).finally((finsih) => {
+            }).finally(() => {
                   setIsRefresh(false);
                   setSearch('');
                   firebase.database().ref('movies').off();
-            })
+            }).catch((e) => alert(e));
 
       }, [isRefresh]);
-      function onRefresh() {
-            setIsRefresh(true);
-      }
-      const searchFilterByLable = (text) => {
-            if (text) {
-                  const newData = masterDataSource.filter(function (item) {
-                        const itemData = item.Lable
-                              ? item.Lable.toUpperCase()
-                              : "".toUpperCase();
-                        const textData = text.toUpperCase();
 
-                        return itemData.indexOf(textData) > -1;
-                  });
-                  setFilteredDataSource(newData);
-                  setIsVisible(false);
-            } else {
-                  setFilteredDataSource(masterDataSource);
-                  setIsVisible(false);
-            }
-      };
-      const searchFilterByLanguage = (text) => {
-            if (text) {
-                  const newData = masterDataSource.filter(function (item) {
-                        const itemData = item.type
-                              ? item.type.toUpperCase()
-                              : "".toUpperCase();
-                        const textData = text.toUpperCase();
 
-                        return itemData.indexOf(textData) > -1;
-                  });
-                  setFilteredDataSource(newData);
-                  setLan(false);
-            } else {
-                  setFilteredDataSource(masterDataSource);
-                  setLan(false);
-            }
-      };
-      const searchFilterFunction = (text) => {
-            if (text) {
-                  const newData = masterDataSource.filter(function (item) {
-                        const itemData = item.FilmName
-                              ? item.FilmName.toUpperCase()
-                              : "".toUpperCase();
-                        const textData = text.toUpperCase();
-
-                        return itemData.indexOf(textData) > -1;
-                  });
-                  setFilteredDataSource(newData);
-            } else {
-                  setSearch('');
-                  setFilteredDataSource(masterDataSource);
-            }
-      };
-
-      function changeType(type) {
-            switch (type) {
-                  case 'TS-sorani':
-                        type = 'ژێرنڤیس سۆرانی';
-                        break;
-                  case 'Badini':
-                        type = 'بادینی'
-                        break;
-                  case 'Sorani':
-                        type = 'سۆرانی'
-                        break;
-                  case 'TS-badini':
-                        type = 'ژێرنڤیس بادینی'
-                        break;
-                  case 'Normal':
-                        type = 'ئوریجنال'
-                        break;
-
-            }
-
-            return type;
-      }
-      function changeLable(label) {
-            switch (label) {
-                  case "Action":
-                        label = "ئەکشن";
-                        break;
-                  case "Comedy":
-                        label = "کومێدی";
-                        break;
-                  case "Turkish":
-                        label = "تورکی";
-                        break;
-                  case "Cartoon":
-                        label = "کارتوون";
-                        break;
-                  case "Horror":
-                        label = "ترسناک";
-                        break;
-                  case "Romance":
-                        label = "رومانسی";
-                        break;
-                  case "Hollywood":
-                        label = "هولیود";
-                        break;
-                  case "Bollywood":
-                        label = "بولیود";
-                        break;
-                  case "TV-show":
-                        label = "زنجیرە";
-                        break;
-            }
-            return label;
-      }
-
-      function onNavigation(itemData) {
-            navigation.navigate("Movie", {
-                  username:itemData.item.BY,
-                  index:itemData.item.index,
-                  id: itemData.item.id,
-                  title: itemData.item.FilmName,
-                  url: itemData.item.VideoUrl,
-                  imgUrl: itemData.item.Img,
-                  type: itemData.item.type,
-                  img2: itemData.item.FilmImg,
-                  year: itemData.item.Year,
-                  lable: itemData.item.Lable,
-                  desc: itemData.item.desc,
-                  isSeries: itemData.item.IsSeries,
-                  series: itemData.item.series,
-                  Txt: itemData.item.txt,
-            })
-      }
 
       return (
-            <View style={{
-                  flex: 1,
-                  backgroundColor: '#212121',
-            }}>
-                  <SafeAreaView style={{
-                        maxWidth: '100%',
-                        flexDirection: 'row-reverse',
-                        alignItems: 'center',
-                        justifyContent: "center",
-                        marginTop: 50,
-                  }}>
-                        <View style={{
-                              flexDirection: 'row'
-                        }}>
+            <View className='flex-1 bg-[#212121]'>
+                  <SafeAreaView className='items-center justify-center mt-[50px] flex-row-reverse'>
+                        <View className='flex-row'>
 
                               <TouchableOpacity
-                                    onPress={() => setIsVisible(!isVisible)}
-                                    style={{
-                                          padding: 10,
-                                    }}>
-                                    <MaterialCommunityIcons name="filter-menu-outline" size={screenWidth * 0.065} color={'red'} />
+                                    onPress={() => setIsVisible(true)}
+                                    className='p-2'>
+                                    <MaterialCommunityIcons name="filter-menu-outline" size={25} color={'red'} />
                               </TouchableOpacity>
                               <TouchableOpacity
-                                    onPress={() => setLan(!lan)}
-                                    style={{
-                                          padding: 10,
-                                    }}>
-                                    <MaterialCommunityIcons name="translate" size={screenWidth * 0.065} color={'red'} />
+                                    onPress={() => setLan(true)}
+                                    className='p-2'>
+                                    <MaterialCommunityIcons name="translate" size={25} color={'red'} />
                               </TouchableOpacity>
                         </View>
                         <Searchbar
-                              style={{
-                                    width: row < 3 ? screenWidth * 0.66 : screenWidth * 0.72,
-                                    backgroundColor: "#121212",
-                                    borderRadius: 10,
-                                    marginHorizontal: 10,
-
-                              }}
+                              className='rounded-2Fxl mx-2 w-[75%] bg-[#121212]'
                               value={search}
                               onSubmitEditing={() => Keyboard.dismiss()}
                               inputStyle={{ color: "white", fontSize: 13, fontFamily: "rabar" }}
@@ -287,27 +72,19 @@ export default function SearchMovie({ navigation }) {
                               iconColor={"white"}
                               placeholderTextColor={"white"}
                               onChangeText={(t) => {
-                                    searchFilterFunction(t);
+                                    searchFilterFunction(t, masterDataSource, setFilteredDataSource, setSearch)
                                     setSearch(t);
-
                               }}
                               placeholder="فلم یان زنجیرە..."
                         />
                   </SafeAreaView>
-                  <View style={{
-                        justifyContent: 'center',
-                        marginTop: 20,
-                        alignItems: 'center',
-
-                  }}>
-                  </View>
                   <Modal visible={isVisible}
                         transparent
                         animationType="slide"
                         onRequestClose={() => setIsVisible(false)}
                   >
-                        <View style={styles.modal}>
-                              <View style={modalStyle.view1}>
+                        <View className='flex-1 justify-center'>
+                              <View className='bg-[#121212] mx-2 p-2 rounded-xl my-[100px]' >
                                     <FlatList
                                           ListHeaderComponent={() => (
                                                 <View>
@@ -315,26 +92,21 @@ export default function SearchMovie({ navigation }) {
                                                             style={{ padding: 5 }}
                                                             onPress={() => setIsVisible(false)}
                                                       >
-                                                            <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
+                                                            <MaterialCommunityIcons name="close-outline" size={20} color={'red'} />
 
                                                       </TouchableOpacity>
                                                       <View
-                                                            style={{
-                                                                  marginTop: 5,
-                                                                  backgroundColor: 'red',
-                                                                  borderRadius: 10,
-                                                                  justifyContent: 'center',
-                                                                  alignItems: 'center'
-                                                            }}>
-                                                            <Text  style={modalStyle.titleText
-                                                            }>کیش جور؟</Text>
+                                                            className='bg-red-600 mx-2 rounded-xl justify-center 
+                                                            mb-1
+                                                            items-center'>
+                                                            <Text className='text-white p-2 ' style={Fonts.font}>کیش جور؟</Text>
                                                       </View>
                                                 </View>
                                           )}
                                           data={labels}
                                           keyExtractor={(item, index) => index.toString()}
                                           renderItem={(itemdata) => (
-                                                <QualityItem onPress={() => searchFilterByLable(itemdata.item.value)} text={itemdata.item.name} />
+                                                <QualityItem onPress={() => searchFilterByLable(itemdata.item.value, setFilteredDataSource, setIsVisible, masterDataSource)} text={itemdata.item.name} />
                                           )} />
                               </View>
                         </View>
@@ -344,8 +116,8 @@ export default function SearchMovie({ navigation }) {
                         animationType="slide"
                         onRequestClose={() => setLan(false)}
                   >
-                        <View style={styles.modal}>
-                              <View style={modalStyle.view1}>
+                        <View className='flex-1 justify-center'>
+                              <View className='bg-[#121212] mx-2 p-2 rounded-xl my-[100px]'>
                                     <FlatList
                                           ListHeaderComponent={() => (
                                                 <View>
@@ -353,18 +125,13 @@ export default function SearchMovie({ navigation }) {
                                                             style={{ padding: 5 }}
                                                             onPress={() => setLan(false)}
                                                       >
-                                                            <MaterialCommunityIcons name="close-outline" size={screenWidth * 0.06} color={'red'} />
+                                                            <MaterialCommunityIcons name="close-outline" size={20} color={'red'} />
 
                                                       </TouchableOpacity>
-                                                      <View
-                                                            style={{
-                                                                  backgroundColor: 'red',
-                                                                  borderRadius: 10,
-                                                                  justifyContent: 'center',
-                                                                  alignItems: 'center'
-                                                            }}>
+                                                      <View className='bg-red-600 mx-2 mb-1 rounded-xl justify-center items-center'
+                                                      >
 
-                                                            <Text  style={modalStyle.titleText
+                                                            <Text className='text-white p-2 ' style={Fonts.font
                                                             }>کیش زمان؟</Text>
                                                       </View>
                                                 </View>
@@ -372,22 +139,23 @@ export default function SearchMovie({ navigation }) {
                                           data={langauge}
                                           keyExtractor={(item, index) => index.toString()}
                                           renderItem={(itemdata) => (
-                                                <QualityItem onPress={() => searchFilterByLanguage(itemdata.item.value)} text={itemdata.item.name} />
+                                                <QualityItem onPress={() => searchFilterByLanguage(itemdata.item.value, setFilteredDataSource, setLan, masterDataSource)} text={itemdata.item.name} />
                                           )} />
                               </View>
                         </View>
                   </Modal>
                   <FlatList
-                        style={{ marginTop: 10 }}
-                        keyExtractor={(item,index)=>index.toString()}
+                        className="mt-3"
+                        keyExtractor={(item, index) => item.id.toString()}
                         data={filteredDataSource}
+                        initialNumToRender={10}
+                        windowSize={5}
                         refreshControl={<RefreshControl refreshing={isRefresh}
                               tintColor={'white'}
-
-                              onRefresh={onRefresh}
+                              onRefresh={() => setIsRefresh(true)}
                         />}
                         renderItem={(itemData) => (
-                              <SearchItem onPress={() => onNavigation(itemData,itemData.item.id)} label={changeLable(itemData.item.Lable)} year={itemData.item.Year} title={itemData.item.FilmName} type={changeType(itemData.item.type)} imgUrl={itemData.item.FilmImg} />
+                              <SearchItem id={itemData.item.id} onPress={() => NavigateToMovie(itemData.item, navigation)} label={changeLable(itemData.item.Lable)} year={itemData.item.Year} title={itemData.item.FilmName} imgUrl={itemData.item.FilmImg} />
                         )} />
             </View>
       )

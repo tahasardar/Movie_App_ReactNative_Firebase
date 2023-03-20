@@ -7,6 +7,7 @@ import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView, BackHandler, ActivityIndicator } from 'react-native';
 import Spinner from 'react-native-loading-spinner-overlay';
 import AppLoading from "expo-app-loading";
+import { Platform } from 'react-native'
 export default function Player({ route }) {
       const storeData = async (value) => {
             try {
@@ -65,14 +66,20 @@ export default function Player({ route }) {
 
                   {!isFirst ?
 
-
+                        Platform.OS === "android" &&
                         <Spinner
                               color='red'
                               size={50}
                               cancelable
+                              animation="fade"
                               visible={!isLoaded}
-                        /> :
-                        <ActivityIndicator color='red' size={30} />
+                        /> : Platform.OS === "ios" ? <Spinner
+                              color='red'
+                              size={50}
+                              cancelable
+                              animation="fade"
+                              visible={true}
+                        /> : <ActivityIndicator color='red' size={30} />
 
                   }
 

@@ -4,18 +4,19 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 export default function Title({ text, name }) {
       return (
             <View
-                  style={styles.titleView}
+                  className='flex-row items-center justify-center'
             >
                   <View
-                        style={styles.line}
+                        className='border-red-500 border w-1/3'
                   ></View>
-                  <View style={{ marginHorizontal: 10, flexDirection: 'row', alignItems: 'center' }}>
+                  <View className='flex-row items-center mx-2'>
                         <MaterialCommunityIcons  name={name} size={20} color='red' />
                         <Text  style={styles.ov}>{text}</Text>
                   </View>
                   <View
-                        style={styles.line}
+                        className='border-red-500 border w-1/3'
                   ></View>
+                 
             </View>
       )
 }

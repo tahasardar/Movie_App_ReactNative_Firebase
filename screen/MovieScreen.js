@@ -1,29 +1,25 @@
 import {
       FlatList,
       Image,
-      Modal,
       Text,
       TouchableOpacity,
       View,
       ScrollView,
-      Dimensions,
-      Cop,
       Linking
 } from "react-native";
-import * as Clipboard from 'expo-clipboard'
-import { useState, useEffect, useLayoutEffect, useContext } from "react";
+import { useState, useLayoutEffect, useContext } from "react";
 import styles from '../Style/MovieScreenStyle';
+import Fonts from '../Style/KurdishFont';
 import * as ScreenOrientation from 'expo-screen-orientation';
-import modalStyle from "../Style/ModalStyle";
 import SeriesItem from '../components/SeriesItem'
 import { StatusBar } from "expo-status-bar";
-import QualityItem from "../components/QualityItem";
 import Title from "../components/Title";
 import Spinner from "react-native-loading-spinner-overlay";
 import { AntDesign, MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { AddListConText } from "../store/addList-context";
-import isNetConnect from "../components/isNet";
+import { changeTxt, changeType, isNetConnect, changeLable, AddListHandler, changeName } from "../components/Functions";
+
 //app
 export default function MovieScreen({ route }) {
       const navigation = useNavigation();
@@ -35,7 +31,6 @@ export default function MovieScreen({ route }) {
       const [isSeries, setIsSeries] = useState(false);
       const [type, setType] = useState(route.params.type);
       const [visible, setVisible] = useState(false);
-      const userAgent = `Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.5563.57 Mobile Safari/537.36`;
       const userAgentFembed = `Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.4044.113 Safari/5370.36 Brave/5035`;
       //functions
       useLayoutEffect(() => {
@@ -61,17 +56,14 @@ export default function MovieScreen({ route }) {
                   fetch(apiUrl, {
                         method: 'POST',
                         headers: {
-                              'User-Agent': userAgent,
+                              'User-Agent': userAgentFembed,
                         }
                   })
                         .then((response) => response.json())
                         .then(data => {
                               setVisible(false);
                               const urls = data.videos[data.videos.length - 1].url;
-                              NavigateToPlayer(data.videos[data.videos.length - 1].url, id, poster)
-                              // Clipboard.setStringAsync(urls).then((e) => {
-                              //       alert(urls)
-                              // })
+                              NavigateToPlayer(urls, id, poster)
                         })
                         .catch(error => {
                               alert(error);
@@ -92,11 +84,7 @@ export default function MovieScreen({ route }) {
                         }).then((response) => response.json()).then((results) => {
                               setVisible(false);
                               const url = results.data[results.data.length - 1].file;
-                              NavigateToPlayer(results.data[results.data.length - 1].file, id, poster)
-                              // alert(url)
-                              // Clipboard.setStringAsync(url).then((e) => {
-                              //       alert(url)
-                              // })
+                              NavigateToPlayer(url, id, poster)
 
                         }).catch((e) => {
                               alert(e);
@@ -108,50 +96,6 @@ export default function MovieScreen({ route }) {
                   }
             }
       }
-      function changeLable(label) {
-            switch (label) {
-                  case "Action":
-                        label = "ئەکشن";
-                        break;
-                  case "Comedy":
-                        label = "کومێدی";
-                        break;
-                  case "Turkish":
-                        label = "تورکی";
-                        break;
-                  case "Cartoon":
-                        label = "کارتوون";
-                        break;
-                  case "Horror":
-                        label = "ترسناک";
-                        break;
-                  case "Romance":
-                        label = "رومانسی";
-                        break;
-                  case "Hollywood":
-                        label = "هولیود";
-                        break;
-                  case "Bollywood":
-                        label = "بولیود";
-                        break;
-                  case "TV-show":
-                        label = "زنجیرە";
-                        break;
-            }
-            return label;
-      }
-
-      function AddToListHandler() {
-            const ids = route.params.id;
-            if (isList) {
-                  ListCTX.removeFromList(ids)
-            } else {
-                  ListCTX.addTolist({ id: ids })
-
-            }
-      }
-
-
       function NavigateToPlayer(_url, _id, _poster) {
             navigation.navigate('Player', {
                   url: _url,
@@ -159,75 +103,17 @@ export default function MovieScreen({ route }) {
                   poster: _poster
             });
       }
-      //translation
       useLayoutEffect(() => {
-
             navigation.addListener('focus', () => {
                   ScreenOrientation.unlockAsync();
 
             })
-            switch (type) {
-                  case 'TS-sorani':
-                        setType('ژێرنڤیس سۆرانی');
-                        break;
-                  case 'Badini':
-                        setType('بادینی');
-                        break;
-                  case 'Sorani':
-                        setType('سۆرانی');
-                        break;
-                  case 'TS-badini':
-                        setType('ژێرنڤیس بادینی');
-                        break;
-                  case 'Normal':
-                        setType('ئوریجنال');
-                        break;
-
-            }
+            changeType(route.params.type)
       })
-
-      //fetching
-
-      function changeTxt(txt) {
-            switch (txt) {
-                  case "TV-show":
-                        txt = "زنجیرە";
-                        break;
-                  case "Parts":
-                        txt = "پارت";
-                        break;
-                  case "Server":
-                        txt = "سێرڤەر";
-                        break;
-                  case "final" || "Final":
-                        txt = "دوماهیک";
-                        break;
-            }
-            return txt;
-      }
-
-
-
-      function changeName(name) {
-            let _name = '';
-            if (name.includes('episode')) {
-                  _name = name.replace('episode', 'خەلەکا');
-            } else if (name.includes('final')) {
-                  _name = name.replace('final', 'دوماهیک');
-
-            }
-            else if (name.includes('part')) {
-                  _name = name.replace('part', 'پارت');
-            }
-            if (name.includes('perver')) {
-                  _name = name.replace('perver ', 'سێرڤەر');
-            }
-            return _name;
-      }
 
       return (
             <View
-                  style={styles.colum}>
+                  className='bg-[#212121] flex-1 justify-center items-center'>
                   <ScrollView
                   >
                         <Spinner
@@ -237,12 +123,14 @@ export default function MovieScreen({ route }) {
                               visible={visible}
                               size={40}
                         />
-
-                        <Image resizeMode="cover" style={styles.mainImg} source={{
-                              uri: route.params.imgUrl
-                        }} />
-                        <View style={styles.type}>
-                              <Text style={styles.textType}>{type}</Text>
+                        <View>
+                              <Image className='relative  min-w-full h-72 rounded-b-3xl drop-shadow-xl' resizeMode="cover" source={{
+                                    uri: route.params.imgUrl
+                              }} />
+                              <View className='absolute bottom-2 right-3 bg-[#121212] p-3 border border-red-500 rounded-2xl
+                              flex items-center'>
+                                    <Text style={Fonts.font} className='text-red-300 text-sm'>{changeType(type)}</Text>
+                              </View>
                         </View>
                         <View className='absolute top-10 left-6  flex-row space-x-5'>
                               <TouchableOpacity onPress={() => navigation.goBack()} className='bg-white relative w-10 rounded-full border border-red-300'>
@@ -252,44 +140,40 @@ export default function MovieScreen({ route }) {
                                     </View>
                               </TouchableOpacity>
                               <TouchableOpacity
-                                    // onLongPress={() => navigation.replace('Home')}
-                                    onPress={AddToListHandler}
+                                    onPress={() => AddListHandler(route.params.id, isList, ListCTX.addTolist, ListCTX.removeFromList)}
                               ><MaterialIcons name={isList ? 'favorite' : 'favorite-outline'} color='red' size={40} /></TouchableOpacity>
                         </View>
 
-                        <View style={styles.row}>
-                              <Image style={styles.secondImg} source={{ uri: route.params.img2 }} />
+                        <View className='flex-row m-5'>
+                              <Image className='w-1/3 h-44 rounded-xl' source={{ uri: route.params.img2 }} />
 
-                              <View style={styles.colum2}>
-                                    <Text  numberOfLines={1} style={styles.title}>{route.params.title}</Text>
-                                    <Text  className='text-left' style={styles.title}>{changeLable(route.params.lable)}</Text>
-                                    <Text  style={[styles.title, { color: "red" }]}>{route.params.year}</Text>
+                              <View className='flex-col w-[60%] justify-evenly ml-5'>
+
+                                    <Text numberOfLines={1} style={Fonts.font} className='text-white capitalize text-base'>{route.params.title}</Text>
+                                    <Text
+                                          style={Fonts.font}
+                                          className='text-white text-left capitalize text-sm'>{changeLable(route.params.lable)}</Text>
+                                    <Text style={Fonts.font} className='text-red-600 capitalize text-sm'>{route.params.year}</Text>
                                     <TouchableOpacity onPress={() => Linking.openURL('https://instagram.com/' + route.params.username)} className='w-[20px] '>
                                           <AntDesign name="instagram" size={20} color='red' />
                                     </TouchableOpacity>
                               </View>
                         </View>
 
-                        <View style={styles.centerItem}>
-                              <TouchableOpacity onPress={() => PLayVideo(route.params.url, route.params.id, route.params.imgUrl)} style={styles.btnWatch}>
+                        <View className="justify-center items-center">
+                              <TouchableOpacity onPress={() => PLayVideo(route.params.url, route.params.id, route.params.imgUrl)}
+                                    className='bg-red-600 justify-center items-center flex-row p-3 w-[90%] rounded-xl'
+                              >
                                     <MaterialCommunityIcons name="play-outline" size={20} color='white' />
-                                    <Text style={styles.btnText}>تەماشەکرن</Text>
+                                    <Text style={Fonts.font} className='text-white text-sm'>تەماشەکرن</Text>
                               </TouchableOpacity>
                         </View>
-                        <View style={{
-                              justifyContent: 'center',
-                              marginTop: 20,
-                              alignItems: 'center',
-
-                        }}>
-
-
-
+                        <View className='mt-[20px] mb-[5px]'>
+                              <Title name={'book-check'} text={"کورتیەک"} />
                         </View>
-                        <Title name={'book-check'} text={"کورتیەک"} />
 
-                        <View style={styles.descContainer}>
-                              <Text style={styles.descText}>{route.params.desc}</Text>
+                        <View className='bg-[#121212] items-center justify-center rounded-xl p-4 m-4'>
+                              <Text style={Fonts.font} className='text-white text-center text-base leading-9'>{route.params.desc}</Text>
                         </View>
                         {isSeries && <Title name={'movie'} text={changeTxt(route.params.Txt)} />}
                         {isSeries && <FlatList
