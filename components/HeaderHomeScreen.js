@@ -1,4 +1,4 @@
-import { View, Text } from 'react-native'
+import { View, Text,Linking } from 'react-native'
 import React, { useContext } from 'react'
 import { Image } from 'react-native'
 import { TouchableOpacity } from 'react-native'

@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MovieScreen from './screen/MovieScreen';
 import Player from './screen/Player';
 import * as Font from 'expo-font';
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import BottomNavigation from './screen/BottomNavigation';
 import { I18nManager } from 'react-native'
 import 'expo-dev-client';
@@ -39,25 +40,38 @@ export default function App() {
   return (
     <ListProvider>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName='Home'>
+        <Stack.Navigator
+          screenOptions={{
+            animation: 'slide_from_left',
+            contentStyle: {
+              backgroundColor: '#121212',
+            }
+          }} initialRouteName='Home'>
           <Stack.Screen
             options={{
-              headerShown: false
+              headerShown: false,
+
+
             }}
             name='Home' component={BottomNavigation} />
           <Stack.Screen
             options={{
-              headerShown: false
+              headerShown: false,
+
+
+
             }}
             name='Movie' component={MovieScreen} />
           <Stack.Screen
             options={{
-              headerShown: false
+              headerShown: false,
+              animation: 'slide_from_bottom',
+
+
             }}
             name='Player' component={Player} />
         </Stack.Navigator>
       </NavigationContainer>
-      <NoWifiModal onPress={() => setVisible(false)} isvisible={!isnet} />
     </ListProvider>
   )
 }

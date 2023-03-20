@@ -63,7 +63,7 @@ export default function SearchMovie({ navigation }) {
                               </TouchableOpacity>
                         </View>
                         <Searchbar
-                              className='rounded-2Fxl mx-2 w-[75%] bg-[#121212]'
+                              className='rounded-2xl mx-2 min-w-[73%] bg-[#121212]'
                               value={search}
                               onSubmitEditing={() => Keyboard.dismiss()}
                               inputStyle={{ color: "white", fontSize: 13, fontFamily: "rabar" }}
@@ -96,7 +96,7 @@ export default function SearchMovie({ navigation }) {
 
                                                       </TouchableOpacity>
                                                       <View
-                                                            className='bg-red-600 mx-2 rounded-xl justify-center 
+                                                            className='bg-red-600 mx-2 p-0.5 rounded-xl justify-center 
                                                             mb-1
                                                             items-center'>
                                                             <Text className='text-white p-2 ' style={Fonts.font}>کیش جور؟</Text>
@@ -128,7 +128,7 @@ export default function SearchMovie({ navigation }) {
                                                             <MaterialCommunityIcons name="close-outline" size={20} color={'red'} />
 
                                                       </TouchableOpacity>
-                                                      <View className='bg-red-600 mx-2 mb-1 rounded-xl justify-center items-center'
+                                                      <View className='bg-red-600 mx-2 mb-1 p-0.5 rounded-xl justify-center items-center'
                                                       >
 
                                                             <Text className='text-white p-2 ' style={Fonts.font

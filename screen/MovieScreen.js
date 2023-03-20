@@ -8,7 +8,6 @@ import {
       Linking
 } from "react-native";
 import { useState, useLayoutEffect, useContext } from "react";
-import styles from '../Style/MovieScreenStyle';
 import Fonts from '../Style/KurdishFont';
 import * as ScreenOrientation from 'expo-screen-orientation';
 import SeriesItem from '../components/SeriesItem'
@@ -143,9 +142,8 @@ export default function MovieScreen({ route }) {
                                     onPress={() => AddListHandler(route.params.id, isList, ListCTX.addTolist, ListCTX.removeFromList)}
                               ><MaterialIcons name={isList ? 'favorite' : 'favorite-outline'} color='red' size={40} /></TouchableOpacity>
                         </View>
-
                         <View className='flex-row m-5'>
-                              <Image className='w-1/3 h-44 rounded-xl' source={{ uri: route.params.img2 }} />
+                              <Image className='w-28 h-40 rounded-xl' source={{ uri: route.params.img2 }} />
 
                               <View className='flex-col w-[60%] justify-evenly ml-5'>
 
@@ -177,6 +175,12 @@ export default function MovieScreen({ route }) {
                         </View>
                         {isSeries && <Title name={'movie'} text={changeTxt(route.params.Txt)} />}
                         {isSeries && <FlatList
+                              overScrollMode='never'
+                              showsHorizontalScrollIndicator={false}
+                              fadingEdgeLength={100}
+                              disableVirtualization
+                              alwaysBounceVertical={false}
+                              alwaysBounceHorizontal={false}
                               data={seriesData}
                               horizontal={true}
                               contentContainerStyle={{
