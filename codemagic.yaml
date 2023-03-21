@@ -5,10 +5,6 @@ workflows:
       vars:
         XCODE_WORKSPACE: "MovieGramIOS"
         XCODE_SCHEME: "MovieGramIOS"
-        CM_KEYSTORE: Encrypted(...)
-        FCI_KEYSTORE_PASSWORD: Encrypted(...)
-        FCI_KEY_PASSWORD: Encrypted(...)
-        FCI_KEY_ALIAS: Encrypted(...)
         CM_CERTIFICATE: Encrypted(...)
         CM_CERTIFICATE_PASSWORD: Encrypted(...)
         CM_PROVISIONING_PROFILE: Encrypted(...)
