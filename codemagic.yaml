@@ -9,7 +9,6 @@ workflows:
       node: latest
     scripts:
       - npm install
-      - echo "sdk.dir=$HOME/programs/android-sdk-macosx" > "$FCI_BUILD_DIR/android/local.properties"
       - |
         # set up provisioning profiles
         PROFILES_HOME="$HOME/Library/MobileDevice/Provisioning Profiles"
