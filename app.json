@@ -41,11 +41,11 @@
     },
     "extra": {
       "eas": {
-        "projectId": "c4a8a091-144f-4fcb-bb0d-10d01782254b"
+        "projectId": "acae7cde-ff4b-4de6-bb6c-ef1f91d04acf"
       }
     },
     "updates": {
-      "url": "https://u.expo.dev/c4a8a091-144f-4fcb-bb0d-10d01782254b"
+      "url": "https://u.expo.dev/acae7cde-ff4b-4de6-bb6c-ef1f91d04acf"
     },
     "plugins": [
       "expo-build-properties"
