@@ -9,7 +9,6 @@ workflows:
       node: latest
     scripts:
       - npm install
-      
       - |
         # set up signing certificate
         echo $CM_CERTIFICATE | base64 --decode > /tmp/certificate.p12
