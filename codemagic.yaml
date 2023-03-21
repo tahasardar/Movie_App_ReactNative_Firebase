@@ -1,8 +1,12 @@
 workflows:
   main:
     environment:
-      EXPO_CLI_VERSION: "4.11.0"
-      EXPO_SDK_VERSION: "48.0.0"
+      vars:
+        EXPO_CLI_VERSION: "4.11.0"
+        EXPO_SDK_VERSION: "48.0.0"
+      secrets:
+        - REACT_NATIVE_APPLE_CERTIFICATE_PASSWORD
+        - REACT_NATIVE_APPLE_PROVISIONING_PROFILE
     scripts:
       - name: Install dependencies
         script: |
