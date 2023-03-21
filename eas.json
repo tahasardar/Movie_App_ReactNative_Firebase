@@ -20,7 +20,8 @@
     "production": {
       "ios": {
         "resourceClass": "m-medium"
-      }
+      },
+      "channel": "production"
     },
     "simulator":{
       "ios":{
