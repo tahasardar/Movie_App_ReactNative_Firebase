@@ -1,20 +1,15 @@
 workflows:
   main:
     environment:
-      XCODE_VERSION: "12.4"
-      NODE_VERSION: "14.17.6"
-      YARN_VERSION: "1.22.10"
-      EXPO_CLI_VERSION: "4.11.0"
-      EXPO_SDK_VERSION: "48.0.0"
-    steps:
-      - name: Checkout
-        type: git-clone
-        inputs:
-          repo: .
-          depth: 1
+      - name: EXPO_CLI_VERSION
+        value: "4.11.0"
+      - name: EXPO_SDK_VERSION
+        value: "48.0.0"
+    scripts:
       - name: Install dependencies
         script: |
-          nvm install $NODE_VERSION
+          nvm install 14.17.6
+          npm install -g yarn
           yarn global add expo-cli@$EXPO_CLI_VERSION
           yarn install
           cd ios && pod install && cd ..
