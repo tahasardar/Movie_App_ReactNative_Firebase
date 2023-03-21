@@ -9,6 +9,7 @@ workflows:
       node: latest
     scripts:
       - npm install
+
       - |
         # build iOS
         cd ios

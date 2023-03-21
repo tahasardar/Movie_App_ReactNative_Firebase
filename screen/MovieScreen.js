@@ -70,16 +70,16 @@ export default function MovieScreen({ route }) {
                               setVisible(false);
                         })
             } else {
-                  let str = videoUrl + '';
+
                   let _array = [];
-                  _array = str.split("/")
+                  _array = url.split("/")
                   sliceUrl = _array[_array.length - 1]
                   if (isNetConnect()) {
-                        fetch("https://www.fembed.com/api/source/" + sliceUrl, {
+                        fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
                               method: "POST",
-                              headers: {
-                                    'User-Agent': userAgentFembed
-                              }
+                              // headers: {
+                              //       'User-Agent': userAgentFembed
+                              // }
                         }).then((response) => response.json()).then((results) => {
                               setVisible(false);
                               const url = results.data[results.data.length - 1].file;
