@@ -1,53 +1,45 @@
 workflows:
-  react-native-ios:
-    name: MovieGram
-    max_build_duration: 120
-    instance_type: mac_mini_m1
+  react-native:
+    name: React Native App
     environment:
-      ios_signing:
-        distribution_type: app_store # or: ad_hoc | development | enterprise
-        bundle_identifier: com.ayaz.moviegram
       vars:
-        BUNDLE_ID: "com.ayaz.moviegram"
-        XCODE_WORKSPACE: "CodemagicSample.xcworkspace" # <-- Put the name of your Xcode workspace here
-        XCODE_SCHEME: "CodemagicSample" # <-- Put the name of your Xcode scheme here
-        APP_ID: 1555555551
+        XCODE_WORKSPACE: "CodemagicTestProject2"
+        XCODE_SCHEME: "CodemagicTestProject2"
+        CM_KEYSTORE: Encrypted(...)
+        FCI_KEYSTORE_PASSWORD: Encrypted(...)
+        FCI_KEY_PASSWORD: Encrypted(...)
+        FCI_KEY_ALIAS: Encrypted(...)
+        CM_CERTIFICATE: Encrypted(...)
+        CM_CERTIFICATE_PASSWORD: Encrypted(...)
+        CM_PROVISIONING_PROFILE: Encrypted(...)
+      node: latest
     scripts:
-      - name: Install Expo CLI and eject
-        script: |
-          yarn install
-          yarn global add expo-cli
-          expo eject
-      - name: Set Info.plist values
-        script: |
-          PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
-          PLIST_BUDDY=/usr/libexec/PlistBuddy
-          $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
-      - name: Install CocoaPods dependencies
-        script: |
-          cd ios && pod install
-      - name: Set up provisioning profiles settings on Xcode project
-        script: xcode-project use-profiles
-      - name: Increment build number
-        script: |
-          cd $CM_BUILD_DIR/ios
-          LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_ID")
-          agvtool new-version -all $(($LATEST_BUILD_NUMBER + 1))
-      - name: Build ipa for distribution
-        script: |
-          xcode-project build-ipa \
-            --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
-            --scheme "$XCODE_SCHEME"
+      - npm install
+      - echo "sdk.dir=$HOME/programs/android-sdk-macosx" > "$FCI_BUILD_DIR/android/local.properties"
+      - |
+        chmod -R 777 $FCI_BUILD_DIR
+        echo $CM_KEYSTORE | base64 --decode > $FCI_BUILD_DIR/keystore.jks
+        # build Android
+        cd android
+        ./gradlew assembleRelease
+      - keychain initialize
+      - |
+        # set up provisioning profiles
+        PROFILES_HOME="$HOME/Library/MobileDevice/Provisioning Profiles"
+        mkdir -p "$PROFILES_HOME"
+        PROFILE_PATH="$(mktemp "$PROFILES_HOME"/$(uuidgen).mobileprovision)"
+        echo ${CM_PROVISIONING_PROFILE} | base64 --decode > $PROFILE_PATH
+        echo "Saved provisioning profile $PROFILE_PATH"
+      - |
+        # set up signing certificate
+        echo $CM_CERTIFICATE | base64 --decode > /tmp/certificate.p12
+        keychain add-certificates --certificate /tmp/certificate.p12 --certificate-password $CM_CERTIFICATE_PASSWORD
+      - xcode-project use-profiles
+      - |
+        # build iOS
+        cd ios
+        pod install
+      - xcode-project build-ipa --workspace "ios/$XCODE_WORKSPACE.xcworkspace" --scheme "$XCODE_SCHEME"
     artifacts:
-      - build/ios/ipa/*.ipa
-      - /tmp/xcodebuild_logs/*.log
-      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
-      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
-    publishing:
-      email:
-        recipients:
-          - tahamziri69@gmail.com
-          - tahamziri69@gmail.com
-        notify:
-          success: true
-          failure: false
+      - android/app/build/outputs/**/**/*.apk
+      - build/ios/ipa
