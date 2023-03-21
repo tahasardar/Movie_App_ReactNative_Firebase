@@ -18,6 +18,7 @@ import { AntDesign, MaterialCommunityIcons, MaterialIcons } from "@expo/vector-i
 import { useNavigation } from "@react-navigation/native";
 import { AddListConText } from "../store/addList-context";
 import { changeTxt, changeType, isNetConnect, changeLable, AddListHandler, changeName } from "../components/Functions";
+import { Platform } from "react-native";
 
 //app
 export default function MovieScreen({ route }) {
@@ -77,9 +78,10 @@ export default function MovieScreen({ route }) {
                   if (isNetConnect()) {
                         fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
                               method: "POST",
-                              // headers: {
-                              //       'User-Agent': userAgentFembed
-                              // }
+
+                              headers: {
+                                    'User-Agent': Platform.OS === 'ios' && userAgentFembed
+                              }
                         }).then((response) => response.json()).then((results) => {
                               setVisible(false);
                               const url = results.data[results.data.length - 1].file;

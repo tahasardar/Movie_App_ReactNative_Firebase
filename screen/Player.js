@@ -73,13 +73,8 @@ export default function Player({ route }) {
                               cancelable
                               animation="fade"
                               visible={!isLoaded}
-                        /> : Platform.OS === "ios" ? <Spinner
-                              color='red'
-                              size={50}
-                              cancelable
-                              animation="fade"
-                              visible={true}
-                        /> : <ActivityIndicator color='red' size={30} />
+                        /> : Platform.OS === "ios" ? <ActivityIndicator color='red' size={30} />
+                              : <ActivityIndicator color='red' size={30} />
 
                   }
 
