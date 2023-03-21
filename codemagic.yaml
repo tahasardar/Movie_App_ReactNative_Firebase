@@ -1,10 +1,10 @@
 workflows:
   react-native:
-    name: React Native App
+    name: MovieGram
     environment:
       vars:
-        XCODE_WORKSPACE: "CodemagicTestProject2"
-        XCODE_SCHEME: "CodemagicTestProject2"
+        XCODE_WORKSPACE: "MovieGramIOS"
+        XCODE_SCHEME: "MovieGramIOS"
         CM_KEYSTORE: Encrypted(...)
         FCI_KEYSTORE_PASSWORD: Encrypted(...)
         FCI_KEY_PASSWORD: Encrypted(...)
@@ -16,13 +16,6 @@ workflows:
     scripts:
       - npm install
       - echo "sdk.dir=$HOME/programs/android-sdk-macosx" > "$FCI_BUILD_DIR/android/local.properties"
-      - |
-        chmod -R 777 $FCI_BUILD_DIR
-        echo $CM_KEYSTORE | base64 --decode > $FCI_BUILD_DIR/keystore.jks
-        # build Android
-        cd android
-        ./gradlew assembleRelease
-      - keychain initialize
       - |
         # set up provisioning profiles
         PROFILES_HOME="$HOME/Library/MobileDevice/Provisioning Profiles"
@@ -41,5 +34,4 @@ workflows:
         pod install
       - xcode-project build-ipa --workspace "ios/$XCODE_WORKSPACE.xcworkspace" --scheme "$XCODE_SCHEME"
     artifacts:
-      - android/app/build/outputs/**/**/*.apk
       - build/ios/ipa
