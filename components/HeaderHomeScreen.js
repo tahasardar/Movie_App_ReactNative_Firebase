@@ -33,7 +33,7 @@ export default function HeaderHomeScreen({ uri, onPress, title, id }) {
                     onPress={() => Linking.openURL('https://instagram.com/taha._.sardar')}
                     className={'absolute top-10 right-5 flex-row items-center space-x-3'}
                 >
-                    <View className='rounded-full bg-sky-500 px-2 py-1 '>
+                    <View className='rounded-full bg-red-500 px-2 py-1 '>
                         <Text style={{ fontFamily: 'rabar' }} className="text-white drop-shadow-2xl shadow-md ">طە سردار</Text>
                     </View>
                     <Image className='w-10 h-10 z-50 rounded-full' source={{ uri: "https://i.ibb.co/HnX0L6D/taha.jpg" }} />
