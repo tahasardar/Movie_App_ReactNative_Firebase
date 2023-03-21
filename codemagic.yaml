@@ -5,9 +5,7 @@ workflows:
       vars:
         XCODE_WORKSPACE: "MovieGramIOS"
         XCODE_SCHEME: "MovieGramIOS"
-        CM_CERTIFICATE: Encrypted(...)
-        CM_CERTIFICATE_PASSWORD: Encrypted(...)
-        CM_PROVISIONING_PROFILE: Encrypted(...)
+
       node: latest
     scripts:
       - npm install
