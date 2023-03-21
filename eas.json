@@ -19,11 +19,12 @@
     "production": {
       "ios": {
         "resourceClass": "m-medium"
-      }
+      },
+      "channel": "master"
     },
-    "simulator":{
-      "ios":{
-        "simulator":true
+    "simulator": {
+      "ios": {
+        "simulator": true
       }
     }
   },
