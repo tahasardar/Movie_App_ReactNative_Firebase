@@ -46,6 +46,9 @@
     },
     "updates": {
       "url": "https://u.expo.dev/c4a8a091-144f-4fcb-bb0d-10d01782254b"
-    }
+    },
+    "plugins": [
+      "expo-build-properties"
+    ]
   }
 }
