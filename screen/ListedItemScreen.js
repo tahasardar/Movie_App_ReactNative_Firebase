@@ -26,8 +26,6 @@ export default function ListedItemScreen() {
                     id: i,
                     ...item[i],
                 }
-
-
                 if (ListCtx.isInList(newData.id)) {
                     datas.push(newData);
                 }

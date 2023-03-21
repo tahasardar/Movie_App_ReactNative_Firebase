@@ -11,17 +11,20 @@ function ListProvider({ children }) {
     const [IDs, SetIDs] = useState([]);
     const storeData = async (value) => {
         try {
-            await AsyncStorage.setItem('IDS', JSON.stringify(value))
+            await AsyncStorage.setItem('ID_Movie', JSON.stringify(value))
         } catch (e) {
             console.warn(e);
         }
     }
     const getData = async () => {
         try {
-            const value = await AsyncStorage.getItem('IDS')
+            const value = await AsyncStorage.getItem('ID_Movie')
             if (value !== null) {
                 SetIDs(JSON.parse(value))
-                console.log(JSON.parse(value));
+                // console.log(JSON.parse(value));
+                // console.log(JSON.parse(value));
+            }else{
+                SetIDs([]);
             }
         } catch (e) {
             console.warn(e);
