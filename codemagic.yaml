@@ -1,0 +1,30 @@
+# Workflow setup
+workflows:
+  main:
+    # Environment variables
+    environment:
+      # Specify the Expo SDK version
+      - EXPO_SDK_VERSION: 48.0.0
+
+    # Build steps
+    scripts:
+      # Install dependencies
+      - yarn install
+
+      # Build the app for iOS
+      - |
+        if [ "$FCI_BUILD_STEP_STATUS" != "failure" ]; then
+          expo build:ios
+        fi
+
+      # Build the app for Android
+      - |
+        if [ "$FCI_BUILD_STEP_STATUS" != "failure" ]; then
+          expo build:android
+        fi
+
+    # Post-build steps
+    artifacts:
+      # Publish the built .apk or .ipa file as an artifact
+      - build/outputs/**/*.apk
+      - build/outputs/**/*.ipa
