@@ -14,14 +14,12 @@
       "distribution": "internal",
       "ios": {
         "resourceClass": "m-medium"
-        
       }
     },
     "production": {
       "ios": {
         "resourceClass": "m-medium"
-      },
-      "channel": "production"
+      }
     },
     "simulator":{
       "ios":{
