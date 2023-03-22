@@ -5,7 +5,9 @@ import {
       TouchableOpacity,
       View,
       ScrollView,
-      Linking
+      Linking,
+      Alert,
+      Modal
 } from "react-native";
 import { useState, useLayoutEffect, useContext } from "react";
 import Fonts from '../Style/KurdishFont';
@@ -17,8 +19,10 @@ import Spinner from "react-native-loading-spinner-overlay";
 import { AntDesign, MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { AddListConText } from "../store/addList-context";
-import { changeTxt, changeType, isNetConnect, changeLable, AddListHandler, changeName } from "../components/Functions";
+import { changeTxt, changeType, isNetConnect, changeLable, AddListHandler, changeName, changeQuality } from "../components/Functions";
 import { Platform } from "react-native";
+import QualityItem from "../components/QualityItem";
+import Bar from "../components/Bar";
 
 //app
 export default function MovieScreen({ route }) {
@@ -26,11 +30,15 @@ export default function MovieScreen({ route }) {
       const ListCTX = useContext(AddListConText)
       const isList = ListCTX.isInList(route.params.id)
       //hooks
-      const [videoUrl, setVideoUrl] = useState(route.params.url);
+      const [ID, setID] = useState('')
       const [seriesData, setSeriesData] = useState(route.params.series);
       const [isSeries, setIsSeries] = useState(false);
       const [type, setType] = useState(route.params.type);
       const [visible, setVisible] = useState(false);
+      const [isModal, setIsModal] = useState(false);
+      const [isModalFembed, setIsModalFembed] = useState(false);
+      const [Data, setData] = useState([]);
+      const Safari = `Mozilla/5.0 (Macintosh; Intel Mac OS X 13_2_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.3 Safari/605.1.15`;
       const userAgentFembed = `Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.4044.113 Safari/5370.36 Brave/5035`;
       //functions
       useLayoutEffect(() => {
@@ -47,54 +55,94 @@ export default function MovieScreen({ route }) {
       function PLayVideo(url, id, poster) {
             setVisible(true);
             let sliceUrl = "";
-            if (url.includes("ok.ru")) {
-                  let _okruArray = []
-                  _okruArray = url.split("/");
-                  const videoID = _okruArray[_okruArray.length - 1]
-                  const apiUrl = `https://ok.ru/dk?cmd=videoPlayerMetadata&mid=${videoID}`;
-
-                  fetch(apiUrl, {
-                        method: 'POST',
-                        headers: {
-                              'User-Agent': userAgentFembed,
+            if (isNetConnect()) {
+                  if (url.includes("ok.ru")) {
+                        let _okruArray = []
+                        _okruArray = url.split("/");
+                        const videoID = _okruArray[_okruArray.length - 1]
+                        const apiUrl = `https://ok.ru/dk?cmd=videoPlayerMetadata&mid=${videoID}`;
+                        if (Platform.OS === 'ios') {
+                              fetch(apiUrl, {
+                                    method: 'POST',
+                                    headers: {
+                                          'User-Agent': Safari,
+                                    }
+                              }).then((response) => response.json())
+                                    .then(data => {
+                                          setVisible(false);
+                                          setData(data.videos.reverse())
+                                          setID(id);
+                                          setIsModal(true);
+                                    })
+                                    .catch(error => {
+                                          Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
+                                    }).finally(() => {
+                                          setVisible(false);
+                                    });
+                        } else {
+                              fetch(apiUrl, {
+                                    method: 'POST',
+                                    headers: {
+                                          'User-Agent': "Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19",
+                                    }
+                              }).then((response) => response.json())
+                                    .then(data => {
+                                          setVisible(false);
+                                          setData(data.videos.reverse())
+                                          setID(id);
+                                          setIsModal(true)
+                                    })
+                                    .catch(error => {
+                                          Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
+                                    }).finally(() => {
+                                          setVisible(false);
+                                    });
                         }
-                  })
-                        .then((response) => response.json())
-                        .then(data => {
-                              setVisible(false);
-                              const urls = data.videos[data.videos.length - 1].url;
-                              NavigateToPlayer(urls, id, poster)
-                        })
-                        .catch(error => {
-                              alert(error);
-                        }).finally(() => {
-                              setVisible(false);
-                        })
-            } else {
-
-                  let _array = [];
-                  _array = url.split("/")
-                  sliceUrl = _array[_array.length - 1]
-                  if (isNetConnect()) {
-                        fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
-                              method: "POST",
-
-                              headers: {
-                                    'User-Agent': Platform.OS === 'ios' && userAgentFembed
-                              }
-                        }).then((response) => response.json()).then((results) => {
-                              setVisible(false);
-                              const url = results.data[results.data.length - 1].file;
-                              NavigateToPlayer(url, id, poster)
-
-                        }).catch((e) => {
-                              alert(e);
-                        }).finally(() => {
-                              setVisible(false);
-                        });
                   } else {
-                        alert('No Internet Connection')
+                        let _array = [];
+                        _array = url.split("/")
+                        sliceUrl = _array[_array.length - 1]
+                        if (Platform.OS === 'ios') {
+                              fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
+                                    method: "POST",
+                                    headers: {
+                                          'User-Agent': Safari,
+                                    }
+                              }).then((response) => response.json()).then((results) => {
+                                    setVisible(false);
+                                    setID(id);
+                                    setData(results.data.reverse());
+                                    setIsModalFembed(true);
+                              }).catch((e) => {
+                                    Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
+                              }).finally(() => {
+                                    setVisible(false);
+                              });
+
+                        } else {
+                              fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
+                                    method: "POST",
+                                    headers: {
+                                          'User-Agent': Safari,
+                                    }
+                              }).then((response) => response.json()).then((results) => {
+                                    setVisible(false);
+                                    setID(id);
+                                    setData(results.data.reverse());
+                                    setIsModalFembed(true);
+
+
+                              }).catch((e) => {
+                                    Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
+                              }).finally(() => {
+                                    setVisible(false);
+                              });
+                        }
+
                   }
+
+            } else {
+                  Alert.alert("ئاریشەیەک یا هەی", "ئەنترنێت نینە", [{ text: 'باشە', style: 'cancel' }]);
             }
       }
       function NavigateToPlayer(_url, _id, _poster) {
@@ -104,6 +152,7 @@ export default function MovieScreen({ route }) {
                   poster: _poster
             });
       }
+
       useLayoutEffect(() => {
             navigation.addListener('focus', () => {
                   ScreenOrientation.unlockAsync();
@@ -159,7 +208,6 @@ export default function MovieScreen({ route }) {
                                     </TouchableOpacity>
                               </View>
                         </View>
-
                         <View className="justify-center items-center">
                               <TouchableOpacity onPress={() => PLayVideo(route.params.url, route.params.id, route.params.imgUrl)}
                                     className='bg-red-600 justify-center items-center flex-row p-3 w-[90%] rounded-xl'
@@ -199,6 +247,76 @@ export default function MovieScreen({ route }) {
                               )}
                         />}
                   </ScrollView>
+                  <Modal
+                        transparent
+                        animationType="fade"
+                        onRequestClose={() => setIsModal(false)}
+                        visible={isModal} >
+                        <View className='flex-1 justify-center'>
+                              <View className='bg-[#121212] pb-1 rounded-2xl drop-shadow-2xl mx-4'>
+                                    <FlatList
+                                          data={Data}
+                                          ListHeaderComponent={() => {
+                                                return (
+                                                      <View className='flex-row justify-between items-center'>
+                                                            <TouchableOpacity onPress={() => setIsModal(false)} className='m-4'>
+                                                                  <MaterialCommunityIcons color={'red'} name="close-box" size={25} />
+                                                            </TouchableOpacity>
+
+                                                            <Text className='text-white m-4 text-lg' style={Fonts.font}>کوالێتیا بەردەست</Text>
+
+                                                      </View>
+
+                                                )
+                                          }}
+                                          keyExtractor={(item, index) => index.toString()}
+                                          renderItem={(itemdata) => (
+                                                <View>
+                                                      <QualityItem onLongPress={() => Linking.openURL(itemdata.item.url)} text={changeQuality(itemdata.item.name)} onPress={() => {
+                                                            setIsModal(false)
+                                                            NavigateToPlayer(itemdata.item.url, ID, route.params.imgUrl)
+                                                      }} />
+                                                </View>)
+                                          } />
+                              </View>
+                        </View>
+                  </Modal>
+
+                  <Modal
+                        transparent
+                        animationType="fade"
+                        onRequestClose={() => setIsModalFembed(false)}
+                        visible={isModalFembed} >
+                        <View className='flex-1 justify-center mx-2'>
+                              <View className='bg-[#121212] pb-1 rounded-2xl  drop-shadow-2xl'>
+                                    <FlatList
+                                          data={Data}
+                                          ListHeaderComponent={() => {
+                                                return (
+                                                      <View className='flex-row justify-between items-center'>
+                                                            <TouchableOpacity onPress={() => setIsModalFembed(false)} className='m-4'>
+                                                                  <MaterialCommunityIcons color={'red'} name="close-box" size={25} />
+                                                            </TouchableOpacity>
+
+                                                            <Text className='text-white m-4 text-lg' style={Fonts.font}>کوالێتیا بەردەست</Text>
+
+                                                      </View>
+
+                                                )
+                                          }}
+                                          keyExtractor={(item, index) => index.toString()}
+                                          renderItem={(itemdata) => (
+                                                <View>
+                                                      <QualityItem onLongPress={() => Linking.openURL(itemdata.item.file)} text={itemdata.item.label} onPress={() => {
+                                                            setIsModalFembed(false);
+                                                            NavigateToPlayer(itemdata.item.file, ID, route.params.imgUrl)
+                                                      }} />
+                                                </View>)
+                                          } />
+                              </View>
+                        </View>
+                  </Modal>
+
                   <StatusBar style="inverted" animated hideTransitionAnimation="" />
             </View>
       )

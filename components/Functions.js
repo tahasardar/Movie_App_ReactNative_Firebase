@@ -276,3 +276,33 @@ export function changeName(name) {
     }
     return _name;
 }
+export function changeQuality(name) {
+    let id = '';
+    switch (name) {
+        case "mobile":
+            id = '144p';
+            break;
+        case "lowest":
+            id = '240p';
+            break;
+        case "low":
+            id = '360p';
+            break;
+        case "sd":
+            id = '480p';
+            break;
+        case "hd":
+            id = '720p';
+            break;
+        case "full":
+            id = '1080p';
+            break;
+        case "quad":
+            id = '2k';
+            break;
+        case "ultra":
+            id = '4k';
+            break;
+    }
+    return id;
+}
