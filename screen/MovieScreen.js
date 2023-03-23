@@ -102,42 +102,24 @@ export default function MovieScreen({ route }) {
                         let _array = [];
                         _array = url.split("/")
                         sliceUrl = _array[_array.length - 1]
-                        if (Platform.OS === 'ios') {
-                              fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
-                                    method: "POST",
-                                    headers: {
-                                          'User-Agent': Safari,
-                                    }
-                              }).then((response) => response.json()).then((results) => {
-                                    setVisible(false);
-                                    setID(id);
-                                    setData(results.data.reverse());
-                                    setIsModalFembed(true);
-                              }).catch((e) => {
-                                    Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
-                              }).finally(() => {
-                                    setVisible(false);
-                              });
 
-                        } else {
-                              fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
-                                    method: "POST",
-                                    headers: {
-                                          'User-Agent': Safari,
-                                    }
-                              }).then((response) => response.json()).then((results) => {
-                                    setVisible(false);
-                                    setID(id);
-                                    setData(results.data.reverse());
-                                    setIsModalFembed(true);
+                        fetch(`https://www.fembed.com/api/source/${sliceUrl}`, {
+                              method: "POST",
+                              headers: {
+                                    'User-Agent': Safari,
+                              }
+                        }).then((response) => response.json()).then((results) => {
+                              setVisible(false);
+                              setID(id);
+                              setData(results.data.reverse());
+                              setIsModalFembed(true);
+                        }).catch((e) => {
+                              Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
+                        }).finally(() => {
+                              setVisible(false);
+                        });
 
 
-                              }).catch((e) => {
-                                    Alert.alert("ئاریشەیەک یا هەی", "بەرێز دبیت ڤیدو بلوک ببیت مە ئاگەهدار بکە؟", [{ text: 'راگرتن', style: 'cancel' }, { text: 'باشە', onPress: () => Linking.openURL('https://instagram.com/taha._.sardar') }]);
-                              }).finally(() => {
-                                    setVisible(false);
-                              });
-                        }
 
                   }
 
